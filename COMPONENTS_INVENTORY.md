@@ -29,6 +29,7 @@ This document provides a comprehensive inventory of all components, services, te
 | Component | [DatasetListSubmenu](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetListSubmenu) | ✅ Public | ❌ No Story | ✅ Has Tests |
 | Component | [DatasetListSubmenuItem](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetListSubmenuItem) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
 | Component | [DatasetOverviewTab](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetOverviewTab) | ❌ Internal | ❌ No Story | ✅ Has Tests |
+| Component | [DatasetPastVersionsTab](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetPastVersionsTab) | ✅ Public | ✅ Has Story | ✅ Has Tests |
 | Component | [DatasetSearchFacets](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetSearchFacets) | ✅ Public | ✅ Has Story | ✅ Has Tests |
 | Component | [DatasetSearchListItem](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetSearchListItem) | ✅ Public | ❌ No Story | ✅ Has Tests |
 | Component | [DatasetTableTab](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetTableTab) | ✅ Public (as DatasetTable) | ✅ Has Story | ✅ Has Tests |
@@ -120,19 +121,19 @@ This document provides a comprehensive inventory of all components, services, te
 
 | Category | Total | With Stories | With Tests | With Both | With Neither |
 |----------|-------|--------------|------------|-----------|--------------|
-| Components | 62 | 40 (65%) | 60 (97%) | 40 (65%) | 2 (3%) |
+| Components | 63 | 41 (65%) | 61 (97%) | 41 (65%) | 2 (3%) |
 | Templates | 10 | 10 (100%) | 10 (100%) | 10 (100%) | 0 (0%) |
 | Services/Hooks/Contexts | 9 | 0 (0%) | 6 (67%) | 0 (0%) | 3 (33%) |
 | Utilities/Types/Assets | 12 | 0 (0%) | 6 (50%) | 0 (0%) | 6 (50%) |
-| **Project Total** | **93** | **50 (54%)** | **82 (88%)** | **50 (54%)** | **11 (12%)** |
+| **Project Total** | **94** | **51 (54%)** | **83 (88%)** | **51 (54%)** | **11 (12%)** |
 
 ---
 
 ### Export Summary
-- **Public**: 54 items (32 components, 10 templates, 5 services, 0 hooks, 4 contexts, 2 asset)
+- **Public**: 55 items (33 components, 10 templates, 5 services, 0 hooks, 4 contexts, 2 asset)
 - **Internal**: 39 items (30 components, 0 templates, 0 services, 6 utilities, 3 types, 0 asset)
 
 ---
 
-*Last updated: December 1, 2026*  
+*Last updated: December 3, 2026*  
 *Repository: [GetDKAN/cmsds-open-data-components](https://github.com/GetDKAN/cmsds-open-data-components)*

@@ -44,6 +44,24 @@ describe('<Dataset />', () => {
     });
 
   });
+  test("Opens the Past Versions tab from the URL hash when enabled", async () => {
+    window.history.replaceState({}, '', '/dataset/4eaa5ebe-62f7-402e-a407-963cd380688b#past-versions');
+    renderWithProviders(
+      <Dataset
+        rootUrl={rootUrl}
+        id={"4eaa5ebe-62f7-402e-a407-963cd380688b"}
+        showPastVersions
+      />,
+    );
+    await waitFor(() => {
+      expect(screen.getByRole('tab', { name: /Past Versions/ })).toHaveAttribute('aria-selected', 'true');
+    });
+    window.history.replaceState({}, '', '/');
+  });
+  test("Does not render Past Versions tab unless enabled", async () => {
+    renderWithProviders(<Dataset rootUrl={rootUrl} id={"4eaa5ebe-62f7-402e-a407-963cd380688b"} />);
+    await waitFor(() => expect(screen.queryByRole('tab', { name: /Past Versions/ })).not.toBeInTheDocument());
+  });
   test("Renders Data Dictionary tab if dataset has describedBy attribute", async () => {
     await act(async () => {
       jest.useFakeTimers();

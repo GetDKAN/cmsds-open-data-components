@@ -22,6 +22,7 @@ import { acaToParams } from '../../utilities/aca';
 import { ACAContext } from '../../utilities/ACAContext';
 import DatasetDate from '../../components/DatasetDate';
 import TopicInformation from '../../components/TopicInformation';
+import DatasetPastVersionsTab from '../../components/DatasetPastVersionsTab';
 
 const getDataDictionary = (dataDictionaryUrl: string) => {
   const { ACA } = useContext(ACAContext);
@@ -60,6 +61,8 @@ const Dataset = ({
   enableEmptyFilters = false,
   tabHrefPrepend = '',
   showDateDetails = false,
+  showPastVersions = false,
+  pastVersionsStartDate,
   updateDateMonthYearOnly = false,
   topicDetails = [],
   showTagsOnOverview = false,
@@ -295,6 +298,29 @@ const Dataset = ({
                       className={borderlessTabs ? 'ds-u-border--0 ds-u-padding-x--0' : ''}
                     >
                       <DatasetAPI id={id} rootUrl={rootUrl} apiUrl={apiPageUrl} showRowLimitNotice={showRowLimitNotice} swaggerButtonClassNames={swaggerButtonClassNames} />
+                    </TabPanel>
+                  )}
+                  {showPastVersions && (
+                    <TabPanel
+                      key={id + '-past-versions'}
+                      id={'past-versions'}
+                      tab={
+                        <span className="ds-u-color--primary">
+                          <SearchItemIcon id="past-versions" />
+                          Past Versions
+                        </span>
+                      }
+                      tabHref={`${tabHrefPrepend}${tabHref}#past-versions`}
+                      className={borderlessTabs ? 'ds-u-border--0 ds-u-padding-x--0' : ''}
+                    >
+                      <DatasetPastVersionsTab
+                        id={id}
+                        rootUrl={rootUrl}
+                        theme={dataset.theme || []}
+                        topicDetails={topicDetails}
+                        isActive={selectedTab === 'past-versions'}
+                        startDate={pastVersionsStartDate}
+                      />
                     </TabPanel>
                   )}
                 </Tabs>
