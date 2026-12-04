@@ -11,7 +11,7 @@ const meta: Meta<typeof Dataset> = {
     docs: {
       description: {
         component: `
-The Dataset template renders a full dataset detail page with tabs for Data Table, Overview, Data Dictionary, and API.
+The Dataset template renders a full dataset detail page with tabs for Data Table, Overview, Data Dictionary, API, and optionally Past Versions.
 It loads metadata from the metastore and data from the datastore. The Data Table tab appears only for CSV distributions.
 The default tab is Data Table when the distribution is CSV, otherwise Overview.
         `,
@@ -74,6 +74,10 @@ The default tab is Data Table when the distribution is CSV, otherwise Overview.
       control: 'boolean',
       description: 'When true, the table toolbar is hidden, providing a simpler read-only view of the data. Useful for embedded or display-only scenarios.',
     },
+    showPastVersions: {
+      control: 'boolean',
+      description: 'When true, displays the Past Versions archive tab.',
+    },
     hideDataDictionary: {
       control: 'boolean',
       description: 'When true, hides the Data Dictionary tab.',
@@ -108,6 +112,7 @@ type Story = StoryObj<typeof Dataset>;
 const defaultArgs = {
   id: "wb6u-x2ny",
   rootUrl: '/api/1',
+  showPastVersions: false,
   customColumns: [
     { header: 'NPN', accessor: 'npn' },
     { header: 'Applicable Plan Year', accessor: 'applicable_plan_year' },

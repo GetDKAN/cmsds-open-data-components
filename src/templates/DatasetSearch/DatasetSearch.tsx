@@ -40,6 +40,7 @@ const DatasetSearch = (props: DatasetSearchPageProps) => {
     showDownloadIcon = false,
     altMobileSearchButton,
     dataDictionaryLinks = false,
+    pastVersionsLink = false,
     showDateDetails = false,
     updateDateMonthYearOnly = false,
     showTopics = false,
@@ -371,6 +372,7 @@ const DatasetSearch = (props: DatasetSearchPageProps) => {
                         largeFile={showLargeFile}
                         paginationEnabled={enablePagination}
                         dataDictionaryLinks={dataDictionaryLinks}
+                        pastVersionsLink={pastVersionsLink}
                         distribution={item.distribution?.[0]}
                         updateDateMonthYearOnly={updateDateMonthYearOnly}
                         {...dateDetailProps}

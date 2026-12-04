@@ -88,6 +88,8 @@ export type DatasetPageType = {
   enableEmptyFilters?: boolean,
   tabHrefPrepend?: string,
   showDateDetails?: boolean,
+  showPastVersions?: boolean,
+  pastVersionsStartDate?: string,
   updateDateMonthYearOnly?: boolean,
   topicDetails?: Array<Topic>
   showTagsOnOverview?: boolean

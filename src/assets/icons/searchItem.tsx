@@ -79,6 +79,14 @@ const SearchItemIcon = (props: IconProps) => {
           </g>
         </svg>
       );
+    // TODO: replace with Figma icon
+    case 'past-versions':
+      return (
+        <svg width="16px" height="16px" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <title>Past Versions Icon</title>
+          <path fill="currentColor" d="M2 1h8l4 4v10H2V1zm7 1.5V6h3.5L9 2.5zM4 8v1h8V8H4zm0 2v1h8v-1H4zm0 2v1h6v-1H4z" />
+        </svg>
+      );
     case 'download':
       return (
         <svg
