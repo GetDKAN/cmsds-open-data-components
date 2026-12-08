@@ -1,4 +1,5 @@
 import React, { useContext, useState } from 'react';
+import type { ReactNode } from 'react';
 import axios from 'axios';
 import qs from 'qs';
 import { Link } from 'react-router-dom';
@@ -6,7 +7,6 @@ import { useQuery } from '@tanstack/react-query';
 import { Accordion, AccordionItem, Spinner } from '@cmsgov/design-system';
 import { ACAContext } from '../../utilities/ACAContext';
 import { acaToParams } from '../../utilities/aca';
-import { Topic, Theme } from '../../types/dataset';
 import { formatArchiveSize } from './formatArchiveSize';
 
 type ArchiveEntry = {
@@ -17,13 +17,14 @@ type ArchiveEntry = {
 type Props = {
   id: string;
   rootUrl: string;
-  theme: Array<string | Theme>;
-  topicDetails: Array<Topic>;
   isActive: boolean;
   startDate?: string;
+  emptyMessage?: (archiveLink: ReactNode | null, startDate?: string) => ReactNode;
+  populatedMessage?: (archiveLink: ReactNode | null, startDate?: string) => ReactNode;
+  archiveLinkUrl?: string;
+  archiveLinkLabel?: string;
 };
 
-export const PAST_VERSIONS_START_DATE = 'July 1, 2026';
 
 const formatDate = (date: string): string => {
   const parsedDate = new Date(`${date}T00:00:00Z`);
@@ -40,7 +41,7 @@ const getFileType = (file: string): string => {
 };
 
 const DatasetPastVersionsTab = ({
-  id, rootUrl, theme, topicDetails, isActive, startDate = PAST_VERSIONS_START_DATE,
+  id, rootUrl, isActive, startDate, emptyMessage, populatedMessage, archiveLinkUrl, archiveLinkLabel,
 }: Props) => {
   const { ACA } = useContext(ACAContext);
   const [collapsedYears, setCollapsedYears] = useState<string[]>([]);
@@ -67,16 +68,11 @@ const DatasetPastVersionsTab = ({
   }, {});
   const years = Object.keys(groups).sort((a, b) => b.localeCompare(a));
 
-  const firstTheme = theme[0];
-  const themeName = typeof firstTheme === 'string' ? firstTheme : firstTheme?.data;
-  const themeID = typeof firstTheme === 'string' ? undefined : firstTheme?.identifier;
-  const topic = topicDetails.find((item) =>
-    (item.title !== undefined && item.title === themeName) || (themeID !== undefined && item.identifier === themeID),
-  );
-  const topicArchivesUrl = topic ? `/archived-data/${topic.url}` : undefined;
-  const topicArchivesLink = topic && topicArchivesUrl ? (
-    <Link to={topicArchivesUrl}>{topic.title || themeName} topic archives</Link>
-  ) : <>{themeName || 'topic'} topic archives</>;
+  const archiveLink = archiveLinkUrl && archiveLinkLabel
+    ? <Link to={archiveLinkUrl}>{archiveLinkLabel}</Link>
+    : null;
+  const defaultEmptyMessage = <>No past versions of this dataset are available yet.{startDate ? ` Archives began ${startDate}.` : ''}{archiveLink && <> For more archives, see the {archiveLink}.</>}</>;
+  const defaultPopulatedMessage = <>This list shows past versions of this dataset{startDate ? `, starting ${startDate}` : ''}.{archiveLink && <> For more archives, see the {archiveLink}.</>}</>;
 
   if (!isActive) return null;
   if (isPending) return <Spinner aria-valuetext="Loading past versions" role="status" className="ds-u-margin--3" />;
@@ -86,7 +82,7 @@ const DatasetPastVersionsTab = ({
     return (
       <section aria-labelledby="past-versions-heading">
         <h2 id="past-versions-heading" className="ds-text-heading--2xl">Past Versions</h2>
-        <p>No past versions of this dataset are available yet. Archives began {startDate}. For older snapshots of this dataset, or snapshots of other datasets in this topic, see the {topicArchivesLink}.</p>
+        <p>{emptyMessage ? emptyMessage(archiveLink, startDate) : defaultEmptyMessage}</p>
       </section>
     );
   }
@@ -94,7 +90,7 @@ const DatasetPastVersionsTab = ({
   return (
     <section aria-labelledby="past-versions-heading">
       <h2 id="past-versions-heading" className="ds-text-heading--2xl">Past Versions</h2>
-      <p>This list shows past versions of this dataset, starting {startDate}. For older snapshots from before that date, or snapshots of other datasets in this topic, see the {topicArchivesLink}.</p>
+      <p>{populatedMessage ? populatedMessage(archiveLink, startDate) : defaultPopulatedMessage}</p>
       {years.map((year) => {
         const isExpanded = !collapsedYears.includes(year);
         return (
@@ -112,10 +108,11 @@ const DatasetPastVersionsTab = ({
                   const fileType = getFileType(file);
                   const formattedDate = formatDate(entry.date);
                   const formattedSize = formatArchiveSize(entry.size || 0);
+                  const sizeText = `${formattedSize.size} ${formattedSize.sizeLabel}`;
                   return (
                     <li key={`${entry.date}-${index}`} className="ds-l-row ds-u-justify-content--between ds-u-padding-y--1">
-                      <a href={file} download aria-label={`Download ${formattedDate} version (${fileType}, ${formattedSize})`}>{formattedDate}</a>
-                      <span>{fileType} · {formattedSize}</span>
+                      <a href={file} download aria-label={`Download ${formattedDate} version (${fileType}, ${sizeText})`}>{formattedDate}</a>
+                      <span>{fileType} · {sizeText}</span>
                     </li>
                   );
                 })}

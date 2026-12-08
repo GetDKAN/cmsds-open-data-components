@@ -18,9 +18,12 @@ const meta: Meta<typeof DatasetPastVersionsTab> = {
   args: {
     id: 'xcdc-v8bm',
     rootUrl: '/api/1',
-    theme: ['Nursing Homes'],
-    topicDetails: [{ identifier: 'nursing-homes', title: 'Nursing Homes', url: 'nursing-homes', topic_icon: '' }],
     isActive: true,
+    startDate: 'January 1, 2025',
+    emptyMessage: (archiveLink, startDate) => <>No dataset versions since {startDate}. {archiveLink}</>,
+    populatedMessage: (archiveLink, startDate) => <>Dataset versions since {startDate}. {archiveLink}</>,
+    archiveLinkUrl: '/collections/sample/archive',
+    archiveLinkLabel: 'Sample collection archives',
   },
 };
 

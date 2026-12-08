@@ -1,18 +1,25 @@
-export const formatArchiveSize = (value: string | number): string => {
+export type FormattedArchiveSize = {
+  size: number;
+  sizeLabel: 'KB' | 'MB' | 'GB' | 'TB';
+};
+
+/**
+ * Formats decimal byte sizes with whole-unit rounding and units from KB to TB.
+ * To match PDC archives, values below 1,000 bytes (including zero) display as
+ * 1 KB; invalid values display as 0 KB.
+ */
+export const formatArchiveSize = (value: string | number): FormattedArchiveSize => {
   const bytes = Number(value);
-  if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
-
-  const units = ['B', 'KB', 'MB', 'GB'];
-  let unitIndex = Math.min(Math.floor(Math.log(bytes) / Math.log(1000)), units.length - 1);
-  let amount = bytes / 1000 ** unitIndex;
-
-  if (unitIndex > 0 && amount >= 999.95 && unitIndex < units.length - 1) {
-    unitIndex += 1;
-    amount = bytes / 1000 ** unitIndex;
+  if (!Number.isFinite(bytes) || bytes < 0) {
+    return { size: 0, sizeLabel: 'KB' };
   }
 
-  const formattedAmount = unitIndex > 0 && amount < 10
-    ? Number(amount.toFixed(1))
-    : Math.round(amount);
-  return `${formattedAmount} ${units[unitIndex]}`;
+  const units: FormattedArchiveSize['sizeLabel'][] = ['KB', 'MB', 'GB', 'TB'];
+  if (bytes < 1000) return { size: 1, sizeLabel: 'KB' };
+
+  const unitIndex = Math.min(Math.floor(Math.log(bytes) / Math.log(1000)) - 1, units.length - 1);
+  return {
+    size: Number((bytes / 1000 ** (unitIndex + 1)).toFixed(0)),
+    sizeLabel: units[unitIndex],
+  };
 };

@@ -63,6 +63,9 @@ const Dataset = ({
   showDateDetails = false,
   showPastVersions = false,
   pastVersionsStartDate,
+  pastVersionsEmptyMessage,
+  pastVersionsPopulatedMessage,
+  pastVersionsArchiveLink,
   updateDateMonthYearOnly = false,
   topicDetails = [],
   showTagsOnOverview = false,
@@ -79,6 +82,9 @@ const Dataset = ({
 
   const { dataset, isPending } = useMetastoreDataset(id, rootUrl);
   const title = dataset.title ? dataset.title : '';
+  const pastVersionsArchive = showPastVersions
+    ? pastVersionsArchiveLink?.(dataset)
+    : undefined;
   const metadataMapping = {
     ...defaultMetadataMapping,
     ...customMetadataMapping,
@@ -316,10 +322,12 @@ const Dataset = ({
                       <DatasetPastVersionsTab
                         id={id}
                         rootUrl={rootUrl}
-                        theme={dataset.theme || []}
-                        topicDetails={topicDetails}
                         isActive={selectedTab === 'past-versions'}
                         startDate={pastVersionsStartDate}
+                        emptyMessage={pastVersionsEmptyMessage}
+                        populatedMessage={pastVersionsPopulatedMessage}
+                        archiveLinkUrl={pastVersionsArchive?.url}
+                        archiveLinkLabel={pastVersionsArchive?.label}
                       />
                     </TabPanel>
                   )}

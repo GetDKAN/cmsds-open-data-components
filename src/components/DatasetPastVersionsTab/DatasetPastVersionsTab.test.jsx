@@ -10,8 +10,11 @@ const renderTab = () => renderWithProviders(
   <DatasetPastVersionsTab
     id="demo"
     rootUrl="/api/1"
-    theme={['Health']}
-    topicDetails={[{ identifier: 'health', title: 'Health', url: 'health', topic_icon: '' }]}
+    startDate="January 1, 2025"
+    emptyMessage={(link, date) => <>No versions since {date}. {link}</>}
+    populatedMessage={(link, date) => <>Versions since {date}. {link}</>}
+    archiveLinkUrl="/collections/health/history"
+    archiveLinkLabel="Health collection archives"
     isActive
   />,
   { queryClient: createTestQueryClient() },
@@ -27,11 +30,14 @@ describe('<DatasetPastVersionsTab />', () => {
   it('groups years newest first, sorts entries, skips entries without files and renders download details', async () => {
     renderTab();
     expect(await screen.findByRole('heading', { name: 'Past Versions' })).toBeInTheDocument();
+    expect(axios.get.mock.calls[0][0]).toContain('/archive/individual/relative/identifier/demo');
     const yearButtons = screen.getAllByRole('button');
     expect(yearButtons.map((button) => button.textContent)).toEqual(['2026', '2025']);
     const dates = screen.getAllByRole('link').map((link) => link.textContent).filter((text) => /^\d/.test(text));
     expect(dates).toEqual(['9/30/2026', '7/1/2026', '12/1/2025']);
     expect(screen.getByRole('link', { name: 'Download 9/30/2026 version (CSV, 8 MB)' })).toHaveAttribute('href', versions.data[0].resource_files[0]);
+    expect(screen.getByRole('link', { name: 'Health collection archives' })).toHaveAttribute('href', '/collections/health/history');
+    expect(screen.getByText(/Versions since January 1, 2025/)).toBeInTheDocument();
     expect(screen.getByText('CSV · 8 MB')).toBeInTheDocument();
     expect(screen.getByText('CSV · 23 KB')).toBeInTheDocument();
     expect(screen.queryByText('6/1/2025')).not.toBeInTheDocument();
@@ -48,11 +54,11 @@ describe('<DatasetPastVersionsTab />', () => {
     expect(screen.queryByRole('link', { name: 'Download 9/30/2026 version (CSV, 8 MB)' })).not.toBeInTheDocument();
   });
 
-  it('shows the empty state and topic archive link', async () => {
+  it('shows the configured empty-state message and supplied archive link', async () => {
     axios.get.mockResolvedValueOnce({ data: { data: [], meta: {} } });
     renderTab();
-    expect(await screen.findByText(/No past versions of this dataset are available yet/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Health topic archives' })).toHaveAttribute('href', '/archived-data/health');
+    expect(await screen.findByText(/No versions since January 1, 2025/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Health collection archives' })).toHaveAttribute('href', '/collections/health/history');
   });
 
   it('shows a loading state while fetching', () => {
@@ -64,7 +70,7 @@ describe('<DatasetPastVersionsTab />', () => {
   it('does not fetch while the tab is inactive', () => {
     renderWithProviders(
       <DatasetPastVersionsTab
-        id="demo" rootUrl="/api/1" theme={[]} topicDetails={[]} isActive={false}
+        id="demo" rootUrl="/api/1" isActive={false}
       />,
       { queryClient: createTestQueryClient() },
     );
@@ -75,5 +81,15 @@ describe('<DatasetPastVersionsTab />', () => {
     axios.get.mockRejectedValueOnce(new Error('Request failed'));
     renderTab();
     expect(await screen.findByRole('alert')).toHaveTextContent('Past versions could not be loaded');
+  });
+  it('renders a generic empty message when the site omits a date and archive link', async () => {
+    axios.get.mockResolvedValueOnce({ data: { data: [], meta: {} } });
+    renderWithProviders(
+      <DatasetPastVersionsTab id="demo" rootUrl="/api/1" isActive />,
+      { queryClient: createTestQueryClient() },
+    );
+    expect(await screen.findByText('No past versions of this dataset are available yet.')).toBeInTheDocument();
+    expect(screen.queryByText(/Archives began/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /archives/i })).not.toBeInTheDocument();
   });
 });

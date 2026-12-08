@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { ApiDocsSwaggerUIPluginProps } from '../utilities/ApiDocsSwaggerUIPlugin';
 
 export type DistributionType = {
@@ -68,6 +69,13 @@ export type SchemaType = {
   }
 }
 
+export type PastVersionsArchiveLink = {
+  url: string;
+  label: string;
+};
+
+export type PastVersionsMessage = (archiveLink: ReactNode | null, startDate?: string) => ReactNode;
+
 export type DatasetPageType = {
   id: string,
   rootUrl: string,
@@ -90,6 +98,9 @@ export type DatasetPageType = {
   showDateDetails?: boolean,
   showPastVersions?: boolean,
   pastVersionsStartDate?: string,
+  pastVersionsEmptyMessage?: PastVersionsMessage,
+  pastVersionsPopulatedMessage?: PastVersionsMessage,
+  pastVersionsArchiveLink?: (dataset: DatasetType) => PastVersionsArchiveLink | undefined,
   updateDateMonthYearOnly?: boolean,
   topicDetails?: Array<Topic>
   showTagsOnOverview?: boolean
