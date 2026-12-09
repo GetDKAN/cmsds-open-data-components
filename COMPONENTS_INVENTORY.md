@@ -29,7 +29,7 @@ This document provides a comprehensive inventory of all components, services, te
 | Component | [DatasetListSubmenu](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetListSubmenu) | ✅ Public | ❌ No Story | ✅ Has Tests |
 | Component | [DatasetListSubmenuItem](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetListSubmenuItem) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
 | Component | [DatasetOverviewTab](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetOverviewTab) | ❌ Internal | ❌ No Story | ✅ Has Tests |
-| Component | [DatasetPastVersionsTab](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetPastVersionsTab) | ✅ Public | ✅ Has Story | ✅ Has Tests |
+| Component | [DatasetPastVersionsTab](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetPastVersionsTab) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
 | Component | [DatasetSearchFacets](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetSearchFacets) | ✅ Public | ✅ Has Story | ✅ Has Tests |
 | Component | [DatasetSearchListItem](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetSearchListItem) | ✅ Public | ❌ No Story | ✅ Has Tests |
 | Component | [DatasetTableTab](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetTableTab) | ✅ Public (as DatasetTable) | ✅ Has Story | ✅ Has Tests |
@@ -130,8 +130,8 @@ This document provides a comprehensive inventory of all components, services, te
 ---
 
 ### Export Summary
-- **Public**: 55 items (33 components, 10 templates, 5 services, 0 hooks, 4 contexts, 2 asset)
-- **Internal**: 39 items (30 components, 0 templates, 0 services, 6 utilities, 3 types, 0 asset)
+- **Public**: 54 items (32 components, 10 templates, 5 services, 0 hooks, 4 contexts, 2 asset)
+- **Internal**: 40 items (31 components, 0 templates, 0 services, 6 utilities, 3 types, 0 asset)
 
 ---
 
