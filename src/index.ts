@@ -68,6 +68,7 @@ export { default as withQueryProvider } from './utilities/QueryProvider/QueryPro
 export type { SubmenuElementProps } from './types/misc';
 
 // Utilities
+export { formatArchiveSize } from './components/DatasetPastVersionsTab/formatArchiveSize';
 export { acaToParams } from './utilities/aca';
 
 // Assets

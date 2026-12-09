@@ -74,9 +74,9 @@ The default tab is Data Table when the distribution is CSV, otherwise Overview.
       control: 'boolean',
       description: 'When true, the table toolbar is hidden, providing a simpler read-only view of the data. Useful for embedded or display-only scenarios.',
     },
-    showPastVersions: {
-      control: 'boolean',
-      description: 'When true, displays the Past Versions archive tab.',
+    pastVersions: {
+      control: 'object',
+      description: 'Configuration for the Past Versions archive tab.',
     },
     hideDataDictionary: {
       control: 'boolean',
@@ -112,7 +112,7 @@ type Story = StoryObj<typeof Dataset>;
 const defaultArgs = {
   id: "wb6u-x2ny",
   rootUrl: '/api/1',
-  showPastVersions: false,
+  pastVersions: { enabled: false },
   customColumns: [
     { header: 'NPN', accessor: 'npn' },
     { header: 'Applicable Plan Year', accessor: 'applicable_plan_year' },

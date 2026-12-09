@@ -61,16 +61,20 @@ const Dataset = ({
   enableEmptyFilters = false,
   tabHrefPrepend = '',
   showDateDetails = false,
-  showPastVersions = false,
-  pastVersionsStartDate,
-  pastVersionsEmptyMessage,
-  pastVersionsPopulatedMessage,
-  pastVersionsArchiveLink,
+  pastVersions = {},
   updateDateMonthYearOnly = false,
   topicDetails = [],
   showTagsOnOverview = false,
   swaggerButtonClassNames = {},
 }: DatasetPageType) => {
+  const {
+    enabled: showPastVersions = false,
+    startDate,
+    emptyMessage,
+    populatedMessage,
+    archiveLink: getPastVersionsArchiveLink,
+  } = pastVersions;
+
   const tabHref = `/dataset/${id}`;
   const options = location.search
     ? { ...qs.parse(location.search, { ignoreQueryPrefix: true }) }
@@ -83,7 +87,7 @@ const Dataset = ({
   const { dataset, isPending } = useMetastoreDataset(id, rootUrl);
   const title = dataset.title ? dataset.title : '';
   const pastVersionsArchive = showPastVersions
-    ? pastVersionsArchiveLink?.(dataset)
+    ? getPastVersionsArchiveLink?.(dataset)
     : undefined;
   const metadataMapping = {
     ...defaultMetadataMapping,
@@ -323,11 +327,12 @@ const Dataset = ({
                         id={id}
                         rootUrl={rootUrl}
                         isActive={selectedTab === 'past-versions'}
-                        startDate={pastVersionsStartDate}
-                        emptyMessage={pastVersionsEmptyMessage}
-                        populatedMessage={pastVersionsPopulatedMessage}
-                        archiveLinkUrl={pastVersionsArchive?.url}
-                        archiveLinkLabel={pastVersionsArchive?.label}
+                        pastVersions={{
+                          startDate,
+                          emptyMessage,
+                          populatedMessage,
+                          archiveLink: pastVersionsArchive,
+                        }}
                       />
                     </TabPanel>
                   )}

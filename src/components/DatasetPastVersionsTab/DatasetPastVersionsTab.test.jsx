@@ -10,11 +10,12 @@ const renderTab = () => renderWithProviders(
   <DatasetPastVersionsTab
     id="demo"
     rootUrl="/api/1"
-    startDate="January 1, 2025"
-    emptyMessage={(link, date) => <>No versions since {date}. {link}</>}
-    populatedMessage={(link, date) => <>Versions since {date}. {link}</>}
-    archiveLinkUrl="/collections/health/history"
-    archiveLinkLabel="Health collection archives"
+    pastVersions={{
+      startDate: "January 1, 2025",
+      emptyMessage: (link, date) => <>No versions since {date}. {link}</>,
+      populatedMessage: (link, date) => <>Versions since {date}. {link}</>,
+      archiveLink: { url: "/collections/health/history", label: "Health collection archives" },
+    }}
     isActive
   />,
   { queryClient: createTestQueryClient() },

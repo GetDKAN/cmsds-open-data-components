@@ -1,5 +1,4 @@
 import React, { useContext, useState } from 'react';
-import type { ReactNode } from 'react';
 import axios from 'axios';
 import qs from 'qs';
 import { Link } from 'react-router-dom';
@@ -8,6 +7,7 @@ import { Accordion, AccordionItem, Spinner } from '@cmsgov/design-system';
 import { ACAContext } from '../../utilities/ACAContext';
 import { acaToParams } from '../../utilities/aca';
 import { formatArchiveSize } from './formatArchiveSize';
+import type { PastVersionsTabConfig } from '../../types/dataset';
 import PastVersionsDownloadIcon from './icons/PastVersionsDownloadIcon';
 import ChevronRightIcon from '../../assets/icons/chevronright';
 import './DatasetPastVersionsTab.scss';
@@ -21,11 +21,7 @@ type Props = {
   id: string;
   rootUrl: string;
   isActive: boolean;
-  startDate?: string;
-  emptyMessage?: (archiveLink: ReactNode | null, startDate?: string) => ReactNode;
-  populatedMessage?: (archiveLink: ReactNode | null, startDate?: string) => ReactNode;
-  archiveLinkUrl?: string;
-  archiveLinkLabel?: string;
+  pastVersions?: PastVersionsTabConfig;
 };
 
 
@@ -44,8 +40,9 @@ const getFileType = (file: string): string => {
 };
 
 const DatasetPastVersionsTab = ({
-  id, rootUrl, isActive, startDate, emptyMessage, populatedMessage, archiveLinkUrl, archiveLinkLabel,
+  id, rootUrl, isActive, pastVersions = {},
 }: Props) => {
+  const { startDate, emptyMessage, populatedMessage, archiveLink } = pastVersions;
   const { ACA } = useContext(ACAContext);
   const [collapsedYears, setCollapsedYears] = useState<string[]>([]);
   const { data, isPending, error } = useQuery({
@@ -71,11 +68,11 @@ const DatasetPastVersionsTab = ({
   }, {});
   const years = Object.keys(groups).sort((a, b) => b.localeCompare(a));
 
-  const archiveLink = archiveLinkUrl && archiveLinkLabel
-    ? <Link to={archiveLinkUrl}>{archiveLinkLabel}</Link>
+  const archiveLinkElement = archiveLink
+    ? <Link to={archiveLink.url}>{archiveLink.label}</Link>
     : null;
-  const defaultEmptyMessage = <>No past versions of this dataset are available yet.{startDate ? ` Archives began ${startDate}.` : ''}{archiveLink && <> For more archives, see the {archiveLink}.</>}</>;
-  const defaultPopulatedMessage = <>This list shows past versions of this dataset{startDate ? `, starting ${startDate}` : ''}.{archiveLink && <> For more archives, see the {archiveLink}.</>}</>;
+  const defaultEmptyMessage = <>No past versions of this dataset are available yet.{startDate ? ` Archives began ${startDate}.` : ''}{archiveLinkElement && <> For more archives, see the {archiveLinkElement}.</>}</>;
+  const defaultPopulatedMessage = <>This list shows past versions of this dataset{startDate ? `, starting ${startDate}` : ''}.{archiveLinkElement && <> For more archives, see the {archiveLinkElement}.</>}</>;
 
   if (!isActive) return null;
   if (isPending) return <Spinner aria-valuetext="Loading past versions" role="status" className="ds-u-margin--3" />;
@@ -85,7 +82,7 @@ const DatasetPastVersionsTab = ({
     return (
       <section className="dataset-past-versions" aria-labelledby="past-versions-heading">
         <h2 id="past-versions-heading" className="ds-text-heading--2xl">Past Versions</h2>
-        <p className="dataset-past-versions__description">{emptyMessage ? emptyMessage(archiveLink, startDate) : defaultEmptyMessage}</p>
+        <p className="dataset-past-versions__description">{emptyMessage ? emptyMessage(archiveLinkElement, startDate) : defaultEmptyMessage}</p>
       </section>
     );
   }
@@ -93,7 +90,7 @@ const DatasetPastVersionsTab = ({
   return (
     <section className="dataset-past-versions" aria-labelledby="past-versions-heading">
       <h2 id="past-versions-heading" className="ds-text-heading--2xl">Past Versions</h2>
-      <p className="dataset-past-versions__description">{populatedMessage ? populatedMessage(archiveLink, startDate) : defaultPopulatedMessage}</p>
+      <p className="dataset-past-versions__description">{populatedMessage ? populatedMessage(archiveLinkElement, startDate) : defaultPopulatedMessage}</p>
       {years.map((year) => {
         const isExpanded = !collapsedYears.includes(year);
         return (

@@ -19,11 +19,15 @@ const meta: Meta<typeof DatasetPastVersionsTab> = {
     id: 'xcdc-v8bm',
     rootUrl: '/api/1',
     isActive: true,
-    startDate: 'January 1, 2025',
-    emptyMessage: (archiveLink, startDate) => <>No dataset versions since {startDate}. {archiveLink}</>,
-    populatedMessage: (archiveLink, startDate) => <>Dataset versions since {startDate}. {archiveLink}</>,
-    archiveLinkUrl: '/collections/sample/archive',
-    archiveLinkLabel: 'Sample collection archives',
+    pastVersions: {
+      startDate: 'January 1, 2025',
+      emptyMessage: (archiveLink, startDate) => <>No dataset versions since {startDate}. {archiveLink}</>,
+      populatedMessage: (archiveLink, startDate) => <>Dataset versions since {startDate}. {archiveLink}</>,
+      archiveLink: {
+        url: '/collections/sample/archive',
+        label: 'Sample collection archives',
+      },
+    },
   },
 };
 

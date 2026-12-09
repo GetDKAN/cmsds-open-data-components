@@ -76,6 +76,21 @@ export type PastVersionsArchiveLink = {
 
 export type PastVersionsMessage = (archiveLink: ReactNode | null, startDate?: string) => ReactNode;
 
+export type PastVersionsConfig = {
+  enabled?: boolean;
+  startDate?: string;
+  emptyMessage?: PastVersionsMessage;
+  populatedMessage?: PastVersionsMessage;
+  archiveLink?: (dataset: DatasetType) => PastVersionsArchiveLink | undefined;
+};
+
+export type PastVersionsTabConfig = {
+  startDate?: string;
+  emptyMessage?: PastVersionsMessage;
+  populatedMessage?: PastVersionsMessage;
+  archiveLink?: PastVersionsArchiveLink;
+};
+
 export type DatasetPageType = {
   id: string,
   rootUrl: string,
@@ -96,11 +111,7 @@ export type DatasetPageType = {
   enableEmptyFilters?: boolean,
   tabHrefPrepend?: string,
   showDateDetails?: boolean,
-  showPastVersions?: boolean,
-  pastVersionsStartDate?: string,
-  pastVersionsEmptyMessage?: PastVersionsMessage,
-  pastVersionsPopulatedMessage?: PastVersionsMessage,
-  pastVersionsArchiveLink?: (dataset: DatasetType) => PastVersionsArchiveLink | undefined,
+  pastVersions?: PastVersionsConfig,
   updateDateMonthYearOnly?: boolean,
   topicDetails?: Array<Topic>
   showTagsOnOverview?: boolean

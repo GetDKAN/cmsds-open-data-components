@@ -50,7 +50,7 @@ describe('<Dataset />', () => {
       <Dataset
         rootUrl={rootUrl}
         id={"4eaa5ebe-62f7-402e-a407-963cd380688b"}
-        showPastVersions
+        pastVersions={{ enabled: true }}
       />,
     );
     await waitFor(() => {
@@ -70,10 +70,12 @@ describe('<Dataset />', () => {
       <Dataset
         rootUrl={rootUrl}
         id="4eaa5ebe-62f7-402e-a407-963cd380688b"
-        showPastVersions
-        pastVersionsStartDate="January 1, 2025"
-        pastVersionsEmptyMessage={(archiveLink, startDate) => <>Configured since {startDate}. {archiveLink}</>}
-        pastVersionsArchiveLink={() => ({ url: '/my-site/archive', label: 'My site archives' })}
+        pastVersions={{
+          enabled: true,
+          startDate: "January 1, 2025",
+          emptyMessage: (archiveLink, startDate) => <>Configured since {startDate}. {archiveLink}</>,
+          archiveLink: () => ({ url: '/my-site/archive', label: 'My site archives' }),
+        }}
       />,
     );
     expect(await screen.findByText(/Configured since January 1, 2025/)).toBeInTheDocument();
