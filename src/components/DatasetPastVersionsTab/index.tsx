@@ -8,6 +8,9 @@ import { Accordion, AccordionItem, Spinner } from '@cmsgov/design-system';
 import { ACAContext } from '../../utilities/ACAContext';
 import { acaToParams } from '../../utilities/aca';
 import { formatArchiveSize } from './formatArchiveSize';
+import PastVersionsDownloadIcon from './icons/PastVersionsDownloadIcon';
+import ChevronRightIcon from '../../assets/icons/chevronright';
+import './DatasetPastVersionsTab.scss';
 
 type ArchiveEntry = {
   date: string;
@@ -80,27 +83,29 @@ const DatasetPastVersionsTab = ({
 
   if (!entries.length) {
     return (
-      <section aria-labelledby="past-versions-heading">
+      <section className="dataset-past-versions" aria-labelledby="past-versions-heading">
         <h2 id="past-versions-heading" className="ds-text-heading--2xl">Past Versions</h2>
-        <p>{emptyMessage ? emptyMessage(archiveLink, startDate) : defaultEmptyMessage}</p>
+        <p className="dataset-past-versions__description">{emptyMessage ? emptyMessage(archiveLink, startDate) : defaultEmptyMessage}</p>
       </section>
     );
   }
 
   return (
-    <section aria-labelledby="past-versions-heading">
+    <section className="dataset-past-versions" aria-labelledby="past-versions-heading">
       <h2 id="past-versions-heading" className="ds-text-heading--2xl">Past Versions</h2>
-      <p>{populatedMessage ? populatedMessage(archiveLink, startDate) : defaultPopulatedMessage}</p>
+      <p className="dataset-past-versions__description">{populatedMessage ? populatedMessage(archiveLink, startDate) : defaultPopulatedMessage}</p>
       {years.map((year) => {
         const isExpanded = !collapsedYears.includes(year);
         return (
-          <Accordion key={year} bordered>
+          <Accordion key={year} className="dataset-past-versions__accordion">
             <AccordionItem
               heading={year}
               isControlledOpen={isExpanded}
               onChange={() => setCollapsedYears((current) => isExpanded
                 ? [...current, year]
                 : current.filter((item) => item !== year))}
+              openIconComponent={ChevronRightIcon}
+              closeIconComponent={ChevronRightIcon}
             >
               <ul className="ds-u-padding-left--0">
                 {groups[year].map((entry, index) => {
@@ -110,9 +115,16 @@ const DatasetPastVersionsTab = ({
                   const formattedSize = formatArchiveSize(entry.size || 0);
                   const sizeText = `${formattedSize.size} ${formattedSize.sizeLabel}`;
                   return (
-                    <li key={`${entry.date}-${index}`} className="ds-l-row ds-u-justify-content--between ds-u-padding-y--1">
-                      <a href={file} download aria-label={`Download ${formattedDate} version (${fileType}, ${sizeText})`}>{formattedDate}</a>
-                      <span>{fileType} · {sizeText}</span>
+                    <li key={`${entry.date}-${index}`} className="dataset-past-versions__entry ds-l-row ds-u-justify-content--between ds-u-padding-y--1">
+                      <a className="dataset-past-versions__download-link" href={file} download aria-label={`Download ${formattedDate} version (${fileType}, ${sizeText})`}>
+                        <PastVersionsDownloadIcon />
+                        <span>{formattedDate}</span>
+                      </a>
+                      <span className="dataset-past-versions__metadata">
+                        <span>{fileType}</span>
+                        <span className="dataset-past-versions__metadata-separator" aria-hidden="true">·</span>
+                        <span>{sizeText}</span>
+                      </span>
                     </li>
                   );
                 })}

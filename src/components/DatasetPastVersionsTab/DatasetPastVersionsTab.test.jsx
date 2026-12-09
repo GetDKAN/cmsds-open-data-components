@@ -33,13 +33,14 @@ describe('<DatasetPastVersionsTab />', () => {
     expect(axios.get.mock.calls[0][0]).toContain('/archive/individual/relative/identifier/demo');
     const yearButtons = screen.getAllByRole('button');
     expect(yearButtons.map((button) => button.textContent)).toEqual(['2026', '2025']);
-    const dates = screen.getAllByRole('link').map((link) => link.textContent).filter((text) => /^\d/.test(text));
+    const dates = screen.getAllByRole('link').filter((link) => link.querySelector('span')).map((link) => link.querySelector('span').textContent);
     expect(dates).toEqual(['9/30/2026', '7/1/2026', '12/1/2025']);
     expect(screen.getByRole('link', { name: 'Download 9/30/2026 version (CSV, 8 MB)' })).toHaveAttribute('href', versions.data[0].resource_files[0]);
     expect(screen.getByRole('link', { name: 'Health collection archives' })).toHaveAttribute('href', '/collections/health/history');
     expect(screen.getByText(/Versions since January 1, 2025/)).toBeInTheDocument();
-    expect(screen.getByText('CSV · 8 MB')).toBeInTheDocument();
-    expect(screen.getByText('CSV · 23 KB')).toBeInTheDocument();
+    expect(screen.getAllByText('CSV')).toHaveLength(3);
+    expect(screen.getByText('8 MB')).toBeInTheDocument();
+    expect(screen.getByText('23 KB')).toBeInTheDocument();
     expect(screen.queryByText('6/1/2025')).not.toBeInTheDocument();
     expect(screen.queryByText(/demo_2026/)).not.toBeInTheDocument();
   });
