@@ -3,13 +3,13 @@ import axios from 'axios';
 import qs from 'qs';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Accordion, AccordionItem, Spinner } from '@cmsgov/design-system';
+import { Spinner } from '@cmsgov/design-system';
 import { ACAContext } from '../../utilities/ACAContext';
 import { acaToParams } from '../../utilities/aca';
 import { formatArchiveSize } from './formatArchiveSize';
 import type { PastVersionsTabConfig } from '../../types/dataset';
 import PastVersionsDownloadIcon from './icons/PastVersionsDownloadIcon';
-import ChevronRightIcon from '../../assets/icons/chevronright';
+import ChevronToggleIcon from './ChevronToggleIcon';
 import './DatasetPastVersionsTab.scss';
 
 type ArchiveEntry = {
@@ -93,16 +93,35 @@ const DatasetPastVersionsTab = ({
       <p className="dataset-past-versions__description">{populatedMessage ? populatedMessage(archiveLinkElement, startDate) : defaultPopulatedMessage}</p>
       {years.map((year) => {
         const isExpanded = !collapsedYears.includes(year);
+        const panelId = `${year}-annual-files-panel`;
+        const toggleId = `${year}-annual-files-toggle`;
+
         return (
-          <Accordion key={year} className="dataset-past-versions__accordion">
-            <AccordionItem
-              heading={year}
-              isControlledOpen={isExpanded}
-              onChange={() => setCollapsedYears((current) => isExpanded
-                ? [...current, year]
-                : current.filter((item) => item !== year))}
-              openIconComponent={ChevronRightIcon}
-              closeIconComponent={ChevronRightIcon}
+          <div
+            key={year}
+            id={`${year}-annual-files`}
+            className="toggle-block-container toggle-block dataset-past-versions__accordion"
+          >
+            <h3 className="toggle-block-title ds-text-heading--2xl">
+              <button
+                id={toggleId}
+                type="button"
+                aria-expanded={isExpanded}
+                aria-controls={panelId}
+                onClick={() => setCollapsedYears((current) => isExpanded
+                  ? [...current, year]
+                  : current.filter((item) => item !== year))}
+              >
+                <ChevronToggleIcon isExpanded={isExpanded} className="toggle-block-title-icon" />
+                <span className="toggle-block-title-text">{year}</span>
+              </button>
+            </h3>
+            <div
+              id={panelId}
+              className={`toggle-block-panel toggle-block-inner ${isExpanded ? 'open' : 'closed'}`}
+              role="region"
+              aria-labelledby={toggleId}
+              hidden={!isExpanded}
             >
               <ul className="ds-u-padding-left--0">
                 {groups[year].map((entry, index) => {
@@ -117,17 +136,20 @@ const DatasetPastVersionsTab = ({
                         <PastVersionsDownloadIcon />
                         <span>{formattedDate}</span>
                       </a>
-                      <span className="dataset-past-versions__metadata">
-                        <span>{fileType}</span>
-                        <span className="dataset-past-versions__metadata-separator" aria-hidden="true">·</span>
-                        <span>{sizeText}</span>
-                      </span>
+                      <div className="dataset-past-versions__metadata">
+                        <span className="file-type">{fileType}</span>
+                        <span className="bullet-point" aria-hidden="true">&bull;</span>
+                        <span className="total-size">
+                          {formattedSize.size}&nbsp;
+                          <span className="size-unit">{formattedSize.sizeLabel}</span>
+                        </span>
+                      </div>
                     </li>
                   );
                 })}
               </ul>
-            </AccordionItem>
-          </Accordion>
+            </div>
+          </div>
         );
       })}
     </section>

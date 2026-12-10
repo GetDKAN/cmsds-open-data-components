@@ -40,8 +40,13 @@ describe('<DatasetPastVersionsTab />', () => {
     expect(screen.getByRole('link', { name: 'Health collection archives' })).toHaveAttribute('href', '/collections/health/history');
     expect(screen.getByText(/Versions since January 1, 2025/)).toBeInTheDocument();
     expect(screen.getAllByText('CSV')).toHaveLength(3);
-    expect(screen.getByText('8 MB')).toBeInTheDocument();
-    expect(screen.getByText('23 KB')).toBeInTheDocument();
+    expect(screen.getByText((_, element) =>
+      element.classList.contains('total-size') && element.textContent.replace(/\s/g, ' ').trim() === '8 MB'
+    )).toBeInTheDocument();
+
+    expect(screen.getByText((_, element) =>
+      element.classList.contains('total-size') && element.textContent.replace(/\s/g, ' ').trim() === '23 KB'
+    )).toBeInTheDocument();
     expect(screen.queryByText('6/1/2025')).not.toBeInTheDocument();
     expect(screen.queryByText(/demo_2026/)).not.toBeInTheDocument();
   });
