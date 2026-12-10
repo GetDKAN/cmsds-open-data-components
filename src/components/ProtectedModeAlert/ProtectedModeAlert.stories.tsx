@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { http, HttpResponse } from 'msw';
-import ProtectedModeAlert from './ProtectedModeAlert';
+import ProtectedModeAlert from '.';
 
 const STATUS_PATH = '/sites/default/files/dkan_api_status.json';
 
