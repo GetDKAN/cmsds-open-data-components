@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/jest-globals';
 import useProtectedMode from '../../services/useProtectedMode';
-import ProtectedModeAlert from './ProtectedModeAlert';
+import ProtectedModeAlert from '.';
 
 jest.mock('../../services/useProtectedMode');
 
