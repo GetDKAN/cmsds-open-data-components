@@ -34,7 +34,7 @@ const DatasetDescription = (
   }, [resource, distribution, dataset, customDescription]);
   
   return (
-    <div className={'ds-u-measure--wide ds-u-margin-bottom--7'}>
+    <div className={'ds-u-measure--wide ds-u-margin-bottom--3'}>
       <div className="ds-u-margin-top--0 dc-c-metadata-description">
         {typeof description === "string" ? (
           <div

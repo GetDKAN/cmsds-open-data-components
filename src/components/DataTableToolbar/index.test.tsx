@@ -1,5 +1,7 @@
 import React from 'react';
+import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { render, screen, fireEvent } from '@testing-library/react';
+import '@testing-library/jest-dom/jest-globals';
 import DataTableToolbar from './index';
 import { ResourceType, ColumnType } from '../../types/dataset';
 import { FilterChipProps } from '../FilterChip';
@@ -76,6 +78,7 @@ Object.defineProperty(window, 'localStorage', {
 describe('DataTableToolbar', () => {
   const defaultProps = {
     resource: {
+      error: null,
       columns: ['col1', 'col2', 'col3'],
       count: 100,
       totalRows: 100,
@@ -147,6 +150,15 @@ describe('DataTableToolbar', () => {
     expect(screen.getByTestId('manage-columns')).toBeInTheDocument();
     expect(screen.getByTestId('display-settings')).toBeInTheDocument();
     expect(screen.getByTestId('full-screen-button')).toBeInTheDocument();
+  });
+
+  it('shows unavailable filter and column controls in protected mode', () => {
+    render(<DataTableToolbar {...defaultProps} inProtectedMode />);
+
+    expect(screen.queryByTestId('filter-dataset')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('manage-columns')).not.toBeInTheDocument();
+    expect(screen.getByText('Filter Datasets')).toBeInTheDocument();
+    expect(screen.getByText('Manage Columns')).toBeInTheDocument();
   });
 
   it('does not render table controls when datasetTableControls is false', () => {

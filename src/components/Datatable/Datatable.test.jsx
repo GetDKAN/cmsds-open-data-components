@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, act } from "@testing-library/react";
+import { render, screen, act, fireEvent } from "@testing-library/react";
 import DataTable from "./Datatable";
 import { MockDataTableActionsProvider } from "../DatasetTableTab/DataTableActionsContext";
 import DataTableContext from "../../templates/Dataset/DataTableContext";
@@ -148,5 +148,20 @@ describe("Datatable live regions", () => {
       expect(getLoadingRegion()).toHaveTextContent("Dataset loading");
       expect(getNoResultsRegion()).toHaveTextContent("");
     });
+  });
+});
+
+describe("Datatable protected mode", () => {
+  it("disables column sorting", () => {
+    const setSort = jest.fn();
+    renderDataTable({ inProtectedMode: true, canResize: true }, { setSort });
+
+    const sortButton = screen.getByRole("button", { name: "ndc1 sort order" });
+    expect(sortButton).toBeDisabled();
+    expect(screen.getByRole("columnheader", { name: "ndc1" })).toHaveAttribute("aria-sort", "none");
+
+    setSort.mockClear();
+    fireEvent.click(sortButton);
+    expect(setSort).not.toHaveBeenCalled();
   });
 });

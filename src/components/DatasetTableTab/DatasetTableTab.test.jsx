@@ -28,6 +28,22 @@ describe('<DatasetTableTab />', () => {
     expect(screen.getByRole("table")).toBeInTheDocument();
     expect(screen.getByRole("navigation")).toHaveClass("ds-c-pagination");
   });
+  test("disables pagination and shows one page in protected mode", () => {
+    render(
+      <DataTableContext.Provider value={{
+        resource: resource,
+        distribution: distribution.distribution[0],
+        rootUrl: "test/api/"
+      }} >
+        <DataTableStateWrapper inProtectedMode />
+      </DataTableContext.Provider>
+    );
+
+    const pagination = screen.getByRole("navigation", { name: /Page 1 of 1/ });
+    expect(pagination.querySelectorAll(".ds-c-pagination__current-page, .ds-c-pagination__pages button")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: /previous/i })).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("link", { name: /next/i })).toHaveAttribute("aria-disabled", "true");
+  });
   test("Renders data dictionary info banner if prop is provided", () => {
     render(
       <DataTableContext.Provider value={{
