@@ -120,7 +120,6 @@ const DatasetTable = ({
           className={isModal ? 'dkan-datatable-fullscreen-mode' : ''}
         >
           <DataTable
-
             canResize={true}
             columns={columns}
             sortTransform={transformTableSortToQuerySort}

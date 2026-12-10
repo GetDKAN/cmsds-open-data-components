@@ -126,6 +126,34 @@ describe('DataTableToolbar', () => {
     expect(screen.getByTestId('data-table-page-results')).toBeInTheDocument();
   });
 
+  it('defaults missing conditions to an empty list', () => {
+    const resource = { ...defaultProps.resource, conditions: undefined } as unknown as ResourceType;
+    render(<DataTableToolbar {...defaultProps} resource={resource} />);
+
+    expect(screen.queryByText('Selected filters')).not.toBeInTheDocument();
+  });
+
+  it('hides page results and aligns controls to the end when results are disabled', () => {
+    render(<DataTableToolbar {...defaultProps} showTableResults={false} />);
+
+    expect(screen.queryByTestId('data-table-page-results')).not.toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'toolbar' }).firstElementChild).toHaveClass('ds-u-justify-content--end');
+  });
+
+  it('shows hidden columns when filtering is disabled but column management is enabled', () => {
+    render(
+      <DataTableToolbar
+        {...defaultProps}
+        showFilterDatasetButton={false}
+        columnVisibility={{ col1: false, col2: true, col3: true }}
+      />
+    );
+
+    expect(screen.queryByTestId('filter-dataset')).not.toBeInTheDocument();
+    expect(screen.getByTestId('manage-columns')).toBeInTheDocument();
+    expect(screen.getByTestId('filter-chip')).toHaveTextContent('1 Column Hidden');
+  });
+
   it('does not render page results when loading', () => {
     const loadingProps = {
       ...defaultProps,
