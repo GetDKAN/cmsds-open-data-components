@@ -55,7 +55,7 @@ This document provides a comprehensive inventory of all components, services, te
 | Component | [NavBar](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/NavBar) | ✅ Public | ❌ No Story | ✅ Has Tests |
 | Component | [NavLink](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/NavLink) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
 | Component | [PageHeader](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/PageHeader) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
-| Component | [ProtectedModeAlert](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/ProtectedModeAlert) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
+| Component | [ProtectedModeAlert](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/ProtectedModeAlert) | ✅ Public | ✅ Has Story | ✅ Has Tests |
 | Component | [Resource](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/Resource) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
 | Component | [ResourceFooter](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/ResourceFooter) | ✅ Public | ✅ Has Story | ✅ Has Tests |
 | Component | [ResourceHeader](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/ResourceHeader) | ✅ Public | ✅ Has Story | ✅ Has Tests |
@@ -131,8 +131,8 @@ This document provides a comprehensive inventory of all components, services, te
 ---
 
 ### Export Summary
-- **Public**: 54 items (32 components, 10 templates, 5 services, 0 hooks, 4 contexts, 2 asset)
-- **Internal**: 41 items (31 components, 0 templates, 1 services, 6 utilities, 3 types, 0 asset)
+- **Public**: 55 items (33 components, 10 templates, 5 services, 0 hooks, 4 contexts, 2 asset)
+- **Internal**: 40 items (30 components, 0 templates, 1 services, 6 utilities, 3 types, 0 asset)
 
 ---
 

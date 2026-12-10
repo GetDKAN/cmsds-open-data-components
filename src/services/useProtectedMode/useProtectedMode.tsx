@@ -34,8 +34,12 @@ const useProtectedMode = ({ baseUrl = '' }: useProtectedModeArgs) => {
     };
 
     fetchData();
+    const interval = setInterval(fetchData, 2 * 60 * 1000); // Poll every 2 minutes
 
-    return () => controller.abort()
+    return () => {
+      clearInterval(interval);
+      controller.abort();
+    };
   }, [baseUrl]);
 
   return inProtectedMode;

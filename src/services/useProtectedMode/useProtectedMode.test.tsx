@@ -25,8 +25,55 @@ describe('useProtectedMode', () => {
   });
 
   afterEach(() => {
+    jest.useRealTimers();
     global.fetch = originalFetch;
     consoleErrorSpy.mockRestore();
+  });
+
+  it('polls every two minutes and stops on unmount', async () => {
+    jest.useFakeTimers();
+    mockFetchResponse({ mode: 'normal' });
+    const { result, unmount } = renderHook(() => useProtectedMode({}));
+
+    await act(async () => {});
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(result.current).toBe(false);
+
+    mockFetchResponse({ mode: 'protected' });
+    await act(async () => { jest.advanceTimersByTime(119999); });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    await act(async () => { jest.advanceTimersByTime(1); });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(result.current).toBe(true);
+
+    mockFetchResponse({ mode: 'normal' });
+    await act(async () => { jest.advanceTimersByTime(120000); });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(result.current).toBe(false);
+
+    unmount();
+    await act(async () => { jest.advanceTimersByTime(120000); });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+  });
+
+  it('restarts the polling interval when baseUrl changes', async () => {
+    jest.useFakeTimers();
+    mockFetchResponse({ mode: 'normal' });
+    const { rerender } = renderHook(({ baseUrl }) => useProtectedMode({ baseUrl }), {
+      initialProps: { baseUrl: 'https://one.example.com' },
+    });
+
+    await act(async () => { jest.advanceTimersByTime(60000); });
+    rerender({ baseUrl: 'https://two.example.com' });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    await act(async () => { jest.advanceTimersByTime(60000); });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+
+    await act(async () => { jest.advanceTimersByTime(60000); });
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    expect(fetchMock).toHaveBeenLastCalledWith(`https://two.example.com${STATUS_PATH}`, expect.anything());
   });
 
   it('returns false before the status check resolves', () => {
