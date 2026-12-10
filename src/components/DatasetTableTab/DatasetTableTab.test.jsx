@@ -1,9 +1,20 @@
 import React from 'react';
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act, fireEvent } from '@testing-library/react';
+import { Pagination } from '@cmsgov/design-system';
 import DataTableStateWrapper from './DataTableStateWrapper';
+import DatasetTable, { prepareColumns } from '.';
+import { DataTableActionsContext } from './DataTableActionsContext';
 import * as resource from "../../tests/fixtures/resource.json";
 import * as distribution from "../../tests/fixtures/distribution.json";
 import DataTableContext from "../../templates/Dataset/DataTableContext";
+
+jest.mock('@cmsgov/design-system', () => {
+  const actual = jest.requireActual('@cmsgov/design-system');
+  return {
+    ...actual,
+    Pagination: jest.fn((props) => jest.requireActual('react').createElement(actual.Pagination, props)),
+  };
+});
 
 describe('<DatasetTableTab />', () => {
   let scrollToSpy;
@@ -27,6 +38,121 @@ describe('<DatasetTableTab />', () => {
 
     expect(screen.getByRole("table")).toBeInTheDocument();
     expect(screen.getByRole("navigation")).toHaveClass("ds-c-pagination");
+  });
+  test("prepares column headers from descriptions or column names", () => {
+    expect(prepareColumns(['name', 'code'], {
+      fields: { name: { description: 'Name' }, code: { description: '' } },
+    })).toEqual([
+      { header: 'Name', accessor: 'name' },
+      { header: 'code', accessor: 'code' },
+    ]);
+    expect(prepareColumns(['name'], undefined)).toEqual([
+      { header: 'name', accessor: 'name' },
+    ]);
+  });
+  test("updates the offset and page when pagination changes", () => {
+    const setOffset = jest.fn();
+    render(
+      <DataTableContext.Provider value={{
+        resource: { ...resource, count: 30, limit: 10, setOffset },
+        distribution: distribution.distribution[0],
+        rootUrl: "test/api/"
+      }} >
+        <DataTableStateWrapper />
+      </DataTableContext.Provider>
+    );
+
+    fireEvent.click(screen.getByRole("link", { name: /next/i }));
+
+    expect(setOffset).toHaveBeenCalledWith(10);
+    expect(screen.getByRole("navigation", { name: /Page 2 of 3/ })).toBeInTheDocument();
+  });
+  test("renders full custom column definitions", () => {
+    render(
+      <DataTableContext.Provider value={{
+        resource,
+        distribution: distribution.distribution[0],
+        rootUrl: "test/api/",
+        customColumns: [{ header: 'Custom header', accessor: 'ndc1' }],
+      }}>
+        <DataTableStateWrapper />
+      </DataTableContext.Provider>
+    );
+
+    expect(screen.getByRole('columnheader', { name: /Custom header/ })).toBeInTheDocument();
+  });
+  test("shows loading when the schema is missing", () => {
+    render(
+      <DataTableContext.Provider value={{
+        resource: { ...resource, schema: undefined },
+        distribution: distribution.distribution[0],
+        rootUrl: "test/api/",
+        customColumns: [null],
+      }}>
+        <DataTableStateWrapper />
+      </DataTableContext.Provider>
+    );
+
+    expect(screen.getByRole('status')).toHaveTextContent('Dataset loading');
+  });
+  test("uses a single page for an empty count and the default page size", () => {
+    render(
+      <DataTableContext.Provider value={{
+        resource: { ...resource, count: 0, limit: 0 },
+        distribution: distribution.distribution[0],
+        rootUrl: "test/api/",
+      }}>
+        <DatasetTable showDisplaySettingsButton={false} />
+      </DataTableContext.Provider>
+    );
+
+    expect(screen.getByRole('navigation', { name: /Page 1 of 1/ })).toBeInTheDocument();
+  });
+  test.each([
+    ['compact', 'ds-u-padding-y--1'],
+    ['expanded', 'ds-u-padding-y--3'],
+  ])("renders %s row density", (tableDensity, paddingClass) => {
+    render(
+      <DataTableContext.Provider value={{
+        resource,
+        distribution: distribution.distribution[0],
+        rootUrl: "test/api/",
+      }}>
+        <DataTableActionsContext.Provider value={{
+          tableDensity,
+          page: 1,
+          setPage: jest.fn(),
+          columnOrder: [],
+          setColumnOrder: jest.fn(),
+          columnVisibility: {},
+          setColumnVisibility: jest.fn(),
+          setTableDensity: jest.fn(),
+        }}>
+          <DatasetTable />
+        </DataTableActionsContext.Provider>
+      </DataTableContext.Provider>
+    );
+
+    expect(screen.getAllByRole('cell')[0]).toHaveClass(paddingClass);
+  });
+  test("ignores page changes in protected mode", () => {
+    const setOffset = jest.fn();
+    Pagination.mockClear();
+    render(
+      <DataTableContext.Provider value={{
+        resource: { ...resource, count: 30, limit: 10, setOffset },
+        distribution: distribution.distribution[0],
+        rootUrl: "test/api/",
+      }}>
+        <DataTableStateWrapper inProtectedMode />
+      </DataTableContext.Provider>
+    );
+
+    const event = { preventDefault: jest.fn() };
+    act(() => Pagination.mock.calls[0][0].onPageChange(event, 2));
+    expect(event.preventDefault).toHaveBeenCalled();
+    expect(setOffset).not.toHaveBeenCalled();
+    expect(screen.getByRole('navigation', { name: /Page 1 of 1/ })).toBeInTheDocument();
   });
   test("disables pagination and shows one page in protected mode", () => {
     render(
