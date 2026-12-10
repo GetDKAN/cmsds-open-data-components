@@ -55,7 +55,7 @@ This document provides a comprehensive inventory of all components, services, te
 | Component | [NavBar](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/NavBar) | ✅ Public | ❌ No Story | ✅ Has Tests |
 | Component | [NavLink](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/NavLink) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
 | Component | [PageHeader](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/PageHeader) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
-| Component | [ProtectedModeAlert](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/ProtectedModeAlert) | ❌ Internal | ❌ No Story | ✅ Has Tests |
+| Component | [ProtectedModeAlert](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/ProtectedModeAlert) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
 | Component | [Resource](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/Resource) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
 | Component | [ResourceFooter](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/ResourceFooter) | ✅ Public | ✅ Has Story | ✅ Has Tests |
 | Component | [ResourceHeader](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/ResourceHeader) | ✅ Public | ✅ Has Story | ✅ Has Tests |
@@ -121,11 +121,11 @@ This document provides a comprehensive inventory of all components, services, te
 
 | Category | Total | With Stories | With Tests | With Both | With Neither |
 |----------|-------|--------------|------------|-----------|--------------|
-| Components | 63 | 40 (63%) | 61 (97%) | 40 (63%) | 2 (3%) |
+| Components | 63 | 41 (65%) | 61 (97%) | 41 (65%) | 2 (3%) |
 | Templates | 10 | 10 (100%) | 10 (100%) | 10 (100%) | 0 (0%) |
 | Services/Hooks/Contexts | 9 | 0 (0%) | 6 (67%) | 0 (0%) | 3 (33%) |
 | Utilities/Types/Assets | 12 | 0 (0%) | 6 (50%) | 0 (0%) | 6 (50%) |
-| **Project Total** | **94** | **50 (53%)** | **83 (88%)** | **50 (53%)** | **11 (12%)** |
+| **Project Total** | **94** | **51 (54%)** | **83 (88%)** | **51 (54%)** | **11 (12%)** |
 
 ---
 
