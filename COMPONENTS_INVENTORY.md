@@ -55,6 +55,7 @@ This document provides a comprehensive inventory of all components, services, te
 | Component | [NavBar](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/NavBar) | ✅ Public | ❌ No Story | ✅ Has Tests |
 | Component | [NavLink](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/NavLink) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
 | Component | [PageHeader](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/PageHeader) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
+| Component | [ProtectedModeAlert](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/ProtectedModeAlert) | ❌ Internal | ❌ No Story | ✅ Has Tests |
 | Component | [Resource](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/Resource) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
 | Component | [ResourceFooter](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/ResourceFooter) | ✅ Public | ✅ Has Story | ✅ Has Tests |
 | Component | [ResourceHeader](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/ResourceHeader) | ✅ Public | ✅ Has Story | ✅ Has Tests |
@@ -120,19 +121,19 @@ This document provides a comprehensive inventory of all components, services, te
 
 | Category | Total | With Stories | With Tests | With Both | With Neither |
 |----------|-------|--------------|------------|-----------|--------------|
-| Components | 62 | 40 (65%) | 60 (97%) | 40 (65%) | 2 (3%) |
+| Components | 63 | 40 (63%) | 61 (97%) | 40 (63%) | 2 (3%) |
 | Templates | 10 | 10 (100%) | 10 (100%) | 10 (100%) | 0 (0%) |
 | Services/Hooks/Contexts | 9 | 0 (0%) | 6 (67%) | 0 (0%) | 3 (33%) |
 | Utilities/Types/Assets | 12 | 0 (0%) | 6 (50%) | 0 (0%) | 6 (50%) |
-| **Project Total** | **93** | **50 (54%)** | **82 (88%)** | **50 (54%)** | **11 (12%)** |
+| **Project Total** | **94** | **50 (53%)** | **83 (88%)** | **50 (53%)** | **11 (12%)** |
 
 ---
 
 ### Export Summary
 - **Public**: 54 items (32 components, 10 templates, 5 services, 0 hooks, 4 contexts, 2 asset)
-- **Internal**: 39 items (30 components, 0 templates, 0 services, 6 utilities, 3 types, 0 asset)
+- **Internal**: 40 items (31 components, 0 templates, 0 services, 6 utilities, 3 types, 0 asset)
 
 ---
 
-*Last updated: December 1, 2026*  
+*Last updated: December 10, 2026*  
 *Repository: [GetDKAN/cmsds-open-data-components](https://github.com/GetDKAN/cmsds-open-data-components)*
