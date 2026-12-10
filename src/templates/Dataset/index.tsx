@@ -22,6 +22,7 @@ import { acaToParams } from '../../utilities/aca';
 import { ACAContext } from '../../utilities/ACAContext';
 import DatasetDate from '../../components/DatasetDate';
 import TopicInformation from '../../components/TopicInformation';
+import useProtectedMode from '../../services/useProtectedMode';
 
 const getDataDictionary = (dataDictionaryUrl: string) => {
   const { ACA } = useContext(ACAContext);
@@ -42,7 +43,8 @@ const getDataDictionary = (dataDictionaryUrl: string) => {
 
 const Dataset = ({
   id,
-  rootUrl,
+  baseUrl, // Base URL for the site
+  rootUrl, // Root URL for the API
   customColumns,
   setDatasetTitle,
   customMetadataMapping,
@@ -64,6 +66,9 @@ const Dataset = ({
   topicDetails = [],
   showTagsOnOverview = false,
   swaggerButtonClassNames = {},
+  protectedModeAlertClassName,
+  protectedModeAlertVariation = "warn",
+  protectedModeAlertText = "We're sorry. The site is experiencing a high volume of requests, so some features are temporarily unavailable."
 }: DatasetPageType) => {
   const tabHref = `/dataset/${id}`;
   const options = location.search
@@ -74,6 +79,7 @@ const Dataset = ({
     'application/pdf',
   ]
 
+  const inProtectedMode = useProtectedMode({ baseUrl });
   const { dataset, isPending } = useMetastoreDataset(id, rootUrl);
   const title = dataset.title ? dataset.title : '';
   const metadataMapping = {
