@@ -97,7 +97,8 @@ export type PastVersionsTabConfig = {
 
 export type DatasetPageType = {
   id: string,
-  rootUrl: string,
+  baseUrl: string, // Base URL for the site
+  rootUrl: string, // Root URL for the API
   customColumns : Array<ColumnType>,
   setDatasetTitle : Function,
   customMetadataMapping : any, // TODO
@@ -120,6 +121,9 @@ export type DatasetPageType = {
   topicDetails?: Array<Topic>
   showTagsOnOverview?: boolean
   swaggerButtonClassNames?: ApiDocsSwaggerUIPluginProps['buttonClassNames'];
+  protectedModeAlertClassName?: string;
+  protectedModeAlertVariation?: "warn" | "error" | "success" | undefined;
+  protectedModeAlertText?: string;
 }
 
 
