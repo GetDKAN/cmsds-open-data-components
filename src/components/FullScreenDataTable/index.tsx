@@ -11,6 +11,7 @@ export type FullScreenDataTableProps = {
   showDisplaySettingsButton?: boolean;
   showFullScreenButton?: boolean;
   showInfoShareContainer?: boolean;
+  inProtectedMode?: boolean;
 }
 
 const FullScreenDataTable: React.FC<FullScreenDataTableProps> = ({
@@ -21,6 +22,7 @@ const FullScreenDataTable: React.FC<FullScreenDataTableProps> = ({
   showDisplaySettingsButton = true,
   showFullScreenButton = true,
   showInfoShareContainer = true,
+  inProtectedMode = false,
 }) => {
   const [modalOpen, setModalOpen] = useState(isModal);
   if (isModal) return null;
@@ -59,6 +61,7 @@ const FullScreenDataTable: React.FC<FullScreenDataTableProps> = ({
             showDisplaySettingsButton={showDisplaySettingsButton}
             showFullScreenButton={showFullScreenButton}
             showInfoShareContainer={showInfoShareContainer}
+            inProtectedMode={inProtectedMode}
           />
         </Dialog>
       </div>

@@ -26,10 +26,12 @@ export type DatasetTableTabProps = {
   dataDictionaryBanner: boolean;
   datasetTableControls: boolean;
   enableEmptyFilters?: boolean;
+  inProtectedMode?: boolean;
   relativeHomeUrlPrepend?: string;
 };
 
 const DatasetTable = ({
+  inProtectedMode = false,
   isModal = false,
   showCopyLinkButton = true,
   showDataTableToolbar = true,
@@ -43,6 +45,7 @@ const DatasetTable = ({
   showFullScreenButton = true,
   showInfoShareContainer = true,
 }: {
+  inProtectedMode?: boolean;
   isModal?: boolean;
   showCopyLinkButton?: boolean;
   showDataTableToolbar?: boolean;
@@ -117,6 +120,7 @@ const DatasetTable = ({
           className={isModal ? 'dkan-datatable-fullscreen-mode' : ''}
         >
           <DataTable
+
             canResize={true}
             columns={columns}
             sortTransform={transformTableSortToQuerySort}
@@ -143,6 +147,7 @@ const DatasetTable = ({
             showDisplaySettingsButton={showDisplaySettingsButton}
             showFullScreenButton={showFullScreenButton}
             showInfoShareContainer={showInfoShareContainer}
+            inProtectedMode={inProtectedMode}
           />
         </div>
         {!resource.loading && resource.count !== null && (
@@ -160,10 +165,11 @@ const DatasetTable = ({
                 .join(' ')}
             >
             <Pagination
-              totalPages={Math.ceil(resource.count ? resource.count / pageSize : 1)}
-              currentPage={Number(page)}
+              totalPages={inProtectedMode ? 1 : Math.ceil(resource.count ? resource.count / pageSize : 1)}
+              currentPage={inProtectedMode ? 1 : Number(page)}
               onPageChange={(evt, page) => {
                 evt.preventDefault();
+                if (inProtectedMode) return;
                 setOffset((page - 1) * limit);
                 setPage(page);
               }}

@@ -22,6 +22,18 @@
       text-decoration: none;
     }
   }
+
+  .ds-c-tooltip__trigger.protected-mode {
+    text-decoration: underline;
+    font-size: var(--font-size-sm);
+    color: var(--button__color--disabled);
+    text-underline-offset: 0px;
+    padding-inline: 16px;
+
+    i:before {
+      font-size: 0.75em;
+    }
+  }
 }
 
 .dkan-clear-all-filters-button {
@@ -33,7 +45,8 @@
 
 @media screen and (max-width: 1023px) {
   // make button labels hidden on screens smaller than 1024px
-  .dkan-dataset-toolbar-button-label {
+  .dkan-dataset-toolbar-button-label,
+  .dkan-filter-dataset-toolbar .ds-c-tooltip__trigger.protected-mode span {
     clip: rect(0, 0, 0, 0);
     word-wrap: normal;
     border: 0;

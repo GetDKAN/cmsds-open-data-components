@@ -7,6 +7,7 @@ const FixedSizeTHead = ({table, sortElement}) => {
       {table.getHeaderGroups().map(headerGroup => (
         <tr key={headerGroup.id}>
           {headerGroup.headers.map(header => {
+            const canSort = header.column.getCanSort();
             return(
               <th {
                 ...{
@@ -26,7 +27,10 @@ const FixedSizeTHead = ({table, sortElement}) => {
                   : 'none'
               }
               >
-                <div onClick={header.column.getToggleSortingHandler()} className="ds-u-display--flex">
+                <div
+                  onClick={canSort ? header.column.getToggleSortingHandler() : undefined}
+                  className="ds-u-display--flex"
+                >
                   <span>
                     {header.isPlaceholder
                       ? null
@@ -35,13 +39,7 @@ const FixedSizeTHead = ({table, sortElement}) => {
                           header.getContext()
                       )}
                   </span>
-                  <span
-                    {...{
-                      className: header.column.getCanSort()
-                        ? `cursor-pointer select-none ${sortElement(header.column.getIsSorted())}`
-                        : '',
-                    }}
-                  />
+                  <span className={`${canSort ? 'cursor-pointer select-none' : 'dc-c-sort--disabled'} ${sortElement(header.column.getIsSorted())}`} />
                 </div>
               </th>
             );

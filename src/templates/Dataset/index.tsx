@@ -22,6 +22,7 @@ import { acaToParams } from '../../utilities/aca';
 import { ACAContext } from '../../utilities/ACAContext';
 import DatasetDate from '../../components/DatasetDate';
 import TopicInformation from '../../components/TopicInformation';
+import ProtectedModeAlert from '../../components/ProtectedModeAlert';
 import useProtectedMode from '../../services/useProtectedMode';
 
 const getDataDictionary = (dataDictionaryUrl: string) => {
@@ -43,7 +44,7 @@ const getDataDictionary = (dataDictionaryUrl: string) => {
 
 const Dataset = ({
   id,
-  baseUrl, // Base URL for the site
+  baseUrl = "", // Base URL for the site
   rootUrl, // Root URL for the API
   customColumns,
   setDatasetTitle,
@@ -66,9 +67,10 @@ const Dataset = ({
   topicDetails = [],
   showTagsOnOverview = false,
   swaggerButtonClassNames = {},
+  checkForProtectedMode = false,
   protectedModeAlertClassName,
   protectedModeAlertVariation = "warn",
-  protectedModeAlertText = "We're sorry. The site is experiencing a high volume of requests, so some features are temporarily unavailable."
+  protectedModeAlertText = "We're sorry. The site is experiencing a high volume of requests, so some features are temporarily unavailable and only one page of data can be displayed. Please try again later."
 }: DatasetPageType) => {
   const tabHref = `/dataset/${id}`;
   const options = location.search
@@ -79,7 +81,7 @@ const Dataset = ({
     'application/pdf',
   ]
 
-  const inProtectedMode = useProtectedMode({ baseUrl });
+  const inProtectedMode = checkForProtectedMode ? useProtectedMode({ baseUrl }) : false;
   const { dataset, isPending } = useMetastoreDataset(id, rootUrl);
   const title = dataset.title ? dataset.title : '';
   const metadataMapping = {
@@ -205,7 +207,15 @@ const Dataset = ({
               />
             </div>
           </div>
-          <div className={'ds-l-row'}>
+          {inProtectedMode && (
+            <ProtectedModeAlert
+              baseUrl={baseUrl}
+              alertClassName={protectedModeAlertClassName}
+              alertVariation={protectedModeAlertVariation}
+              alertText={protectedModeAlertText}
+            />
+          )}
+          <div className={'ds-l-row ds-u-margin-top--3'}>
             <div className={'ds-l-md-col--12 dc-dataset'}>
               {!isPending && (
                 <Tabs
@@ -239,7 +249,7 @@ const Dataset = ({
                           enableEmptyFilters: enableEmptyFilters,
                           relativeHomeUrlPrepend: tabHrefPrepend,
                         }}>
-                          <DataTableStateWrapper />
+                          <DataTableStateWrapper inProtectedMode={inProtectedMode} />
                         </DataTableContext.Provider>
                       ) : (
                         <p>There is no Data Table associated with this dataset. Data Tables will only display for CSV files.</p>
