@@ -6,7 +6,7 @@ import useMetastoreDataset from '../../services/useMetastoreDataset';
 import useDatastore from '../../services/useDatastore';
 import PageNotFound from '../PageNotFound';
 import { defaultMetadataMapping } from '../../assets/metadataMapping';
-import { Tabs, TabPanel } from '@cmsgov/design-system';
+import { Alert, Tabs, TabPanel } from '@cmsgov/design-system';
 import SearchItemIcon from '../../assets/icons/searchItem';
 import DatasetOverview from '../../components/DatasetOverviewTab';
 import DatasetAPI from '../../components/DatasetAPITab';
@@ -23,8 +23,6 @@ import { ACAContext } from '../../utilities/ACAContext';
 import DatasetDate from '../../components/DatasetDate';
 import TopicInformation from '../../components/TopicInformation';
 import DatasetPastVersionsTab from '../../components/DatasetPastVersionsTab';
-import ProtectedModeAlert from '../../components/ProtectedModeAlert';
-import useProtectedMode from '../../services/useProtectedMode';
 
 const getDataDictionary = (dataDictionaryUrl: string) => {
   const { ACA } = useContext(ACAContext);
@@ -70,8 +68,6 @@ const Dataset = ({
   showTagsOnOverview = false,
   swaggerButtonClassNames = {},
   checkForProtectedMode = false,
-  protectedModeAlertClassName,
-  protectedModeAlertVariation = "warn",
   protectedModeAlertText = "We're sorry. The site is experiencing a high volume of requests, so some features are temporarily unavailable and only one page of data can be displayed. Please try again later."
 }: DatasetPageType) => {
   const {
@@ -93,7 +89,7 @@ const Dataset = ({
     'application/pdf',
   ]
 
-  const inProtectedMode = checkForProtectedMode ? useProtectedMode({ baseUrl }) : false;
+  const [inProtectedMode, setInProtectedMode] = useState(false);
   const { dataset, isPending } = useMetastoreDataset(id, rootUrl);
   const title = dataset.title ? dataset.title : '';
   const pastVersionsArchive = showPastVersions
@@ -145,6 +141,44 @@ const Dataset = ({
       }
     }
   }, [title]);
+
+  useEffect(() => {
+    if (!checkForProtectedMode) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    const fetchData = async () => {
+      try {
+        const response = await fetch(`${baseUrl.replace(/\/+$/, '')}/sites/default/files/dkan_api_status.json`, {
+          signal,
+          cache: 'no-store'
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        if (!signal.aborted) {
+          setInProtectedMode(result?.mode === 'protected');
+        }
+      } catch (err) {
+        if (!signal.aborted) {
+          console.error('Protected mode status check failed:', err);
+        }
+      }
+    };
+
+    fetchData();
+    const interval = setInterval(fetchData, 2 * 60 * 1000); // Poll every 2 minutes
+
+    return () => {
+      clearInterval(interval);
+      controller.abort();
+    };
+  }, [baseUrl, checkForProtectedMode]);
 
   const notFoundContent = (
     <div className="ds-u-padding-top--3">
@@ -223,12 +257,9 @@ const Dataset = ({
             </div>
           </div>
           {inProtectedMode && (
-            <ProtectedModeAlert
-              baseUrl={baseUrl}
-              alertClassName={protectedModeAlertClassName}
-              alertVariation={protectedModeAlertVariation}
-              alertText={protectedModeAlertText}
-            />
+            <Alert variation='warn' className='ds-u-measure--wide'>
+              {protectedModeAlertText}
+            </Alert>
           )}
           <div className={'ds-l-row ds-u-margin-top--3'}>
             <div className={'ds-l-md-col--12 dc-dataset'}>
