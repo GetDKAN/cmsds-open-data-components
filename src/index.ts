@@ -34,7 +34,6 @@ export { default as SearchInput } from './components/SearchInput';
 export { buildRows } from './components/DatasetAdditionalInformation';
 export { default as DataTablePageResults } from './components/DataTablePageResults';
 export { truncateText } from './components/DatasetSearchListItem/truncateText';
-export { default as ProtectedModeAlert } from './components/ProtectedModeAlert';
 
 // Templates
 export { default as APIPage } from './templates/APIPage';
