@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen, act } from "@testing-library/react";
+import { render, screen, act, fireEvent } from "@testing-library/react";
 import DataTable from "./Datatable";
 import { MockDataTableActionsProvider } from "../DatasetTableTab/DataTableActionsContext";
 import DataTableContext from "../../templates/Dataset/DataTableContext";
@@ -12,12 +12,13 @@ const columns = Object.keys(resource.values[0]).map((key) => ({
   header: key,
 }));
 
-const renderDataTable = (props = {}, resourceOverrides = {}) => {
+const renderDataTable = (props = {}, resourceOverrides = {}, contextOverrides = {}, actionOverrides = {}) => {
   const testResource = { ...resource, ...resourceOverrides };
   return render(
     <DataTableContext.Provider value={{
       id: "test",
       resource: testResource,
+      ...contextOverrides,
     }}>
       <MockDataTableActionsProvider value={{
         columnOrder: [],
@@ -28,6 +29,7 @@ const renderDataTable = (props = {}, resourceOverrides = {}) => {
         setPage: jest.fn(),
         tableDensity: "normal",
         setTableDensity: jest.fn(),
+        ...actionOverrides,
       }}>
         <DataTable
           columns={columns}
@@ -148,5 +150,129 @@ describe("Datatable live regions", () => {
       expect(getLoadingRegion()).toHaveTextContent("Dataset loading");
       expect(getNoResultsRegion()).toHaveTextContent("");
     });
+  });
+});
+
+describe("Datatable protected mode", () => {
+  it("disables column sorting", () => {
+    const setSort = jest.fn();
+    renderDataTable({ inProtectedMode: true, canResize: true }, { setSort });
+
+    const sortButton = screen.getByRole("button", { name: "ndc1 sort order" });
+    expect(sortButton).toBeDisabled();
+    expect(screen.getByRole("columnheader", { name: "ndc1" })).toHaveAttribute("aria-sort", "none");
+
+    setSort.mockClear();
+    fireEvent.click(sortButton);
+    expect(setSort).not.toHaveBeenCalled();
+  });
+});
+
+describe("Datatable interactions", () => {
+  it("preserves an existing column order and defaults to not loading", () => {
+    const setColumnOrder = jest.fn();
+    renderDataTable({ loading: undefined }, {}, {}, { columnOrder: ['ndc1'], setColumnOrder });
+
+    expect(setColumnOrder).not.toHaveBeenCalled();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
+  it("renders custom cells and highlights a selected row", () => {
+    renderDataTable({
+      columns: [{ accessor: 'ndc1', header: 'Code', cell: ({ getValue }) => `Code: ${getValue()}` }],
+    });
+
+    const cell = screen.getAllByRole('cell')[0];
+    expect(cell).toHaveTextContent('Code: 00053');
+    fireEvent.click(cell);
+    expect(cell.closest('tr')).toHaveClass('dc-c-datatable--highlight-row');
+  });
+
+  it("transforms sorting and displays both sort directions", () => {
+    const setSort = jest.fn();
+    const sortTransform = jest.fn((sorting) => sorting);
+    renderDataTable({ sortTransform }, { setSort });
+
+    const header = screen.getByRole('columnheader', { name: 'ndc1' });
+    const sortControl = header.querySelector('div');
+    fireEvent.click(sortControl);
+    expect(header).toHaveAttribute('aria-sort', 'ascending');
+    expect(header.querySelector('.dc-c-sort--asc')).toBeInTheDocument();
+    expect(setSort).toHaveBeenLastCalledWith([{ id: 'ndc1', desc: false }]);
+
+    fireEvent.click(sortControl);
+    expect(header).toHaveAttribute('aria-sort', 'descending');
+    expect(header.querySelector('.dc-c-sort--desc')).toBeInTheDocument();
+    expect(setSort).toHaveBeenLastCalledWith([{ id: 'ndc1', desc: true }]);
+    expect(sortTransform).toHaveBeenCalled();
+  });
+});
+
+describe("Datatable toolbar and sharing", () => {
+  it.each([undefined, []])("disables filtered actions when conditions are %s", (conditions) => {
+    renderDataTable({
+      showDataTableToolbar: true,
+      showCopyLinkButton: true,
+      showDownloadFilteredDataButton: true,
+      showDownloadFullDataButton: true,
+      unfilteredDownloadURL: '/full.csv',
+    }, { conditions });
+
+    expect(screen.getByRole('link', { name: /Download full dataset/ })).toHaveAttribute('href', '/full.csv');
+    fireEvent.click(screen.getByRole('button', { name: /Share/ }));
+    expect(screen.getByRole('button', { name: /Copy link to filtered data/ })).toHaveAttribute('aria-disabled', 'true');
+    expect(screen.getByText('Download filtered data (CSV)').closest('[aria-disabled]')).toHaveAttribute('aria-disabled', 'true');
+  });
+
+  it("copies the current URL and enables filtered downloads", () => {
+    const originalClipboard = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+    const writeText = jest.fn();
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } });
+    try {
+      renderDataTable({
+        showDataTableToolbar: true,
+        showCopyLinkButton: true,
+        showDownloadFilteredDataButton: true,
+        downloadURL: '/filtered.csv',
+      }, { conditions: [{ property: 'ndc1', operator: '=', value: '1' }] });
+
+      fireEvent.click(screen.getByRole('button', { name: /Share/ }));
+      expect(screen.getByRole('link', { name: /Download filtered data/ })).toHaveAttribute('href', '/filtered.csv');
+      fireEvent.click(screen.getByRole('button', { name: /Copy link to filtered data/ }));
+      expect(writeText).toHaveBeenCalledWith(window.location.href);
+    } finally {
+      if (originalClipboard) Object.defineProperty(navigator, 'clipboard', originalClipboard);
+      else delete navigator.clipboard;
+    }
+  });
+
+  it("offers a stored-query download without the copy action", () => {
+    renderDataTable({
+      showDataTableToolbar: true,
+      showCopyLinkButton: false,
+      showDownloadFilteredDataButton: false,
+      showStoredQueryDownloadButton: true,
+      downloadURL: '/stored.csv',
+    }, { conditions: [{ property: 'ndc1', operator: '=', value: '1' }] });
+
+    fireEvent.click(screen.getByRole('button', { name: /Share/ }));
+    expect(screen.getByRole('link', { name: /Download stored query data/ })).toHaveAttribute('href', '/stored.csv');
+    expect(screen.queryByRole('button', { name: /Copy link to filtered data/ })).not.toBeInTheDocument();
+  });
+
+  it("shows the dictionary banner outside a modal", () => {
+    renderDataTable({ showDataTableToolbar: true }, {}, { dataDictionaryBanner: true });
+    expect(screen.getByText(/Click on the "Data Dictionary" tab/)).toBeInTheDocument();
+  });
+
+  it("hides the dictionary banner in a modal", () => {
+    renderDataTable({ showDataTableToolbar: true, isModal: true }, {}, { dataDictionaryBanner: true });
+    expect(screen.queryByText(/Click on the "Data Dictionary" tab/)).not.toBeInTheDocument();
+  });
+
+  it("hides sharing and adds table spacing when the info container is disabled", () => {
+    renderDataTable({ showDataTableToolbar: true, showInfoShareContainer: false });
+    expect(screen.queryByRole('button', { name: /Share/ })).not.toBeInTheDocument();
+    expect(screen.getByRole('table').parentElement).toHaveClass('ds-u-margin-top--3');
   });
 });

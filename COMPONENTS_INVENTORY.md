@@ -134,5 +134,5 @@ This document provides a comprehensive inventory of all components, services, te
 
 ---
 
-*Last updated: December 1, 2026*  
+*Last updated: December 11, 2026*  
 *Repository: [GetDKAN/cmsds-open-data-components](https://github.com/GetDKAN/cmsds-open-data-components)*

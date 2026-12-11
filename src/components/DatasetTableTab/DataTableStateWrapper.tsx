@@ -3,12 +3,14 @@ import DatasetTable from '.';
 import DataTableActionsProvider from './DataTableActionsContext';
 
 const DataTableStateWrapper = ({
+  inProtectedMode = false,
   showCopyLinkButton = true,
   showDataTableToolbar = true,
   showDownloadFilteredDataButton = true,
   showDownloadFullDataButton = true,
   showStoredQueryDownloadButton = false,
 }: {
+  inProtectedMode?: boolean;
   showCopyLinkButton?: boolean;
   showDataTableToolbar?: boolean;
   showDownloadFilteredDataButton?: boolean;
@@ -18,6 +20,7 @@ const DataTableStateWrapper = ({
   return (
     <DataTableActionsProvider>
       <DatasetTable
+        inProtectedMode={inProtectedMode}
         showCopyLinkButton={showCopyLinkButton}
         showDataTableToolbar={showDataTableToolbar}
         showDownloadFilteredDataButton={showDownloadFilteredDataButton}

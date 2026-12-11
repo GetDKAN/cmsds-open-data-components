@@ -99,7 +99,8 @@ div.dc-c-datadictionary-table thead.dc-thead--truncated th > div > div {
 
 .dc-c-sort--default,
 .dc-c-sort--asc,
-.dc-c-sort--desc {
+.dc-c-sort--desc,
+.dc-c-sort--disabled {
   padding-left: 8px;
   padding-right: 16px;
   border: none;
@@ -112,6 +113,11 @@ div.dc-c-datadictionary-table thead.dc-thead--truncated th > div > div {
     height: 18px;
     width: 18px;
   }
+}
+
+.dc-c-sort--disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .dc-c-sort--default::after {

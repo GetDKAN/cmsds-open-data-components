@@ -6,7 +6,7 @@ import useMetastoreDataset from '../../services/useMetastoreDataset';
 import useDatastore from '../../services/useDatastore';
 import PageNotFound from '../PageNotFound';
 import { defaultMetadataMapping } from '../../assets/metadataMapping';
-import { Tabs, TabPanel } from '@cmsgov/design-system';
+import { Alert, Tabs, TabPanel } from '@cmsgov/design-system';
 import SearchItemIcon from '../../assets/icons/searchItem';
 import DatasetOverview from '../../components/DatasetOverviewTab';
 import DatasetAPI from '../../components/DatasetAPITab';
@@ -42,7 +42,8 @@ const getDataDictionary = (dataDictionaryUrl: string) => {
 
 const Dataset = ({
   id,
-  rootUrl,
+  baseUrl = "", // Base URL for the site
+  rootUrl, // Root URL for the API
   customColumns,
   setDatasetTitle,
   customMetadataMapping,
@@ -64,6 +65,8 @@ const Dataset = ({
   topicDetails = [],
   showTagsOnOverview = false,
   swaggerButtonClassNames = {},
+  checkForProtectedMode = false,
+  protectedModeAlertText = "We're sorry. The site is experiencing a high volume of requests, so some features are temporarily unavailable and only one page of data can be displayed. Please try again later."
 }: DatasetPageType) => {
   const tabHref = `/dataset/${id}`;
   const options = location.search
@@ -74,6 +77,7 @@ const Dataset = ({
     'application/pdf',
   ]
 
+  const [inProtectedMode, setInProtectedMode] = useState(false);
   const { dataset, isPending } = useMetastoreDataset(id, rootUrl);
   const title = dataset.title ? dataset.title : '';
   const metadataMapping = {
@@ -122,6 +126,44 @@ const Dataset = ({
       }
     }
   }, [title]);
+
+  useEffect(() => {
+    if (!checkForProtectedMode) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    const fetchData = async () => {
+      try {
+        const response = await fetch(`${baseUrl.replace(/\/+$/, '')}/sites/default/files/dkan_api_status.json`, {
+          signal,
+          cache: 'no-store'
+        });
+
+        if (!response.ok) {
+          throw new Error(`HTTP error: ${response.status}`);
+        }
+
+        const result = await response.json();
+
+        if (!signal.aborted) {
+          setInProtectedMode(result?.mode === 'protected');
+        }
+      } catch (err) {
+        if (!signal.aborted) {
+          console.error('Protected mode status check failed:', err);
+        }
+      }
+    };
+
+    fetchData();
+    const interval = setInterval(fetchData, 2 * 60 * 1000); // Poll every 2 minutes
+
+    return () => {
+      clearInterval(interval);
+      controller.abort();
+    };
+  }, [baseUrl, checkForProtectedMode]);
 
   const notFoundContent = (
     <div className="ds-u-padding-top--3">
@@ -199,7 +241,12 @@ const Dataset = ({
               />
             </div>
           </div>
-          <div className={'ds-l-row'}>
+          {inProtectedMode && (
+            <Alert variation='warn' className='ds-u-measure--wide'>
+              {protectedModeAlertText}
+            </Alert>
+          )}
+          <div className={'ds-l-row ds-u-margin-top--3'}>
             <div className={'ds-l-md-col--12 dc-dataset'}>
               {!isPending && (
                 <Tabs
@@ -233,7 +280,7 @@ const Dataset = ({
                           enableEmptyFilters: enableEmptyFilters,
                           relativeHomeUrlPrepend: tabHrefPrepend,
                         }}>
-                          <DataTableStateWrapper />
+                          <DataTableStateWrapper inProtectedMode={inProtectedMode} />
                         </DataTableContext.Provider>
                       ) : (
                         <p>There is no Data Table associated with this dataset. Data Tables will only display for CSV files.</p>

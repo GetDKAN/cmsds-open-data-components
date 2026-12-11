@@ -7,6 +7,7 @@ const HeaderResizeElement = ({table, header, sortElement, id} :
 
   // Fix for JSX in Data Dictionary Title header cell
   const ariaLabel = header.id === "titleResizable" ? "Title" : header.column.columnDef.header;
+  const canSort = header.column.getCanSort();
 
   return(
     <th {
@@ -41,12 +42,9 @@ const HeaderResizeElement = ({table, header, sortElement, id} :
         </div>
         {sortElement && (
         <button
-          onClick={header.column.getToggleSortingHandler()}
-          {...{
-            className: header.column.getCanSort()
-              ? `cursor-pointer select-none ds-u-focus-visible ${sortElement(header.column.getIsSorted())}`
-              : '',
-          }}
+          onClick={canSort ? header.column.getToggleSortingHandler() : undefined}
+          disabled={!canSort}
+          className={`${canSort ? 'cursor-pointer select-none ds-u-focus-visible' : 'dc-c-sort--disabled'} ${sortElement(header.column.getIsSorted())}`}
           aria-label={`${ariaLabel} sort order`}
         />
         )}

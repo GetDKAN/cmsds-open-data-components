@@ -29,6 +29,7 @@ type DataTableToolbarProps = {
   showDisplaySettingsButton?: boolean;
   showFullScreenButton?: boolean;
   showInfoShareContainer?: boolean;
+  inProtectedMode?: boolean;
 }
 
 const updateBrowserURL = (newConditions: Array<ConditionType>) => {
@@ -55,6 +56,7 @@ const DataTableToolbar: React.FC<DataTableToolbarProps> = ({
   showDisplaySettingsButton = true,
   showFullScreenButton = true,
   showInfoShareContainer = true,
+  inProtectedMode = false,
 }) => {
   const { limit, offset, count, conditions = [], setConditions } = resource;
   const intCount = count ? count : 0;
@@ -109,14 +111,34 @@ const DataTableToolbar: React.FC<DataTableToolbarProps> = ({
           {datasetTableControls && (
             <div className="dkan-data-table-toolbar-controls ds-u-display--flex ds-u-flex-wrap--wrap ds-u-align-items--center ds-l-md-col--auto ds-l-col--12 ds-u-padding-x--2 ds-u-padding-top--2 ds-u-md-padding-top--0">
               {showFilterDatasetButton && (
-                <FilterDataset />
+                inProtectedMode ? (
+                  <Tooltip
+                    className="ds-c-tooltip__trigger-link protected-mode"
+                    title="Filters are temporarily unavailable."
+                  >
+                    <i className="fa fa-filter ds-u-margin-right--1"></i>
+                    <span>Filter Datasets</span>
+                  </Tooltip>
+                ) : (
+                  <FilterDataset />
+                )
               )}
               {showManageColumnsButton && (
-                <ManageColumns
-                  id={id}
-                  columns={columns}
-                  defaultColumnOrder={defaultColumnOrder}
-                />
+                inProtectedMode ? (
+                  <Tooltip
+                    className="ds-c-tooltip__trigger-link protected-mode"
+                    title="Manage Columns is temporarily unavailable."
+                  >
+                    <i className="fa fa-columns ds-u-margin-right--1"></i>
+                    <span>Manage Columns</span>
+                  </Tooltip>
+                ) : (
+                  <ManageColumns
+                    id={id}
+                    columns={columns}
+                    defaultColumnOrder={defaultColumnOrder}
+                  />
+                )
               )}
               {showDisplaySettingsButton && (
                 <DisplaySettings />
@@ -130,6 +152,7 @@ const DataTableToolbar: React.FC<DataTableToolbarProps> = ({
                   showDisplaySettingsButton={showDisplaySettingsButton}
                   showFullScreenButton={showFullScreenButton}
                   showInfoShareContainer={showInfoShareContainer}
+                  inProtectedMode={inProtectedMode}
                 />
               )}
             </div>
