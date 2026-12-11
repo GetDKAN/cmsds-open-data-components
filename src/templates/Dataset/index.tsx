@@ -73,6 +73,8 @@ const Dataset = ({
     emptyMessage,
     populatedMessage,
     archiveLink: getPastVersionsArchiveLink,
+    expandedIcon,
+    collapsedIcon,
   } = pastVersions;
 
   const tabHref = `/dataset/${id}`;
@@ -332,6 +334,8 @@ const Dataset = ({
                           emptyMessage,
                           populatedMessage,
                           archiveLink: pastVersionsArchive,
+                          expandedIcon,
+                          collapsedIcon,
                         }}
                       />
                     </TabPanel>

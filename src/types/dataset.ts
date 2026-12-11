@@ -77,6 +77,8 @@ export type PastVersionsArchiveLink = {
 export type PastVersionsMessage = (archiveLink: ReactNode | null, startDate?: string) => ReactNode;
 
 export type PastVersionsConfig = {
+  expandedIcon?: ReactNode;
+  collapsedIcon?: ReactNode;
   enabled?: boolean;
   startDate?: string;
   emptyMessage?: PastVersionsMessage;
@@ -85,6 +87,8 @@ export type PastVersionsConfig = {
 };
 
 export type PastVersionsTabConfig = {
+  expandedIcon?: ReactNode;
+  collapsedIcon?: ReactNode;
   startDate?: string;
   emptyMessage?: PastVersionsMessage;
   populatedMessage?: PastVersionsMessage;
