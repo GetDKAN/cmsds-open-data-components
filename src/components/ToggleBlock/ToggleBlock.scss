@@ -13,15 +13,3 @@
     }
   }
 }
-
-.toggle-block-default-icon {
-  transition: transform 0.2s ease;
-
-  &--expanded {
-    transform: rotate(-90deg);
-  }
-
-  &--collapsed {
-    transform: rotate(90deg);
-  }
-}

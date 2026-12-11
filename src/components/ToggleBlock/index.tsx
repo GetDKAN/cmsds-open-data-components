@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import ChevronRightIcon from '../../assets/icons/chevronright';
+import ChevronUpSolid from '../../assets/icons/chevron-up-solid';
+import ChevronDownSolid from '../../assets/icons/chevron-down-solid';
 import './ToggleBlock.scss';
 
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
@@ -73,8 +74,8 @@ const ToggleBlock = ({
             aria-controls={panelId}
           >
             {show
-              ? expandedIcon ?? <ChevronRightIcon className="toggle-block-default-icon toggle-block-default-icon--expanded" />
-              : collapsedIcon ?? <ChevronRightIcon className="toggle-block-default-icon toggle-block-default-icon--collapsed" />}
+              ? expandedIcon ?? <ChevronUpSolid className="toggle-block-default-icon" />
+              : collapsedIcon ?? <ChevronDownSolid className="toggle-block-default-icon" />}
             {title}
           </button>
         ) : title}

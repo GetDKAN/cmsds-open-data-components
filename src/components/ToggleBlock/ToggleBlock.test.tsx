@@ -62,18 +62,26 @@ describe('ToggleBlock', () => {
     expect(toggleCallback).toHaveBeenCalledWith(true);
   });
 
-  it('renders default chevrons for expanded and collapsed states', async () => {
+  it('renders solid up and down chevrons for expanded and collapsed states', async () => {
     const user = userEvent.setup();
 
     render(<ToggleBlock title="2025" />);
 
     const button = screen.getByRole('button', { name: '2025' });
-    expect(button.querySelector('.toggle-block-default-icon--expanded')).toBeInTheDocument();
+    const expandedIcon = button.querySelector('svg');
+
+    expect(expandedIcon).toHaveAttribute('viewBox', '0 0 448 512');
+    expect(expandedIcon).toHaveAttribute('width', '20');
+    expect(expandedIcon).toHaveAttribute('height', '20');
+    expect(expandedIcon?.querySelector('path')).toHaveAttribute('transform', 'rotate(180 224 256)');
 
     await user.click(button);
 
-    expect(button.querySelector('.toggle-block-default-icon--collapsed')).toBeInTheDocument();
-    expect(button.querySelector('.toggle-block-default-icon--expanded')).not.toBeInTheDocument();
+    const collapsedIcon = button.querySelector('svg');
+    expect(collapsedIcon).toHaveAttribute('viewBox', '0 0 448 512');
+    expect(collapsedIcon).toHaveAttribute('width', '20');
+    expect(collapsedIcon).toHaveAttribute('height', '20');
+    expect(collapsedIcon?.querySelector('path')).not.toHaveAttribute('transform');
   });
 
   it('shows the correct icon for each state', async () => {
