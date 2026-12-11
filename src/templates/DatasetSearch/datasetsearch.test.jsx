@@ -345,7 +345,31 @@ describe('<DatasetSearch /> Infinite Loop Prevention', () => {
     expect(dataTableLinks.map((l) => l.getAttribute('href'))).toContain('/dataset/csv-1#data-table');
     expect(dataTableLinks.map((l) => l.getAttribute('href'))).not.toContain('/dataset/pdf-1#data-table');
   });
+
+  test('Renders Past Versions links only when pastVersionsLink is enabled', async () => {
+    axios.get.mockResolvedValue({
+      data: {
+        total: '1',
+        results: {
+          'dkan_dataset/past-versions': { title: 'Archived dataset', identifier: 'dataset-42' },
+        },
+        facets: [],
+      },
+    });
+
+    const defaultView = renderWithProviders(<DatasetSearch rootUrl={rootUrl} />, { route: '/datasets?fulltext=past-versions-test' });
+    await waitFor(() => expect(screen.getByText('Archived dataset')).toBeInTheDocument());
+    expect(screen.queryByRole('link', { name: 'Past Versions' })).not.toBeInTheDocument();
+    defaultView.unmount();
+
+    const enabledView = renderWithProviders(<DatasetSearch rootUrl={rootUrl} pastVersionsLink />, { route: '/datasets?fulltext=past-versions-test' });
+    const pastVersionsLink = await screen.findByRole('link', { name: 'Past Versions' });
+    expect(pastVersionsLink).toHaveAttribute('href', '/dataset/dataset-42#past-versions');
+    enabledView.unmount();
+    jest.clearAllTimers();
+  });
 });
+
 
 describe('<DatasetSearch /> URL & Edge Cases', () => {
   beforeEach(async() => {

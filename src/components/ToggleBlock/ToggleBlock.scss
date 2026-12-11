@@ -1,0 +1,15 @@
+.toggle-block-container {
+  .toggle-block-panel {
+    &.closed {
+      display: none;
+    }
+
+    &.open {
+      display: block;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+}

@@ -44,6 +44,49 @@ describe('<Dataset />', () => {
     });
 
   });
+  test("Opens the Past Versions tab from the URL hash when enabled", async () => {
+    window.history.replaceState({}, '', '/dataset/4eaa5ebe-62f7-402e-a407-963cd380688b#past-versions');
+    renderWithProviders(
+      <Dataset
+        rootUrl={rootUrl}
+        id={"4eaa5ebe-62f7-402e-a407-963cd380688b"}
+        pastVersions={{ enabled: true }}
+      />,
+    );
+    await waitFor(() => {
+      expect(screen.getByRole('tab', { name: /Past Versions/ })).toHaveAttribute('aria-selected', 'true');
+    });
+    window.history.replaceState({}, '', '/');
+  });
+  test('Passes site-specific past-version messages and archive URL through the Dataset template', async () => {
+    window.history.replaceState({}, '', '/dataset/4eaa5ebe-62f7-402e-a407-963cd380688b#past-versions');
+    axios.get.mockImplementation((url) => {
+      if (String(url).includes('/archive/individual/relative/identifier/')) {
+        return Promise.resolve({ data: { data: [], meta: {} } });
+      }
+      return Promise.resolve({ data: dataset });
+    });
+    renderWithProviders(
+      <Dataset
+        rootUrl={rootUrl}
+        id="4eaa5ebe-62f7-402e-a407-963cd380688b"
+        pastVersions={{
+          enabled: true,
+          startDate: "January 1, 2025",
+          emptyMessage: (archiveLink, startDate) => <>Configured since {startDate}. {archiveLink}</>,
+          archiveLink: () => ({ url: '/my-site/archive', label: 'My site archives' }),
+        }}
+      />,
+    );
+    expect(await screen.findByText(/Configured since January 1, 2025/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'My site archives' })).toHaveAttribute('href', '/my-site/archive');
+    window.history.replaceState({}, '', '/');
+  });
+
+  test("Does not render Past Versions tab unless enabled", async () => {
+    renderWithProviders(<Dataset rootUrl={rootUrl} id={"4eaa5ebe-62f7-402e-a407-963cd380688b"} />);
+    await waitFor(() => expect(screen.queryByRole('tab', { name: /Past Versions/ })).not.toBeInTheDocument());
+  });
   test("Renders Data Dictionary tab if dataset has describedBy attribute", async () => {
     await act(async () => {
       jest.useFakeTimers();

@@ -1,0 +1,30 @@
+{
+  "data": [
+    {
+      "date": "2026-09-30",
+      "resource_files": [
+        "https://archives.example.test/individual/demo_2026-09-30.csv"
+      ],
+      "size": "8000000"
+    },
+    {
+      "date": "2026-07-01",
+      "resource_files": [
+        "https://archives.example.test/individual/demo_2026-07-01.csv"
+      ],
+      "size": "22553"
+    },
+    {
+      "date": "2025-12-01",
+      "resource_files": [
+        "https://archives.example.test/individual/demo_2025-12-01.csv"
+      ],
+      "size": "1200"
+    },
+    {
+      "date": "2025-06-01",
+      "resource_files": [],
+      "size": "0"
+    }
+  ]
+}
