@@ -122,11 +122,7 @@ This document provides a comprehensive inventory of all components, services, te
 
 | Category | Total | With Stories | With Tests | With Both | With Neither |
 |----------|-------|--------------|------------|-----------|--------------|
-<<<<<<< HEAD
 | Components | 64 | 41 (64%) | 62 (97%) | 41 (64%) | 2 (3%) |
-=======
-| Components | 62 | 40 (65%) | 60 (97%) | 40 (65%) | 2 (3%) |
->>>>>>> be45796 (WCMS-29606: [AI Assisted] - Reverted uneeded changes and refactored remaining updates.)
 | Templates | 10 | 10 (100%) | 10 (100%) | 10 (100%) | 0 (0%) |
 | Services/Hooks/Contexts | 9 | 0 (0%) | 6 (67%) | 0 (0%) | 3 (33%) |
 | Utilities/Types/Assets | 12 | 0 (0%) | 6 (50%) | 0 (0%) | 6 (50%) |
@@ -148,6 +144,10 @@ This document provides a comprehensive inventory of all components, services, te
 
 ---
 
+<<<<<<< HEAD
 *Last updated: December 11, 2026*  
 >>>>>>> be45796 (WCMS-29606: [AI Assisted] - Reverted uneeded changes and refactored remaining updates.)
+=======
+*Last updated: December 14, 2026*  
+>>>>>>> 750b1df (WCMS-29606: [AI Assisted] - Updated storybook stories.)
 *Repository: [GetDKAN/cmsds-open-data-components](https://github.com/GetDKAN/cmsds-open-data-components)*

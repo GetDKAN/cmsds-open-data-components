@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import Dataset from './index';
 import { MemoryRouter } from 'react-router-dom';
+import { http, HttpResponse } from 'msw';
 import { createDatasetPageHandlers } from '../../../.storybook/mswHandlers';
 
 const meta: Meta<typeof Dataset> = {
@@ -101,6 +102,18 @@ The default tab is Data Table when the distribution is CSV, otherwise Overview.
     tabHrefPrepend: {
       control: 'text',
       description: 'Prepends the provided string to the relative url value of the tab href\'s on the dataset detail page.',
+    },
+    baseUrl: {
+      control: 'text',
+      description: 'Base URL for the site; used to locate the protected mode status file.',
+    },
+    checkForProtectedMode: {
+      control: 'boolean',
+      description: 'When true, polls `{baseUrl}/sites/default/files/dkan_api_status.json` every 2 minutes and shows a warning alert while `mode` is `"protected"`. Defaults to false.',
+    },
+    protectedModeAlertText: {
+      control: 'text',
+      description: 'Text displayed in the protected mode alert.',
     }
   },
   tags: ['autodocs'],
@@ -224,6 +237,23 @@ export const withRowLimitNotice: Story = {
     docs: {
       description: {
         story: 'Dataset with the row limit notice enabled. A notice appears under the API tab above the "API Documentation" heading.',
+      },
+    },
+  },
+};
+
+export const withProtectedMode: Story = {
+  args: { ...defaultArgs, checkForProtectedMode: true },
+  parameters: {
+    msw: {
+      handlers: [
+        http.get('**/sites/default/files/dkan_api_status.json', () => HttpResponse.json({ mode: 'protected' })),
+        ...createDatasetPageHandlers(),
+      ],
+    },
+    docs: {
+      description: {
+        story: 'Dataset with protected mode checking enabled while the API status file reports `"protected"`. A warning alert appears above the tabs, the data table is limited to one page, and column sorting is disabled.',
       },
     },
   },
