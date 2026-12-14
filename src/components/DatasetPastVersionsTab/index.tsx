@@ -116,7 +116,7 @@ const DatasetPastVersionsTab = ({
                   const formattedSize = formatArchiveSize(entry.size || 0);
                   const sizeText = `${formattedSize.size} ${formattedSize.sizeLabel}`;
                   return (
-                    <li key={`${entry.date}-${index}`} className="dataset-past-versions__entry ds-l-row ds-u-justify-content--between ds-u-padding-y--1">
+                    <li key={`${entry.date}-${index}`} className="dataset-past-versions__entry ds-l-row ds-u-justify-content--between">
                       <a className="dataset-past-versions__download-link" href={file} download aria-label={`Download ${formattedDate} version (${fileType}, ${sizeText})`}>
                         <PastVersionsDownloadIcon />
                         <span>{formattedDate}</span>

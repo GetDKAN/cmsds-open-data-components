@@ -36,16 +36,6 @@
       }
     }
 
-    .toggle-block-title-icon {
-      position: absolute;
-      left: 0;
-      top: 50%;
-      width: 20px;
-      height: 20px;
-      transform: translateY(-50%);
-      pointer-events: none;
-    }
-
     .toggle-block-title-text {
       display: flex;
       align-items: center;
@@ -53,12 +43,7 @@
       padding-left: var(--dataset-past-versions-indent);
     }
 
-    .toggle-block-panel.closed {
-      display: none;
-    }
-
     .toggle-block-panel.open {
-      display: block;
       padding-right: var(--dataset-past-versions-panel-padding-right);
     }
 
@@ -78,8 +63,7 @@
     border-top: 1px dashed #D6D7D9;
     display: flex;
     justify-content: space-between;
-    padding: 12px 0;
-
+    padding: 20px 0;
   }
 
   &__download-link {
@@ -144,9 +128,4 @@
 
 .dataset-past-versions > #past-versions-heading {
   margin-block: 0;
-}
-
-
-.dataset-past-versions .ds-u-padding-y--1 {
-  padding-block: 20px !important;
 }
