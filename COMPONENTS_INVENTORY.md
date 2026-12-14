@@ -66,6 +66,7 @@ This document provides a comprehensive inventory of all components, services, te
 | Component | [SearchModal](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/SearchModal) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
 | Component | [SidebarNavigation](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/SidebarNavigation) | ✅ Public | ✅ Has Story | ✅ Has Tests |
 | Component | [SitewideDataDictionaryTable](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/SitewideDataDictionaryTable) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
+| Component | [Skeleton](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/Skeleton) | ❌ Internal | ❌ No Story | ❌ No Tests |
 | Component | [SubMenu](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/SubMenu) | ✅ Public | ✅ Has Story | ✅ Has Tests |
 | Component | [SubMenuStaticList](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/SubMenuStaticList) | ❌ Internal | ❌ No Story | ✅ Has Tests |
 | Component | [ToggleBlock](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/ToggleBlock) | ✅ Public | ❌ No Story | ✅ Has Tests |
@@ -122,17 +123,17 @@ This document provides a comprehensive inventory of all components, services, te
 
 | Category | Total | With Stories | With Tests | With Both | With Neither |
 |----------|-------|--------------|------------|-----------|--------------|
-| Components | 64 | 41 (64%) | 62 (97%) | 41 (64%) | 2 (3%) |
+| Components | 65 | 41 (63%) | 62 (95%) | 41 (63%) | 3 (5%) |
 | Templates | 10 | 10 (100%) | 10 (100%) | 10 (100%) | 0 (0%) |
 | Services/Hooks/Contexts | 9 | 0 (0%) | 6 (67%) | 0 (0%) | 3 (33%) |
 | Utilities/Types/Assets | 12 | 0 (0%) | 6 (50%) | 0 (0%) | 6 (50%) |
-| **Project Total** | **95** | **51 (54%)** | **84 (88%)** | **51 (54%)** | **11 (12%)** |
+| **Project Total** | **96** | **51 (53%)** | **84 (88%)** | **51 (53%)** | **12 (13%)** |
 
 ---
 
 ### Export Summary
 - **Public**: 55 items (33 components, 10 templates, 5 services, 0 hooks, 4 contexts, 2 asset)
-- **Internal**: 40 items (31 components, 0 templates, 0 services, 6 utilities, 3 types, 0 asset)
+- **Internal**: 41 items (32 components, 0 templates, 0 services, 6 utilities, 3 types, 0 asset)
 
 ---
 
