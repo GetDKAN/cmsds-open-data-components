@@ -126,28 +126,15 @@ This document provides a comprehensive inventory of all components, services, te
 | Templates | 10 | 10 (100%) | 10 (100%) | 10 (100%) | 0 (0%) |
 | Services/Hooks/Contexts | 9 | 0 (0%) | 6 (67%) | 0 (0%) | 3 (33%) |
 | Utilities/Types/Assets | 12 | 0 (0%) | 6 (50%) | 0 (0%) | 6 (50%) |
-| **Project Total** | **93** | **50 (54%)** | **82 (88%)** | **50 (54%)** | **11 (12%)** |
+| **Project Total** | **95** | **51 (54%)** | **84 (88%)** | **51 (54%)** | **11 (12%)** |
 
 ---
 
 ### Export Summary
-<<<<<<< HEAD
 - **Public**: 55 items (33 components, 10 templates, 5 services, 0 hooks, 4 contexts, 2 asset)
 - **Internal**: 40 items (31 components, 0 templates, 0 services, 6 utilities, 3 types, 0 asset)
 
 ---
 
 *Last updated: December 14, 2026*  
-=======
-- **Public**: 54 items (32 components, 10 templates, 5 services, 0 hooks, 4 contexts, 2 asset)
-- **Internal**: 39 items (30 components, 0 templates, 0 services, 6 utilities, 3 types, 0 asset)
-
----
-
-<<<<<<< HEAD
-*Last updated: December 11, 2026*  
->>>>>>> be45796 (WCMS-29606: [AI Assisted] - Reverted uneeded changes and refactored remaining updates.)
-=======
-*Last updated: December 14, 2026*  
->>>>>>> 750b1df (WCMS-29606: [AI Assisted] - Updated storybook stories.)
 *Repository: [GetDKAN/cmsds-open-data-components](https://github.com/GetDKAN/cmsds-open-data-components)*
