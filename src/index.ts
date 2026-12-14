@@ -5,6 +5,7 @@ export { default as ApiRowLimitNotice } from './components/ApiRowLimitNotice';
 export { default as CMSTopNav } from './components/CMSTopNav';
 export { default as ErrorBoundary } from './components/ErrorBoundary';
 export { default as FAQAccordion } from './components/FAQAccordion';
+export { default as ToggleBlock } from './components/ToggleBlock';
 export { default as HeaderNav } from './components/HeaderNav';
 export { default as HeaderNavIconLink } from './components/HeaderNavIconLink';
 export { default as HeaderSearch } from './components/HeaderSearch';
@@ -68,6 +69,7 @@ export { default as withQueryProvider } from './utilities/QueryProvider/QueryPro
 export type { SubmenuElementProps } from './types/misc';
 
 // Utilities
+export { formatArchiveSize } from './components/DatasetPastVersionsTab/formatArchiveSize';
 export { acaToParams } from './utilities/aca';
 
 // Assets

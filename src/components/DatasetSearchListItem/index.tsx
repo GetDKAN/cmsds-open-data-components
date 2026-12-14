@@ -20,6 +20,7 @@ type SearchItemProps = {
   largeFile: boolean;
   paginationEnabled: boolean;
   dataDictionaryLinks: boolean;
+  pastVersionsLink?: boolean;
   refresh?: string;
   released?: string;
   showTopics?: boolean;
@@ -40,6 +41,7 @@ const DatasetSearchListItem = (props: SearchItemProps) => {
     largeFile = false, 
     paginationEnabled, 
     dataDictionaryLinks,
+    pastVersionsLink = false,
     identifier,
     refresh,
     released,
@@ -54,7 +56,7 @@ const DatasetSearchListItem = (props: SearchItemProps) => {
   const location = useLocation();
 
   let linkContainerClasses = 'ds-u-margin-bottom--2';
-  if (dataDictionaryLinks) {
+  if (dataDictionaryLinks || pastVersionsLink) {
     linkContainerClasses += ' ds-l-col--6 ds-u-padding-right--0';
   } else {
     linkContainerClasses += ' ds-l-col--auto ds-u-padding-left--0';
@@ -242,6 +244,16 @@ const DatasetSearchListItem = (props: SearchItemProps) => {
               </Link>
             </span>
           </li>
+          { pastVersionsLink ? (
+            <li className={linkContainerClasses}>
+              <span className={linkClasses}>
+                <Link to={`${url}#past-versions`}>
+                  <SearchItemIcon id="past-versions" />
+                  Past Versions
+                </Link>
+              </span>
+            </li>
+          ) : ''}
         </ul>
       </div>
     </li>

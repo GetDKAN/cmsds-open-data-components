@@ -1,4 +1,5 @@
 import React, { useContext } from 'react';
+import './resource-information-table.scss';
 import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 import qs from 'qs';

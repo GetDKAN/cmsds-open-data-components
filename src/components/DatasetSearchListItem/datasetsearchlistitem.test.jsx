@@ -36,6 +36,7 @@ describe('<DatasetSearchListItem />', () => {
     );
 
     expect(screen.getByRole('heading', { name: 'Dataset Title' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Past Versions' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Dataset Title' })).toBeInTheDocument();
     expect(screen.getByText((content, element) => {
       return element?.textContent === 'Updated: October 22, 2020';
@@ -395,4 +396,20 @@ test('Renders data dictionary link from json', () => {
   expect(screen.getByText('Data Dictionary')).toBeInTheDocument();
   const link = screen.getByText('Data Dictionary')
   expect(link).toHaveAttribute('href', '/dataset/test#data-dictionary')
+});
+
+test('Renders the optional Past Versions link', () => {
+  renderWithProviders(
+    <DatasetSearchListItem
+      title={singleItem.title}
+      modified={singleItem.modified}
+      description={singleItem.description}
+      identifier="dataset-123"
+      paginationEnabled={false}
+      dataDictionaryLinks={false}
+      pastVersionsLink
+      largeFile={false}
+    />
+  );
+  expect(screen.getByRole('link', { name: 'Past Versions' })).toHaveAttribute('href', '/dataset/dataset-123#past-versions');
 });

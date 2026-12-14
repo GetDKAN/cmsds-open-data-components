@@ -25,6 +25,7 @@ const meta: Meta<typeof DatasetSearch> = {
     showLargeFileWarning: false,
     introText: '',
     dataDictionaryLinks: false,
+    pastVersionsLink: false,
     showDateDetails: false,
     showTopics: false,
     analytics: true,
@@ -111,6 +112,10 @@ Key features:
     dataDictionaryLinks: {
       control: 'boolean',
       description: 'Enable data dictionary links in dataset items.',
+    },
+    pastVersionsLink: {
+      control: 'boolean',
+      description: 'Enable Past Versions links in dataset items.',
     },
     showDateDetails: {
       control: 'boolean',

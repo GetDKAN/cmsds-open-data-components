@@ -1,0 +1,12 @@
+.dataset-past-versions {
+  &__entry {
+    border-top: 1px dashed #D6D7D9;
+  }
+
+  &__download-link {
+    text-decoration: none;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

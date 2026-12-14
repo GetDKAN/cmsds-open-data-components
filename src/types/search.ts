@@ -37,6 +37,7 @@ export type DatasetSearchPageProps = {
   showDownloadIcon: boolean;
   altMobileSearchButton?: boolean;
   dataDictionaryLinks?: boolean;
+  pastVersionsLink?: boolean;
   showDateDetails?: boolean;
   updateDateMonthYearOnly?: boolean;
   showTopics?: boolean;
