@@ -15,6 +15,7 @@ import { DataTableActionsContext } from "../DatasetTableTab/DataTableActionsCont
 import DataTableToolbar from "../DataTableToolbar";
 
 const DataTable = ({
+  inProtectedMode = false,
   columns,
   sortTransform,
   tablePadding,
@@ -105,7 +106,12 @@ const DataTable = ({
     getCoreRowModel: getCoreRowModel(),
     getSortedRowModel: getSortedRowModel(),
     debugTable: false,
+    enableSorting: !inProtectedMode,
   });
+
+  useEffect(() => {
+    if (inProtectedMode) setSorting((prev) => (prev.length ? [] : prev));
+  }, [inProtectedMode]);
 
   useEffect(() => {
     const normalizedSort = sortTransform ? sortTransform(sorting) : filters;
@@ -156,6 +162,7 @@ const DataTable = ({
             showDisplaySettingsButton={showDisplaySettingsButton}
             showFullScreenButton={showFullScreenButton}
             showInfoShareContainer={showInfoShareContainer}
+            inProtectedMode={inProtectedMode}
           />
           {showInfoShareContainer && (
             <div className="ds-u-display--flex ds-l-col--12 ds-l-md-col--11 ds-u-justify-content--between ds-u-padding--0 ds-u-margin-y--2 ds-u-md-margin-y--3 ds-u-flex-direction--column ds-u-md-flex-direction--row">

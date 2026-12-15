@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import qs from 'qs';
 import DataTable from '../Datatable/Datatable';
 import { transformTableSortToQuerySort } from '../../services/useDatastore/transformSorts';
@@ -26,10 +26,12 @@ export type DatasetTableTabProps = {
   dataDictionaryBanner: boolean;
   datasetTableControls: boolean;
   enableEmptyFilters?: boolean;
+  inProtectedMode?: boolean;
   relativeHomeUrlPrepend?: string;
 };
 
 const DatasetTable = ({
+  inProtectedMode = false,
   isModal = false,
   showCopyLinkButton = true,
   showDataTableToolbar = true,
@@ -43,6 +45,7 @@ const DatasetTable = ({
   showFullScreenButton = true,
   showInfoShareContainer = true,
 }: {
+  inProtectedMode?: boolean;
   isModal?: boolean;
   showCopyLinkButton?: boolean;
   showDataTableToolbar?: boolean;
@@ -66,7 +69,7 @@ const DatasetTable = ({
     dataDictionaryBanner,
     relativeHomeUrlPrepend,
   } = useContext(DataTableContext) as DatasetTableTabProps;
-  const { page, setPage, tableDensity } = useContext(DataTableActionsContext);
+  const { page, setPage, tableDensity, setColumnOrder, setColumnVisibility } = useContext(DataTableActionsContext);
 
   const defaultPageSize = 10;
 
@@ -79,8 +82,26 @@ const DatasetTable = ({
       ? buildCustomColHeaders(customColumns, resource.columns, schema)
       : prepareColumns(resource.columns, schema);
 
-  const { limit, setOffset } = resource;
+  const { limit, setOffset, setConditions } = resource;
   const pageSize = limit ? limit : defaultPageSize;
+
+  useEffect(() => {
+    if (!inProtectedMode) return;
+
+    setOffset?.(0);
+    setPage(1);
+    setColumnOrder([]);
+    setColumnVisibility({});
+    if (id) localStorage.removeItem(id);
+
+    if (resource.conditions?.length) {
+      setConditions?.([]);
+      const url = new URL(window.location.href);
+      const { conditions: _, ...otherParams } = qs.parse(url.search, { ignoreQueryPrefix: true });
+      const search = qs.stringify(otherParams, { encodeValuesOnly: true, addQueryPrefix: true });
+      window.history.replaceState(window.history.state, '', `${url.pathname}${search}${url.hash}`);
+    }
+  }, [inProtectedMode, id, setOffset, setPage, setConditions, setColumnOrder, setColumnVisibility]);
 
   const downloadURL = `${rootUrl}/datastore/query/${id}/${distributionIndex}/download?${qs.stringify(
     { conditions: resource.conditions },
@@ -143,6 +164,7 @@ const DatasetTable = ({
             showDisplaySettingsButton={showDisplaySettingsButton}
             showFullScreenButton={showFullScreenButton}
             showInfoShareContainer={showInfoShareContainer}
+            inProtectedMode={inProtectedMode}
           />
         </div>
         {!resource.loading && resource.count !== null && (
@@ -160,10 +182,11 @@ const DatasetTable = ({
                 .join(' ')}
             >
             <Pagination
-              totalPages={Math.ceil(resource.count ? resource.count / pageSize : 1)}
-              currentPage={Number(page)}
+              totalPages={inProtectedMode ? 1 : Math.ceil(resource.count ? resource.count / pageSize : 1)}
+              currentPage={inProtectedMode ? 1 : Number(page)}
               onPageChange={(evt, page) => {
                 evt.preventDefault();
+                if (inProtectedMode) return;
                 setOffset((page - 1) * limit);
                 setPage(page);
               }}
