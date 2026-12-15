@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import qs from 'qs';
 import DataTable from '../Datatable/Datatable';
 import { transformTableSortToQuerySort } from '../../services/useDatastore/transformSorts';
@@ -84,6 +84,13 @@ const DatasetTable = ({
 
   const { limit, setOffset } = resource;
   const pageSize = limit ? limit : defaultPageSize;
+
+  useEffect(() => {
+    if (inProtectedMode) {
+      setOffset?.(0);
+      setPage(1);
+    }
+  }, [inProtectedMode, setOffset, setPage]);
 
   const downloadURL = `${rootUrl}/datastore/query/${id}/${distributionIndex}/download?${qs.stringify(
     { conditions: resource.conditions },

@@ -143,7 +143,10 @@ const Dataset = ({
   }, [title]);
 
   useEffect(() => {
-    if (!checkForProtectedMode) return;
+    if (!checkForProtectedMode) {
+      setInProtectedMode(false);
+      return;
+    }
 
     const controller = new AbortController();
     const { signal } = controller;

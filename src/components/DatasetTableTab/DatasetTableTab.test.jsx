@@ -148,11 +148,43 @@ describe('<DatasetTableTab />', () => {
       </DataTableContext.Provider>
     );
 
+    setOffset.mockClear();
     const event = { preventDefault: jest.fn() };
     act(() => Pagination.mock.calls[0][0].onPageChange(event, 2));
     expect(event.preventDefault).toHaveBeenCalled();
     expect(setOffset).not.toHaveBeenCalled();
     expect(screen.getByRole('navigation', { name: /Page 1 of 1/ })).toBeInTheDocument();
+  });
+  test("resets offset and page when protected mode becomes active", () => {
+    const setOffset = jest.fn();
+    const setPage = jest.fn();
+    const renderTable = (inProtectedMode) => (
+      <DataTableContext.Provider value={{
+        resource: { ...resource, count: 30, limit: 10, setOffset },
+        distribution: distribution.distribution[0],
+        rootUrl: "test/api/",
+      }}>
+        <DataTableActionsContext.Provider value={{
+          tableDensity: 'normal',
+          page: 3,
+          setPage,
+          columnOrder: [],
+          setColumnOrder: jest.fn(),
+          columnVisibility: {},
+          setColumnVisibility: jest.fn(),
+          setTableDensity: jest.fn(),
+        }}>
+          <DatasetTable inProtectedMode={inProtectedMode} />
+        </DataTableActionsContext.Provider>
+      </DataTableContext.Provider>
+    );
+    const { rerender } = render(renderTable(false));
+    expect(setOffset).not.toHaveBeenCalled();
+    expect(setPage).not.toHaveBeenCalled();
+
+    rerender(renderTable(true));
+    expect(setOffset).toHaveBeenCalledWith(0);
+    expect(setPage).toHaveBeenCalledWith(1);
   });
   test("disables pagination and shows one page in protected mode", () => {
     render(
