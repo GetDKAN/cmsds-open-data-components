@@ -166,6 +166,44 @@ describe("Datatable protected mode", () => {
     fireEvent.click(sortButton);
     expect(setSort).not.toHaveBeenCalled();
   });
+
+  it("clears active sorting when protected mode becomes active", () => {
+    const setSort = jest.fn();
+    const sortTransform = jest.fn((sorting) => sorting);
+    const { rerender } = renderDataTable({ sortTransform }, { setSort });
+
+    fireEvent.click(screen.getByRole('columnheader', { name: 'ndc1' }).querySelector('div'));
+    expect(screen.getByRole('columnheader', { name: 'ndc1' })).toHaveAttribute('aria-sort', 'ascending');
+    setSort.mockClear();
+
+    rerender(
+      <DataTableContext.Provider value={{ id: "test", resource: { ...resource, setSort } }}>
+        <MockDataTableActionsProvider value={{
+          columnOrder: [],
+          setColumnOrder: jest.fn(),
+          columnVisibility: {},
+          setColumnVisibility: jest.fn(),
+          page: 1,
+          setPage: jest.fn(),
+          tableDensity: "normal",
+          setTableDensity: jest.fn(),
+        }}>
+          <DataTable
+            columns={columns}
+            tablePadding="ds-u-padding-y--1"
+            canResize={false}
+            loading={false}
+            showDataTableToolbar={false}
+            sortTransform={sortTransform}
+            inProtectedMode
+          />
+        </MockDataTableActionsProvider>
+      </DataTableContext.Provider>
+    );
+
+    expect(setSort).toHaveBeenCalledWith([]);
+    expect(screen.getByRole('columnheader', { name: 'ndc1' })).toHaveAttribute('aria-sort', 'none');
+  });
 });
 
 describe("Datatable interactions", () => {

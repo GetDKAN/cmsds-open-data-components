@@ -69,7 +69,7 @@ const DatasetTable = ({
     dataDictionaryBanner,
     relativeHomeUrlPrepend,
   } = useContext(DataTableContext) as DatasetTableTabProps;
-  const { page, setPage, tableDensity } = useContext(DataTableActionsContext);
+  const { page, setPage, tableDensity, setColumnOrder, setColumnVisibility } = useContext(DataTableActionsContext);
 
   const defaultPageSize = 10;
 
@@ -82,15 +82,26 @@ const DatasetTable = ({
       ? buildCustomColHeaders(customColumns, resource.columns, schema)
       : prepareColumns(resource.columns, schema);
 
-  const { limit, setOffset } = resource;
+  const { limit, setOffset, setConditions } = resource;
   const pageSize = limit ? limit : defaultPageSize;
 
   useEffect(() => {
-    if (inProtectedMode) {
-      setOffset?.(0);
-      setPage(1);
+    if (!inProtectedMode) return;
+
+    setOffset?.(0);
+    setPage(1);
+    setColumnOrder([]);
+    setColumnVisibility({});
+    if (id) localStorage.removeItem(id);
+
+    if (resource.conditions?.length) {
+      setConditions?.([]);
+      const url = new URL(window.location.href);
+      const { conditions: _, ...otherParams } = qs.parse(url.search, { ignoreQueryPrefix: true });
+      const search = qs.stringify(otherParams, { encodeValuesOnly: true, addQueryPrefix: true });
+      window.history.replaceState(window.history.state, '', `${url.pathname}${search}${url.hash}`);
     }
-  }, [inProtectedMode, setOffset, setPage]);
+  }, [inProtectedMode, id, setOffset, setPage, setConditions, setColumnOrder, setColumnVisibility]);
 
   const downloadURL = `${rootUrl}/datastore/query/${id}/${distributionIndex}/download?${qs.stringify(
     { conditions: resource.conditions },

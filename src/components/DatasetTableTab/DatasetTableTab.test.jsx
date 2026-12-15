@@ -158,9 +158,14 @@ describe('<DatasetTableTab />', () => {
   test("resets offset and page when protected mode becomes active", () => {
     const setOffset = jest.fn();
     const setPage = jest.fn();
+    const setConditions = jest.fn();
+    const setColumnOrder = jest.fn();
+    const setColumnVisibility = jest.fn();
+    localStorage.setItem('protected-test', JSON.stringify({ tableColumnOrder: ['ndc1'], tableColumnVisibility: { ndc1: false } }));
     const renderTable = (inProtectedMode) => (
       <DataTableContext.Provider value={{
-        resource: { ...resource, count: 30, limit: 10, setOffset },
+        id: 'protected-test',
+        resource: { ...resource, count: 30, limit: 10, setOffset, setConditions, conditions: [] },
         distribution: distribution.distribution[0],
         rootUrl: "test/api/",
       }}>
@@ -168,10 +173,10 @@ describe('<DatasetTableTab />', () => {
           tableDensity: 'normal',
           page: 3,
           setPage,
-          columnOrder: [],
-          setColumnOrder: jest.fn(),
-          columnVisibility: {},
-          setColumnVisibility: jest.fn(),
+          columnOrder: ['ndc1'],
+          setColumnOrder,
+          columnVisibility: { ndc1: false },
+          setColumnVisibility,
           setTableDensity: jest.fn(),
         }}>
           <DatasetTable inProtectedMode={inProtectedMode} />
@@ -181,10 +186,39 @@ describe('<DatasetTableTab />', () => {
     const { rerender } = render(renderTable(false));
     expect(setOffset).not.toHaveBeenCalled();
     expect(setPage).not.toHaveBeenCalled();
+    expect(localStorage.getItem('protected-test')).not.toBeNull();
 
     rerender(renderTable(true));
     expect(setOffset).toHaveBeenCalledWith(0);
     expect(setPage).toHaveBeenCalledWith(1);
+    expect(localStorage.getItem('protected-test')).toBeNull();
+    expect(setColumnOrder).toHaveBeenCalledWith([]);
+    expect(setColumnVisibility).toHaveBeenCalledWith({});
+    expect(setConditions).not.toHaveBeenCalled();
+  });
+  test("clears filters and their URL params when protected mode becomes active", () => {
+    window.history.replaceState(null, '', '/dataset/1?conditions[0][property]=ndc1&conditions[0][value]=1&conditions[0][operator]==&foo=bar#data');
+    const setConditions = jest.fn();
+    render(
+      <DataTableContext.Provider value={{
+        resource: {
+          ...resource,
+          setOffset: jest.fn(),
+          setConditions,
+          conditions: [{ property: 'ndc1', value: '1', operator: '=' }],
+        },
+        distribution: distribution.distribution[0],
+        rootUrl: "test/api/",
+      }}>
+        <DataTableStateWrapper inProtectedMode />
+      </DataTableContext.Provider>
+    );
+
+    expect(setConditions).toHaveBeenCalledWith([]);
+    expect(window.location.pathname).toBe('/dataset/1');
+    expect(window.location.search).toBe('?foo=bar');
+    expect(window.location.hash).toBe('#data');
+    window.history.replaceState(null, '', '/');
   });
   test("disables pagination and shows one page in protected mode", () => {
     render(

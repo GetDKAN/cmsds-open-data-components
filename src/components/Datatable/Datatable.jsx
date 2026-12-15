@@ -110,6 +110,10 @@ const DataTable = ({
   });
 
   useEffect(() => {
+    if (inProtectedMode) setSorting((prev) => (prev.length ? [] : prev));
+  }, [inProtectedMode]);
+
+  useEffect(() => {
     const normalizedSort = sortTransform ? sortTransform(sorting) : filters;
     resource.setSort(normalizedSort);
   }, [sorting]);
