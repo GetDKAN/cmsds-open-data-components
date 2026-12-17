@@ -107,7 +107,7 @@ The default tab is Data Table when the distribution is CSV, otherwise Overview.
       control: 'text',
       description: 'Base URL for the site; used to locate the protected mode status file.',
     },
-    checkForProtectedMode: {
+    enableProtectedMode: {
       control: 'boolean',
       description: 'When true, polls `{baseUrl}/sites/default/files/dkan_api_status.json` every 2 minutes and shows a warning alert while `mode` is `"protected"`. Defaults to false.',
     },
@@ -243,7 +243,7 @@ export const withRowLimitNotice: Story = {
 };
 
 export const withProtectedMode: Story = {
-  args: { ...defaultArgs, checkForProtectedMode: true },
+  args: { ...defaultArgs, enableProtectedMode: true },
   parameters: {
     msw: {
       handlers: [
