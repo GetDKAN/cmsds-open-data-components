@@ -63,6 +63,7 @@ export { transformTableSortToQuerySort } from './services/useDatastore/transform
 export { default as useAddLoginLink } from './services/useAddLoginLink';
 export { default as useScrollToTop } from './services/useScrollToTop';
 export { default as useMetastoreDataset } from './services/useMetastoreDataset';
+export { default as useProtectedMode } from './services/useProtectedMode';
 export { default as withQueryProvider } from './utilities/QueryProvider/QueryProvider'
 
 // Types
