@@ -23,6 +23,7 @@ import { ACAContext } from '../../utilities/ACAContext';
 import DatasetDate from '../../components/DatasetDate';
 import TopicInformation from '../../components/TopicInformation';
 import DatasetPastVersionsTab from '../../components/DatasetPastVersionsTab';
+import useProtectedMode from '../../services/useProtectedMode';
 
 const getDataDictionary = (dataDictionaryUrl: string) => {
   const { ACA } = useContext(ACAContext);
@@ -67,7 +68,7 @@ const Dataset = ({
   topicDetails = [],
   showTagsOnOverview = false,
   swaggerButtonClassNames = {},
-  checkForProtectedMode = false,
+  enableProtectedMode = false,
   protectedModeAlertText = "We're sorry. The site is experiencing a high volume of requests, so some features are temporarily unavailable and only one page of data can be displayed. Please try again later."
 }: DatasetPageType) => {
   const {
@@ -89,7 +90,7 @@ const Dataset = ({
     'application/pdf',
   ]
 
-  const [inProtectedMode, setInProtectedMode] = useState(false);
+  const inProtectedMode = enableProtectedMode ? useProtectedMode({ baseUrl }) : false;
   const { dataset, isPending } = useMetastoreDataset(id, rootUrl);
   const title = dataset.title ? dataset.title : '';
   const pastVersionsArchive = showPastVersions
@@ -141,47 +142,6 @@ const Dataset = ({
       }
     }
   }, [title]);
-
-  useEffect(() => {
-    if (!checkForProtectedMode) {
-      setInProtectedMode(false);
-      return;
-    }
-
-    const controller = new AbortController();
-    const { signal } = controller;
-
-    const fetchData = async () => {
-      try {
-        const response = await fetch(`${baseUrl.replace(/\/+$/, '')}/sites/default/files/dkan_api_status.json`, {
-          signal,
-          cache: 'no-store'
-        });
-
-        if (!response.ok) {
-          throw new Error(`HTTP error: ${response.status}`);
-        }
-
-        const result = await response.json();
-
-        if (!signal.aborted) {
-          setInProtectedMode(result?.mode === 'protected');
-        }
-      } catch (err) {
-        if (!signal.aborted) {
-          console.error('Protected mode status check failed:', err);
-        }
-      }
-    };
-
-    fetchData();
-    const interval = setInterval(fetchData, 2 * 60 * 1000); // Poll every 2 minutes
-
-    return () => {
-      clearInterval(interval);
-      controller.abort();
-    };
-  }, [baseUrl, checkForProtectedMode]);
 
   const notFoundContent = (
     <div className="ds-u-padding-top--3">

@@ -82,6 +82,7 @@ This document provides a comprehensive inventory of all components, services, te
 | Service | [useAddLoginLink](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/services/useAddLoginLink) | ✅ Public | ❌ No Story | ✅ Has Tests |
 | Service | [useDatastore](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/services/useDatastore) | ✅ Public | ❌ No Story | ✅ Has Tests |
 | Service | [useMetastoreDataset](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/services/useMetastoreDataset) | ✅ Public | ❌ No Story | ✅ Has Tests |
+| Service | [useProtectedMode](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/services/useProtectedMode) | ✅ Public | ❌ No Story | ✅ Has Tests |
 | Service | [useScrollToTop](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/services/useScrollToTop) | ✅ Public | ❌ No Story | ✅ Has Tests |
 | Service | [useSearchAPI](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/services/useSearchAPI) | ✅ Public | ❌ No Story | ✅ Has Tests |
 | | | | | |
@@ -124,17 +125,17 @@ This document provides a comprehensive inventory of all components, services, te
 |----------|-------|--------------|------------|-----------|--------------|
 | Components | 64 | 41 (64%) | 62 (97%) | 41 (64%) | 2 (3%) |
 | Templates | 10 | 10 (100%) | 10 (100%) | 10 (100%) | 0 (0%) |
-| Services/Hooks/Contexts | 9 | 0 (0%) | 6 (67%) | 0 (0%) | 3 (33%) |
+| Services/Hooks/Contexts | 10 | 0 (0%) | 7 (70%) | 0 (0%) | 3 (30%) |
 | Utilities/Types/Assets | 12 | 0 (0%) | 6 (50%) | 0 (0%) | 6 (50%) |
-| **Project Total** | **95** | **51 (54%)** | **84 (88%)** | **51 (54%)** | **11 (12%)** |
+| **Project Total** | **96** | **51 (53%)** | **85 (89%)** | **51 (53%)** | **11 (11%)** |
 
 ---
 
 ### Export Summary
-- **Public**: 55 items (33 components, 10 templates, 5 services, 0 hooks, 4 contexts, 2 asset)
+- **Public**: 56 items (33 components, 10 templates, 6 services, 0 hooks, 4 contexts, 2 asset)
 - **Internal**: 40 items (31 components, 0 templates, 0 services, 6 utilities, 3 types, 0 asset)
 
 ---
 
-*Last updated: December 15, 2026*  
+*Last updated: December 17, 2026*  
 *Repository: [GetDKAN/cmsds-open-data-components](https://github.com/GetDKAN/cmsds-open-data-components)*
