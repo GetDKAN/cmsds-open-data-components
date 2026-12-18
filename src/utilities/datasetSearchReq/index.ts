@@ -21,4 +21,4 @@ function datasetSearchReq (
   }).then((res) => res.data)
 }
 
-export default datasetSearchReq;
+export datasetSearchReq;

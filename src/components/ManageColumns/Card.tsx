@@ -4,7 +4,7 @@ import { Choice } from "@cmsgov/design-system";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 
-const Card = ({id, visible, updateVisibility}: {id: string, visible: boolean, updateVisibility: Function}) => {
+export const Card = ({id, visible, updateVisibility}: {id: string, visible: boolean, updateVisibility: Function}) => {
   const {attributes, listeners, setNodeRef, transform, transition, isDragging} = useSortable({
     id: id,
   });
@@ -58,5 +58,3 @@ const Card = ({id, visible, updateVisibility}: {id: string, visible: boolean, up
     </li>
   )
 }
-
-export default Card;

@@ -26,7 +26,7 @@ The SearchModal component displays a modal dialog for searching datasets. It inc
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 
 export const Default = {
   args: {

@@ -59,7 +59,7 @@ const meta: Meta<typeof FAQAccordion> = {
   },
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof FAQAccordion>;
 
 export const Default: Story = {};

@@ -17,7 +17,7 @@ The ApiSchemaNotice component displays important information about the data.json
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof ApiSchemaNotice>;
 
 export const Default: Story = {

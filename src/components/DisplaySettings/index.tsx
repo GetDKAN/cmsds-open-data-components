@@ -1,12 +1,12 @@
 import React, { useContext } from "react";
 import { Tooltip, Dropdown } from "@cmsgov/design-system";
-import DataTableContext from "../../templates/Dataset/DataTableContext";
+import { DataTableContext } from "../../templates/Dataset/DataTableContext";
 import { DataTableActionsContext } from "../DatasetTableTab/DataTableActionsContext";
 import { ResourceType } from "../../types/dataset";
 
 import "./DisplaySettings.scss";
 
-const DisplaySettings: React.FC = () => {
+export const DisplaySettings: React.FC = () => {
   const { resource } = useContext(DataTableContext);
   const { setPage, tableDensity, setTableDensity } = useContext(DataTableActionsContext);
   const rowOptions = [10, 25, 50, 100];
@@ -105,5 +105,3 @@ const DisplaySettings: React.FC = () => {
     </div>
   )
 }
-
-export default DisplaySettings;

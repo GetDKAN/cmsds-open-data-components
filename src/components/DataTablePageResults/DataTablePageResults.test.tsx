@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import DataTablePageResults from './DataTablePageResults';
+import DataTablePageResults from '.';
 
 describe('DataTablePageResults', () => {
   it('renders "0 - 0 of 0 rows" when totalRows is 0', () => {

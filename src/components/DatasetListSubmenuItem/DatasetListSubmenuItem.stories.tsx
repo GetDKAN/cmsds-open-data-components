@@ -25,7 +25,7 @@ The DatasetListSubmenuItem component displays a dataset item as a submenu entry,
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof DatasetListSubmenuItem>;
 
 export const Default: Story = {

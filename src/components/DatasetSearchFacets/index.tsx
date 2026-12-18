@@ -3,7 +3,7 @@ import { Choice, Accordion, AccordionItem } from '@cmsgov/design-system';
 import { SearchAPIFacetType, SearchFacetsPropTypes } from '../../types/search';
 import './dataset-search-facets.scss';
 
-const SearchFacets = (props: SearchFacetsPropTypes) => {
+export const DatasetSearchFacets = (props: SearchFacetsPropTypes) => {
   const { facets, title, onClickFunction, selectedFacets = [] } = props;
   const isSelected = (name: string) =>
     selectedFacets.findIndex((s) => s.toLowerCase() === name.toLowerCase()) > -1;
@@ -46,5 +46,3 @@ const SearchFacets = (props: SearchFacetsPropTypes) => {
     </div>
   );
 };
-
-export default SearchFacets;

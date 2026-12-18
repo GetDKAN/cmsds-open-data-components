@@ -3,7 +3,7 @@ import { renderHook, waitFor, act } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import axios from 'axios';
 import { ACAContext } from '../../utilities/ACAContext';
-import useMetastoreDataset from './useMetastoreDataset';
+import useMetastoreDataset from '.';
 import { makeDatasetMetadata } from '../../tests/fixtures/generic/makeDatasetMetadata';
 
 jest.mock('axios');

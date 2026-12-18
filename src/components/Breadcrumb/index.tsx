@@ -7,7 +7,7 @@ type PageTrail = {
   title: string,
 }
 
-const Breadcrumb = ({ currentPage, pageTrail = [] } : {currentPage: string, pageTrail: Array<PageTrail>} ) => {
+export const Breadcrumb = ({ currentPage, pageTrail = [] } : {currentPage: string, pageTrail: Array<PageTrail>} ) => {
   const pageTrailContent = pageTrail.map((page) => (
     <li key={page.path} className="dc-c-breadcrumb__list-item">
       <Link to={page.path} className="dc-c-breadcrumb__link">
@@ -31,5 +31,3 @@ const Breadcrumb = ({ currentPage, pageTrail = [] } : {currentPage: string, page
     </nav>
   );
 };
-
-export default Breadcrumb;

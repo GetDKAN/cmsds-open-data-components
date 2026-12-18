@@ -1,11 +1,11 @@
 import React, { ReactElement, ReactNode, useEffect, useState, useRef } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Button, ArrowIcon } from '@cmsgov/design-system';
-import HeaderContext from '../../templates/Header/HeaderContext';
+import { HeaderContext } from '../../templates/Header/HeaderContext';
 import { NavLinkArray, SubmenuElementProps } from '../../types/misc';
 
 import './submenu.scss';
-import SubMenuStaticList from '../SubMenuStaticList';
+import { SubMenuStaticList } from '../SubMenuStaticList';
 
 export type SubMenuProps = {
   link: NavLinkArray;
@@ -14,7 +14,7 @@ export type SubMenuProps = {
   wrapLabel?: boolean;
 };
 
-const SubMenu = ({ link, linkClasses, subLinkClasses, wrapLabel = true }: SubMenuProps) => {
+export const SubMenu = ({ link, linkClasses, subLinkClasses, wrapLabel = true }: SubMenuProps) => {
   const [isExpanded, setIsExpanded] = useState(false);
   const headerContext = React.useContext(HeaderContext);
   const location = useLocation();
@@ -81,11 +81,10 @@ const SubMenu = ({ link, linkClasses, subLinkClasses, wrapLabel = true }: SubMen
         }}
       >
         {innerHtml}
+        {/* @ts-ignore */}
         <ArrowIcon className="ds-u-margin-left--1" direction={isExpanded ? "up" : "down"} />
       </Button>
       {submenuBlock}
     </li>
   );
 };
-
-export default SubMenu;

@@ -1,10 +1,10 @@
 import React from 'react';
-import SubMenu from '../SubMenu';
+import { SubMenu } from '../SubMenu';
 import { NavLink } from 'react-router-dom';
 import { NavbarProps } from './Navbar.types';
 import './navbar.scss';
 
-const NavBar = (props: NavbarProps) => {
+export const NavBar = (props: NavbarProps) => {
   const { links, menuName, menuId, menuClasses, linkClasses, subLinkClasses, wrapLabel = false } = props;
   return (
     <nav className={`dkan-c-${menuId}-menu`} aria-labelledby={`dkan-c-${menuId}-menu--heading`}>
@@ -37,5 +37,3 @@ const NavBar = (props: NavbarProps) => {
     </nav>
   );
 };
-
-export default NavBar;

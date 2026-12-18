@@ -1,7 +1,7 @@
 import React, { useEffect, ReactElement, ReactNode, useRef } from 'react';
 import { useMediaQuery } from 'react-responsive'
-import CMSTopNav from '../../components/CMSTopNav';
-import HeaderContext from './HeaderContext';
+import { CMSTopNav } from '../../components/CMSTopNav';
+import { HeaderContext } from './HeaderContext';
 
 import "./header.scss";
 
@@ -12,7 +12,7 @@ type HeaderProps = {
   onDark?: boolean;
 };
 
-const Header = (props: HeaderProps) => {
+export const Header = (props: HeaderProps) => {
   const { topNav, children, mobileMaxWidth = 768, onDark = false } = props;
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
   const mobileMax = useMediaQuery({ query: `(max-width: ${mobileMaxWidth}px)` });
@@ -139,5 +139,3 @@ const Header = (props: HeaderProps) => {
     </HeaderContext.Provider>
   );
 };
-
-export default Header;

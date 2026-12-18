@@ -47,7 +47,7 @@ The Resource component displays a list of dataset resources, including download 
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof Resource>;
 
 export const Default: Story = {

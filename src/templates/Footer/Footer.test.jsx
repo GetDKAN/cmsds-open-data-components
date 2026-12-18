@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import Footer from './index';
+import Footer from '.';
 
 // Stub NavLink so footer tests focus on Footer's own conditional logic.
 jest.mock('../../components/NavLink', () => (props) => (

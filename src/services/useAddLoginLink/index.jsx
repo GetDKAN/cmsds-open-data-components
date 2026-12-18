@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const useAddLoginLink = (hosts, menuItems, targetKey, loginLinkObj) => {
+export const useAddLoginLink = (hosts, menuItems, targetKey, loginLinkObj) => {
   const [linksArray, setLinksArray] = useState({ ...menuItems });
   useEffect(() => {
     let localLinks = { ...menuItems };
@@ -13,5 +13,3 @@ const useAddLoginLink = (hosts, menuItems, targetKey, loginLinkObj) => {
   }, [linksArray]);
   return linksArray;
 };
-
-export default useAddLoginLink;

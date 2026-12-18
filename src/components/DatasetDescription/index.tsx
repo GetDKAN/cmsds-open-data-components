@@ -4,7 +4,7 @@ import { DatasetDescriptionType } from '../../types/dataset';
 
 type DescriptionContent = string | React.ReactNode;
 
-const DatasetDescription = (
+export const DatasetDescription = (
   {distribution, dataset, resource, customDescription, updateAriaLive} : DatasetDescriptionType
 ) => {
   const [description, setDescription] = useState<DescriptionContent>("");
@@ -47,5 +47,3 @@ const DatasetDescription = (
     </div>
   );
 }
-
-export default DatasetDescription;

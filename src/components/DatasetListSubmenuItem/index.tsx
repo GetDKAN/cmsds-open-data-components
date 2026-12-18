@@ -8,7 +8,7 @@ type SearchItemProps = {
   linkClasses?: string;
 }
 
-const DatasetListSubmenuItem = (props: SearchItemProps) => {
+export const DatasetListSubmenuItem = (props: SearchItemProps) => {
   const { title, identifier, linkClasses } = props;
 
   return (
@@ -22,5 +22,3 @@ const DatasetListSubmenuItem = (props: SearchItemProps) => {
     </li>
   );
 };
-
-export default DatasetListSubmenuItem;

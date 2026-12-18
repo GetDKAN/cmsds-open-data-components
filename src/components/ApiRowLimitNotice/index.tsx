@@ -1,7 +1,7 @@
 import React from 'react';
 import { Accordion, AccordionItem } from '@cmsgov/design-system';
 
-export default function ApiRowLimitNotice() {
+export function ApiRowLimitNotice() {
   return (
     <div className="ds-u-margin-y--3">
       <Accordion bordered>

@@ -6,7 +6,7 @@ import DataTableToolbar from './index';
 import { ResourceType, ColumnType } from '../../types/dataset';
 import { FilterChipProps } from '../FilterChip';
 import { FullScreenDataTableProps } from '../FullScreenDataTable';
-import { DataTablePageResultsType } from '../DataTablePageResults/DataTablePageResults';
+import { DataTablePageResultsType } from '../DataTablePageResults';
 
 interface ManageColumnsProps {
   id: string;

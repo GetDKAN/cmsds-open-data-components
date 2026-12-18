@@ -31,7 +31,7 @@ export type ExecuteButtonProps = {
   className?: string;
 };
 
-const ExecuteButton: React.FC<ExecuteButtonProps> = (props) => {
+export const ExecuteButton: React.FC<ExecuteButtonProps> = (props) => {
   const {
     specSelectors,
     specActions,
@@ -117,5 +117,3 @@ const ExecuteButton: React.FC<ExecuteButtonProps> = (props) => {
     </button>
   );
 };
-
-export default ExecuteButton;

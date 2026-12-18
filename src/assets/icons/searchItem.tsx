@@ -3,7 +3,7 @@ type IconProps = {
   id: string;
 };
 
-const SearchItemIcon = (props: IconProps) => {
+export const SearchItemIcon = (props: IconProps) => {
   switch (props.id) {
     case 'overview':
       return (
@@ -123,5 +123,3 @@ const SearchItemIcon = (props: IconProps) => {
       return null;
   }
 };
-
-export default SearchItemIcon;

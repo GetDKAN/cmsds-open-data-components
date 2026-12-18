@@ -29,7 +29,7 @@ The LargeFileInfo component displays information and recommendations for handlin
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 
 export const Default = {
   args: {

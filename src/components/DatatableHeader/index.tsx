@@ -116,4 +116,4 @@ const DataTableHeader = ({
   );
 };
 
-export default DataTableHeader;
+export DataTableHeader;

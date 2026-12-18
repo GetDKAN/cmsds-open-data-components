@@ -7,7 +7,7 @@ type SearchButtonProps = {
   altMobileStyle?: boolean;
 };
 
-const SearchButton = (props: SearchButtonProps) => {
+export const SearchButton = (props: SearchButtonProps) => {
   const { text, altMobileStyle } = props;
   const sm = useMediaQuery({ minWidth: 0, maxWidth: 768 });
   return (altMobileStyle && sm) ? (
@@ -30,5 +30,3 @@ const SearchButton = (props: SearchButtonProps) => {
     </Button>
   );
 };
-
-export default SearchButton;

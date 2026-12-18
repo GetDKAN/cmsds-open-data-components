@@ -20,7 +20,7 @@ The LargeFileDialog component displays a button and a dialog warning users about
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 
 export const Default = {
   args: {

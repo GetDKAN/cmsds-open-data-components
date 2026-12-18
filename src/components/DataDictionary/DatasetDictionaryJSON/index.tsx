@@ -5,13 +5,13 @@ import axios from 'axios';
 import { createColumnHelper } from '@tanstack/react-table';
 import { TextField, Dropdown, AccordionItem, Button, DropdownChangeObject, Tooltip, TooltipIcon } from '@cmsgov/design-system';
 import { DatasetDictionaryItemType } from '../../../types/dataset';
-import DataDictionaryTable from '../DataDictionaryTable';
+import { DataDictionaryTable } from '../DataDictionaryTable';
 import "./dataDictionaryJSON.scss"
-import ClearFiltersButton from '../../ClearFiltersButton/ClearFiltersButton';
+import { ClearFiltersButton } from '../../ClearFiltersButton/ClearFiltersButton';
 import { acaToParams } from '../../../utilities/aca';
 import { ACAContext } from '../../../utilities/ACAContext';
 
-const DatasetDictionaryTable = ({ datasetDictionaryEndpoint, pageSize, showDownloadButton} : {datasetDictionaryEndpoint: string, pageSize: number, showDownloadButton: boolean}) => {
+export const DatasetDictionaryJSON = ({ datasetDictionaryEndpoint, pageSize, showDownloadButton} : {datasetDictionaryEndpoint: string, pageSize: number, showDownloadButton: boolean}) => {
   const [titleFilter, setTitleFilter ] = useState("");
   const [typeFilter, setTypeFilter ] = useState("all");
   const columnFilters = useMemo(() => [
@@ -54,6 +54,7 @@ const DatasetDictionaryTable = ({ datasetDictionaryEndpoint, pageSize, showDownl
             style={{ border: 'none', background: 'none' }}
             maxWidth="400px"
           >
+            {/* @ts-ignore */}
             <TooltipIcon />
           </Tooltip>
         </div>
@@ -118,6 +119,7 @@ const DatasetDictionaryTable = ({ datasetDictionaryEndpoint, pageSize, showDownl
                 onChange={(e: Event) => setTitleFilter((e.target as HTMLInputElement).value)}
               />
               <div className="ds-l-col--12 ds-l-sm-col--6">
+                {/* @ts-ignore */}
                 <Dropdown
                   labelClassName="ds-u-margin-top--1 ds-u-sm-margin-top--0"
                   options={typeOptions}
@@ -144,5 +146,3 @@ const DatasetDictionaryTable = ({ datasetDictionaryEndpoint, pageSize, showDownl
     </>
   )
 }
-
-export default DatasetDictionaryTable;

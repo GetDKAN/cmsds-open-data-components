@@ -1,69 +1,69 @@
 // <reference path="./globals.d.ts" />
 
 // Components
-export { default as ApiRowLimitNotice } from './components/ApiRowLimitNotice';
-export { default as CMSTopNav } from './components/CMSTopNav';
-export { default as ErrorBoundary } from './components/ErrorBoundary';
-export { default as FAQAccordion } from './components/FAQAccordion';
-export { default as ToggleBlock } from './components/ToggleBlock';
-export { default as HeaderNav } from './components/HeaderNav';
-export { default as HeaderNavIconLink } from './components/HeaderNavIconLink';
-export { default as HeaderSearch } from './components/HeaderSearch';
-export { default as HeaderSiteTitle } from './components/HeaderSiteTitle';
-export { default as HeaderTagline } from './components/HeaderTagline';
-export { default as MobileMenuButton } from './components/MobileMenuButton';
-export { default as NavBar } from './components/NavBar';
-export { default as SidebarNavigation } from './components/SidebarNavigation';
-export { default as SidebarPage } from './templates/SidebarPage';
-export { default as SubMenu } from './components/SubMenu';
-export { default as Hero } from './components/Hero';
-export { default as DatasetListItem } from './components/DatasetListItem';
-export { default as DatasetSearchListItem } from './components/DatasetSearchListItem';
-export { default as DatasetDateItem } from './components/DatasetDateItem';
-export { default as DatasetDate } from './components/DatasetDate';
-export { default as DataTableToolbar } from './components/DataTableToolbar';
-export { default as DatasetListSubmenu } from './components/DatasetListSubmenu'
-export { default as DatasetSearchFacets } from './components/DatasetSearchFacets'
-export { default as ApiDocumentation } from './components/ApiDocumentation';
-export { default as ResourceHeader } from './components/ResourceHeader';
-export { default as ResourcePreview } from './components/ResourcePreview';
-export { default as ResourceFooter } from './components/ResourceFooter';
-export { default as Breadcrumb } from './components/Breadcrumb';
-export { default as TransformedDate } from './components/TransformedDate';
-export { default as DataTable } from './components/Datatable';
-export { default as SearchInput } from './components/SearchInput';
+export { ApiRowLimitNotice } from './components/ApiRowLimitNotice';
+export { CMSTopNav } from './components/CMSTopNav';
+export { ErrorBoundary } from './components/ErrorBoundary';
+export { FAQAccordion } from './components/FAQAccordion';
+export { ToggleBlock } from './components/ToggleBlock';
+export { HeaderNav } from './components/HeaderNav';
+export { HeaderNavIconLink } from './components/HeaderNavIconLink';
+export { HeaderSearch } from './components/HeaderSearch';
+export { HeaderSiteTitle } from './components/HeaderSiteTitle';
+export { HeaderTagline } from './components/HeaderTagline';
+export { MobileMenuButton } from './components/MobileMenuButton';
+export { NavBar } from './components/NavBar/Navbar';
+export { SidebarNavigation } from './components/SidebarNavigation';
+export { SidebarPage } from './templates/SidebarPage';
+export { SubMenu } from './components/SubMenu';
+export { Hero } from './components/Hero';
+export { DatasetListItem } from './components/DatasetListItem';
+export { DatasetSearchListItem } from './components/DatasetSearchListItem';
+export { DatasetDateItem } from './components/DatasetDateItem';
+export { DatasetDate } from './components/DatasetDate';
+export { DataTableToolbar } from './components/DataTableToolbar';
+export { DatasetListSubmenu } from './components/DatasetListSubmenu'
+export { DatasetSearchFacets } from './components/DatasetSearchFacets'
+export { ApiDocumentation } from './components/ApiDocumentation';
+export { ResourceHeader } from './components/ResourceHeader';
+export { ResourcePreview } from './components/ResourcePreview';
+export { ResourceFooter } from './components/ResourceFooter';
+export { Breadcrumb } from './components/Breadcrumb';
+export { TransformedDate } from './components/TransformedDate';
+export { DataTable } from './components/Datatable';
+export { SearchInput } from './components/SearchInput';
 export { buildRows } from './components/DatasetAdditionalInformation';
-export { default as DataTablePageResults } from './components/DataTablePageResults';
+export { DataTablePageResults } from './components/DataTablePageResults';
 export { truncateText } from './components/DatasetSearchListItem/truncateText';
 
 // Templates
-export { default as APIPage } from './templates/APIPage';
-export { default as PageNotFound } from './templates/PageNotFound';
-export { default as DatasetSearch } from './templates/DatasetSearch';
-export { default as DatasetList } from './templates/DatasetList';
-export { default as Dataset } from './templates/Dataset';
-export { default as DatasetTable } from './components/DatasetTableTab';
-export { default as Header } from './templates/Header';
-export { default as Footer } from './templates/Footer';
-export { default as SpecsAndLimits } from './templates/SpecsAndLimits';
-export { default as StoredQueryPage } from './templates/StoredQueryPage';
+export { APIPage } from './templates/APIPage';
+export { PageNotFound } from './templates/PageNotFound';
+export { DatasetSearch } from './templates/DatasetSearch';
+export { DatasetList } from './templates/DatasetList';
+export { Dataset } from './templates/Dataset';
+export { DatasetTable } from './components/DatasetTableTab';
+export { Header } from './templates/Header';
+export { Footer } from './templates/Footer';
+export { SpecsAndLimits } from './templates/SpecsAndLimits';
+export { StoredQueryPage } from './templates/StoredQueryPage';
 
 // Context
-export { default as HeaderContext } from './templates/Header/HeaderContext';
-export { default as DataTableContext } from './templates/Dataset/DataTableContext';
-export { default as DataTableActionsProvider } from './components/DatasetTableTab/DataTableActionsContext'
+export { HeaderContext } from './templates/Header/HeaderContext';
+export { DataTableContext } from './templates/Dataset/DataTableContext';
+export { DataTableActionsProvider } from './components/DatasetTableTab/DataTableActionsContext'
 export { ACAContext } from './utilities/ACAContext';
 
 // Services
-export { default as useSearchAPI } from './services/useSearchAPI';
-export { default as useDatastore } from './services/useDatastore';
+export { useSearchAPI } from './services/useSearchAPI';
+export { useDatastore } from './services/useDatastore';
 export { transformTableSortToQuerySort } from './services/useDatastore/transformSorts';
 
 // Hooks
-export { default as useAddLoginLink } from './services/useAddLoginLink';
-export { default as useScrollToTop } from './services/useScrollToTop';
-export { default as useMetastoreDataset } from './services/useMetastoreDataset';
-export { default as withQueryProvider } from './utilities/QueryProvider/QueryProvider'
+export { useAddLoginLink } from './services/useAddLoginLink';
+export { useScrollToTop } from './services/useScrollToTop';
+export { useMetastoreDataset } from './services/useMetastoreDataset';
+export { withQueryProvider } from './utilities/QueryProvider/QueryProvider'
 
 // Types
 export type { SubmenuElementProps } from './types/misc';
@@ -73,5 +73,5 @@ export { formatArchiveSize } from './components/DatasetPastVersionsTab/formatArc
 export { acaToParams } from './utilities/aca';
 
 // Assets
-// export { default as frequencyMap } from './assets/frequencyMap';
+// export { frequencyMap } from './assets/frequencyMap';
 export { defaultMetadataMapping } from './assets/metadataMapping';

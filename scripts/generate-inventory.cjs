@@ -73,11 +73,6 @@ function getPublicExports() {
   const lines = content.split('\n');
   
   lines.forEach(line => {
-    // Match default exports: export { default as Name } from '...'
-    const defaultMatch = line.match(/export\s+\{\s*default\s+as\s+(\w+)\s*\}/);
-    if (defaultMatch) {
-      exports.add(defaultMatch[1]);
-    }
     
     // Match named exports: export { name1, name2 } from '...'
     const namedMatch = line.match(/export\s+\{\s*([^}]+)\s*\}\s+from/);
@@ -354,7 +349,7 @@ function getHooksAndContexts(publicExports) {
       // Check if it's a Context (file name ends with 'Context' and contains createContext)
       if (fileName.endsWith('Context') && content.includes('createContext')) {
         // Try to extract the exported context name or provider name from the file
-        // Look for: export default Name or export const Name
+        // Look for: export Name or export const Name
         const exportDefaultMatch = content.match(/export\s+default\s+(\w+)/);
         const exportConstMatch = content.match(/export\s+const\s+(\w*(?:Context|Provider)\w*)/);
         const name = exportDefaultMatch?.[1] || exportConstMatch?.[1] || fileName;

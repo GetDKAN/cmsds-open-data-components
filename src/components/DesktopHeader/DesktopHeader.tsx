@@ -99,4 +99,4 @@ const DesktopHeader = ({
   );
 };
 
-export default DesktopHeader;
+export DesktopHeader;

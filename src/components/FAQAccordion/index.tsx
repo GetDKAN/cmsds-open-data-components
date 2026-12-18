@@ -10,7 +10,7 @@ type FAQProps = {
   onToggleAll?: (isOpen: boolean) => void
 }
 
-const FAQAccordion = (props: FAQProps) => {
+export const FAQAccordion = (props: FAQProps) => {
   const { faqs, onItemToggle, onToggleAll } = props;
   const [expanded, setExpanded] = React.useState(false);
   const [faqItems, setFaqItems] = React.useState(faqs);
@@ -73,5 +73,3 @@ const FAQAccordion = (props: FAQProps) => {
     </div>
   );
 };
-
-export default FAQAccordion;

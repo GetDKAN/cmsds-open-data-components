@@ -5,7 +5,7 @@ type LargeFileInfoProps = {
   className?: string;
 };
 
-const LargeFileInfo = (props: LargeFileInfoProps) => (
+export const LargeFileInfo = (props: LargeFileInfoProps) => (
   <div className={props.className}>
     <p>
       Some datasets contain very large files and, depending on your network characteristics and
@@ -23,5 +23,3 @@ const LargeFileInfo = (props: LargeFileInfoProps) => (
     </p>
   </div>
 );
-
-export default LargeFileInfo;

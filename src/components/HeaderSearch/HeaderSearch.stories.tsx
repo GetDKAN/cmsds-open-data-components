@@ -4,7 +4,7 @@ import HeaderSearch from './index';
 import type { StoryFn, StoryContext } from '@storybook/react';
 import type { HeaderSearchProps } from './index';
 
-export default {
+export {
   title: 'Components/HeaderSearch',
   component: HeaderSearch,
   tags: ['autodocs'],

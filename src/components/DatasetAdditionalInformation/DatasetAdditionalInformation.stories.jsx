@@ -20,7 +20,7 @@ const meta = {
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 
 const sampleMetadataMapping = {
   publisher: (value) => [{ label: 'Publisher', value }],

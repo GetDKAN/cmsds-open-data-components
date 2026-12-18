@@ -11,7 +11,7 @@ type NavLinkPropTypes = {
   clickHandler?: null | Function
 }
 
-const NavLink = ({ link, className = null, wrapLabel = false, clickHandler } : NavLinkPropTypes) => {
+export const NavLink = ({ link, className = null, wrapLabel = false, clickHandler } : NavLinkPropTypes) => {
   const innerHtml = wrapLabel ? <span>{link.label}</span> : link.label;
 
     return (
@@ -28,5 +28,3 @@ const NavLink = ({ link, className = null, wrapLabel = false, clickHandler } : N
     );
   // }
 };
-
-export default NavLink;

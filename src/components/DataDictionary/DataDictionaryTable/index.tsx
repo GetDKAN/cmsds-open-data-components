@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import { useReactTable, flexRender, getCoreRowModel, getPaginationRowModel, getSortedRowModel, SortingState, getFilteredRowModel, ColumnFiltersState } from '@tanstack/react-table';
 import { useMediaQuery } from 'react-responsive';
 import { Table, TableHead, TableRow, TableCell, TableBody, Pagination, Dropdown, DropdownChangeObject, Alert } from '@cmsgov/design-system';
-import HeaderResizeElement from '../../Datatable/HeaderResizeElement';
+import { HeaderResizeElement } from '../../Datatable/HeaderResizeElement';
 import './dataDictionaryTable.scss';
 
-const DataDictionaryTable = ({tableColumns, tableData, pageSize, columnFilters} :
+export const DataDictionaryTable = ({tableColumns, tableData, pageSize, columnFilters} :
   {tableColumns: Array<any>, tableData: Array<any>, pageSize: number, columnFilters?: ColumnFiltersState}
   ) => {
   const [sorting, setSorting] = useState<SortingState>([])
@@ -62,6 +62,7 @@ const DataDictionaryTable = ({tableColumns, tableData, pageSize, columnFilters} 
     <div>
       {mobile && (
         <div className="ds-u-margin-bottom--3 ds-l-col--12 ds-l-sm-col--6">
+          {/* @ts-ignore */}
           <Dropdown
             labelClassName="ds-u-margin-top--1 ds-u-sm-margin-top--0"
             options={sortOptions}
@@ -110,7 +111,7 @@ const DataDictionaryTable = ({tableColumns, tableData, pageSize, columnFilters} 
             )}
           </TableHead>
           <TableBody>
-            {table.getRowModel().rows.map((row, index) => {    
+            {table.getRowModel().rows.map((row, index) => {   
               return (
                 <TableRow key={index + JSON.stringify(row)}>
                   {row.getVisibleCells().map((cell) => {
@@ -154,5 +155,3 @@ const DataDictionaryTable = ({tableColumns, tableData, pageSize, columnFilters} 
     </div>
   )
 };
-
-export default DataDictionaryTable;

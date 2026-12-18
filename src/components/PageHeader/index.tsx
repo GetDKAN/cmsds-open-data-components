@@ -3,7 +3,7 @@ type pageHeaderProps = {
   headerText: string;
 };
 
-const PageHeader = (props: pageHeaderProps) => {
+export const PageHeader = (props: pageHeaderProps) => {
   const { headerText } = props;
   return (
     <div className="ds-l-container">
@@ -19,5 +19,3 @@ const PageHeader = (props: pageHeaderProps) => {
     </div>
   );
 };
-
-export default PageHeader;

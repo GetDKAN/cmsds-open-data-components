@@ -26,7 +26,7 @@ The CMSTopNav component provides the top navigation bar for CMS websites. It dis
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 
 export const Default = {
   args: {

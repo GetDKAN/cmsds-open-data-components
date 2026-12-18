@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-const ChevronUpSolid = (props) => (
+export const ChevronUpSolid = (props) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
     width={20}
@@ -16,5 +16,3 @@ const ChevronUpSolid = (props) => (
     />
   </svg>
 );
-
-export default ChevronUpSolid;

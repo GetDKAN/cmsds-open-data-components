@@ -17,7 +17,7 @@ The SitewideDataDictionaryTable component displays a table of dataset dictionary
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof SitewideDataDictionaryTable>;
 
 export const Default: Story = {
