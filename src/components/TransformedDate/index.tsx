@@ -1,6 +1,6 @@
 import React from 'react';
 
-const TransformedDate = ({
+export const TransformedDate = ({
   date,
   options = {
     year: 'numeric',
@@ -16,5 +16,3 @@ const TransformedDate = ({
   }
   return <>{modifiedDate}</>;
 };
-
-export default TransformedDate;

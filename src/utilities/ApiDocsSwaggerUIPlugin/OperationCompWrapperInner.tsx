@@ -6,7 +6,7 @@ type OperationCompWrapperInnerProps = SwaggerUIComponentProps & {
   onTryoutClick?: () => void
 }
 
-const OperationCompWrapperInner = (props: OperationCompWrapperInnerProps) => {
+export const OperationCompWrapperInner = (props: OperationCompWrapperInnerProps) => {
   const { Original, onTryoutClick } = props
 
   useEffect(() => {
@@ -19,5 +19,3 @@ const OperationCompWrapperInner = (props: OperationCompWrapperInnerProps) => {
 
   return <Original {...props} />
 }
-
-export default OperationCompWrapperInner;

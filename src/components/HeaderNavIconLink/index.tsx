@@ -10,7 +10,7 @@ export type HeaderNavIconLinkProps = {
   backArrow?: boolean;
 }
 
-const HeaderNavIconLink = (props: HeaderNavIconLinkProps) => {
+export const HeaderNavIconLink = (props: HeaderNavIconLinkProps) => {
   const { url, urlTitle, logoFilePath, logoAltText, backArrow } = props;
   return(
     <div className={`dkan-c-header-nav-icon-link ${backArrow ? 'show-back-arrow' : ''} ds-u-valign--middle	`}>
@@ -20,5 +20,3 @@ const HeaderNavIconLink = (props: HeaderNavIconLinkProps) => {
     </div>
   );
 }
-
-export default HeaderNavIconLink;

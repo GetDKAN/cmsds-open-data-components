@@ -1,7 +1,7 @@
-import ApiRowLimitNotice from '../../components/ApiRowLimitNotice';
-import ApiSchemaNotice from '../../components/ApiSchemaNotice';
+import { ApiRowLimitNotice } from '../../components/ApiRowLimitNotice';
+import { ApiSchemaNotice } from '../../components/ApiSchemaNotice';
 
-const ApiDocsInfo = ({ url, getComponent, isDatasetDocs, showRowLimitNotice, showSchemaNotice, docsURL } : any) => {
+export const ApiDocsInfo = ({ url, getComponent, isDatasetDocs, showRowLimitNotice, showSchemaNotice, docsURL } : any) => {
   const VersionStamp = getComponent("VersionStamp");
   const OpenAPIVersion = getComponent("OpenAPIVersion");
 
@@ -47,5 +47,3 @@ const ApiDocsInfo = ({ url, getComponent, isDatasetDocs, showRowLimitNotice, sho
     </div>
   )
 }
-
-export default ApiDocsInfo;

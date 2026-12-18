@@ -17,7 +17,7 @@ The SearchButton component displays a search button with optional mobile styling
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof SearchButton>;
 
 export const Default: Story = {

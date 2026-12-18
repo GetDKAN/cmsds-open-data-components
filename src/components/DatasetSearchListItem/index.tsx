@@ -1,13 +1,13 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useMediaQuery } from 'react-responsive';
-import LargeFileDialog from '../LargeFileDialog';
-import SearchItemIcon from '../../assets/icons/searchItem';
-import TransformedDate from '../TransformedDate';
+import { LargeFileDialog } from '../LargeFileDialog';
+import { SearchItemIcon } from '../../assets/icons/searchItem';
+import { TransformedDate } from '../TransformedDate';
 import './dataset-search-list-item.scss';
 import { truncateText } from './truncateText';
 import { Button, Tooltip } from '@cmsgov/design-system';
-import DatasetDate from '../DatasetDate';
+import { DatasetDate } from '../DatasetDate';
 import { getFormatType } from '../../utilities/format';
 import { DistributionType } from '../../types/dataset';
 
@@ -31,7 +31,7 @@ type SearchItemProps = {
   distribution?: Partial<DistributionType>;
 }
 
-const DatasetSearchListItem = (props: SearchItemProps) => {
+export const DatasetSearchListItem = (props: SearchItemProps) => {
   const desktop = useMediaQuery({ minWidth: 1024 });
   const { 
     title, 
@@ -259,5 +259,3 @@ const DatasetSearchListItem = (props: SearchItemProps) => {
     </li>
   );
 };
-
-export default DatasetSearchListItem;

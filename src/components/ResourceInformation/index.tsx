@@ -6,7 +6,7 @@ import qs from 'qs';
 import { acaToParams } from '../../utilities/aca';
 import { ACAContext } from '../../utilities/ACAContext';
 
-const ResourceInformation = ({ datasetID, distribution, rootUrl } : {datasetID: string, distribution: number, rootUrl: string}) => {
+export const ResourceInformation = ({ datasetID, distribution, rootUrl } : {datasetID: string, distribution: number, rootUrl: string}) => {
   const { ACA } = useContext(ACAContext);
   const { data: resource } = useQuery({
     queryKey: ['resource-information', datasetID, distribution],
@@ -31,5 +31,3 @@ const ResourceInformation = ({ datasetID, distribution, rootUrl } : {datasetID: 
     </div>
   );
 };
-
-export default ResourceInformation;

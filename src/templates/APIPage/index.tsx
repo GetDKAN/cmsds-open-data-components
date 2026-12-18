@@ -1,9 +1,9 @@
 import React, { useContext } from 'react';
 import qs from 'qs';
 import SwaggerUI from 'swagger-ui-react';
-import SpanOpenAPIVersion from '../../utilities/ApiDocsSwaggerUIPlugin/SpanOpenAPIVersion';
-import SpanVersionStamp from '../../utilities/ApiDocsSwaggerUIPlugin/SpanVersionStamp';
-import ApiDocsSwaggerUIPlugin, { ApiDocsSwaggerUIPluginProps } from '../../utilities/ApiDocsSwaggerUIPlugin';
+import { SpanOpenAPIVersion } from '../../utilities/ApiDocsSwaggerUIPlugin/SpanOpenAPIVersion';
+import { SpanVersionStamp } from '../../utilities/ApiDocsSwaggerUIPlugin/SpanVersionStamp';
+import { ApiDocsSwaggerUIPlugin, ApiDocsSwaggerUIPluginProps } from '../../utilities/ApiDocsSwaggerUIPlugin';
 import 'swagger-ui-react/swagger-ui.css';
 import './swagger-ui-overrides.scss';
 import { acaToParams } from '../../utilities/aca';
@@ -17,7 +17,7 @@ type APIPageProps = {
   swaggerButtonClassNames?: ApiDocsSwaggerUIPluginProps['buttonClassNames'];
 }
 
-const APIPage: React.FC<APIPageProps> = ({ hideAuth = true, rootUrl, showRowLimitNotice = false, showSchemaNotice = false, swaggerButtonClassNames = {} }) => {
+export const APIPage: React.FC<APIPageProps> = ({ hideAuth = true, rootUrl, showRowLimitNotice = false, showSchemaNotice = false, swaggerButtonClassNames = {} }) => {
   let params = {
     authentication: hideAuth ? false : undefined,
   };
@@ -44,5 +44,3 @@ const APIPage: React.FC<APIPageProps> = ({ hideAuth = true, rootUrl, showRowLimi
     </>
   );
 };
-
-export default APIPage;

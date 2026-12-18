@@ -1,7 +1,7 @@
 import React, { KeyboardEventHandler } from 'react'
 import { Button, TextField } from '@cmsgov/design-system'
-import MagnifyingGlassIcon from '../../assets/icons/magnifyingglass'
-import ChevronRightIcon from '../../assets/icons/chevronright'
+import { MagnifyingGlassIcon } from '../../assets/icons/magnifyingglass'
+import { ChevronRightIcon } from '../../assets/icons/chevronright'
 import './search-input.scss'
 
 type SearchInputPropTypes = {
@@ -15,7 +15,7 @@ type SearchInputPropTypes = {
   defaultValue?: string
 }
 
-const SearchInput = ({
+export const SearchInput = ({
   placeholder = 'Search the Data',
   showMagnifyingGlass,
   showSearchButton,
@@ -60,5 +60,3 @@ const SearchInput = ({
     <div className="rounded-border" />
   </div>
 )
-
-export default SearchInput

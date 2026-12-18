@@ -2,7 +2,7 @@ type SpanOpenAPIVersionProps = {
   oasVersion: string;
 }
 
-const SpanOpenAPIVersion = function(system: any) {
+export const SpanOpenAPIVersion = function(system: any) {
   return {
     wrapComponents: {
       OpenAPIVersion: (Original: any, system: any) => (props: SpanOpenAPIVersionProps) => {
@@ -35,5 +35,3 @@ const SpanOpenAPIVersion = function(system: any) {
     }
   }
 };
-
-export default SpanOpenAPIVersion;

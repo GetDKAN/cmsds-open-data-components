@@ -1,5 +1,5 @@
 import React from 'react';
-import DatasetDateItem from '../DatasetDateItem';
+import { DatasetDateItem } from '../DatasetDateItem';
 import { JSX } from 'react/jsx-runtime';
 import './dataset-date.scss'
 
@@ -18,7 +18,7 @@ type DatasetDateProps = {
   displayTooltips?: boolean;
 };
 
-const DatasetDate = (props: DatasetDateProps) => {
+export const DatasetDate = (props: DatasetDateProps) => {
   const {
     date,
     modifiedBoldLabel = false,
@@ -58,5 +58,3 @@ const DatasetDate = (props: DatasetDateProps) => {
     </div>
   );
 };
-
-export default DatasetDate; 

@@ -240,4 +240,4 @@ const MobileHeader = ({
   );
 };
 
-export default MobileHeader;
+export MobileHeader;

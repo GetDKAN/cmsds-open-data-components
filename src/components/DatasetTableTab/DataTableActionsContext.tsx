@@ -1,6 +1,6 @@
 import React, { ReactNode } from 'react';
 import { createContext, useContext, useState } from 'react';
-import DataTableContext from '../../templates/Dataset/DataTableContext';
+import { DataTableContext } from '../../templates/Dataset/DataTableContext';
   
 // Define context props
 export type DataTableActionsContextProps = {
@@ -32,7 +32,7 @@ const DataTableActionsContextDefaults: DataTableActionsContextProps = {
 export const DataTableActionsContext = createContext<DataTableActionsContextProps>(DataTableActionsContextDefaults);
 
 // Define our reusable provider component
-const DataTableActionsProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
+export const DataTableActionsProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   // Set up all of the state
   const { id, datasetTableControls } = useContext(DataTableContext);
   // a wrapper component to keep column state synced between full screen and regular modes
@@ -81,5 +81,3 @@ export const MockDataTableActionsProvider: React.FC<MockDataTableActionsProvider
     {children}
   </DataTableActionsContext.Provider>
 );
-
-export default DataTableActionsProvider;

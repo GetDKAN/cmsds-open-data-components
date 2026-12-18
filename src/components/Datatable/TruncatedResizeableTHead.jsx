@@ -1,7 +1,7 @@
 import React from 'react';
-import HeaderResizeElement from './HeaderResizeElement';
+import { HeaderResizeElement } from './HeaderResizeElement';
 
-const TruncatedResizeableTHead = ({table, sortElement = null}) => {
+export const TruncatedResizeableTHead = ({table, sortElement = null}) => {
   return(
     <thead className="dc-thead--truncated dc-thead--resizeable">
       {table.getHeaderGroups().map(headerGroup => (
@@ -12,5 +12,3 @@ const TruncatedResizeableTHead = ({table, sortElement = null}) => {
     </thead>
   );
 }
-
-export default TruncatedResizeableTHead;

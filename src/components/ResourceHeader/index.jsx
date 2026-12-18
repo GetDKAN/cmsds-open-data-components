@@ -4,15 +4,15 @@ import {
   Button,
   Tooltip,
 } from '@cmsgov/design-system';
-import DataTablePageResults from '../DataTablePageResults';
-import DataTableDensity from '../DataTableDensity';
-import DataTableRowChanger from '../DataTableRowChanger';
-import DownloadIcon from '../../assets/icons/download';
-import CopyIcon from '../../assets/icons/copy';
-import SettingsIcon from '../../assets/icons/settings';
+import { DataTablePageResults } from '../DataTablePageResults';
+import { DataTableDensity } from '../DataTableDensity';
+import { DataTableRowChanger } from '../DataTableRowChanger';
+import { DownloadIcon } from '../../assets/icons/download';
+import { CopyIcon } from '../../assets/icons/copy';
+import { SettingsIcon } from '../../assets/icons/settings';
 import './resource-header.scss';
 
-const ResourceHeader = ({
+export const ResourceHeader = ({
   setTablePadding,
   includeDensity,
   includeDownload,
@@ -102,5 +102,3 @@ const ResourceHeader = ({
     </div>
   );
 };
-
-export default ResourceHeader;

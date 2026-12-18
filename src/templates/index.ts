@@ -1,4 +1,4 @@
-export { default as PageNotFound } from './PageNotFound';
+export { PageNotFound } from './PageNotFound';
 
 
 // Header

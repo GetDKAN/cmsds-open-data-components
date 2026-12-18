@@ -2,7 +2,7 @@ import React from 'react';
 import HeaderNavIconLink, { HeaderNavIconLinkProps } from './index';
 import logoImage from '../../assets/images/CMSGovLogo-O.png';
 
-export default {
+export {
   title: 'Components/HeaderNavIconLink',
   component: HeaderNavIconLink,
   tags: ['autodocs'],

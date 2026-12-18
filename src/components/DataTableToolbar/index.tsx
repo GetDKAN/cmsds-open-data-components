@@ -1,13 +1,13 @@
 import React, { ReactNode } from "react";
 import qs from 'qs';
-import DataTablePageResults from '../DataTablePageResults';
-import { Button, Tooltip, Dropdown } from '@cmsgov/design-system';
+import { DataTablePageResults } from '../DataTablePageResults';
+import { Tooltip } from '@cmsgov/design-system';
 import { ResourceType, ConditionType } from '../../types/dataset';
-import ManageColumns from "../ManageColumns/ManageColumns";
-import FullScreenDataTable from "../FullScreenDataTable";
-import FilterDataset from "../FilterDataset";
-import FilterChip from "../FilterChip"
-import DisplaySettings from "../DisplaySettings";
+import { ManageColumns } from "../ManageColumns/ManageColumns";
+import { FullScreenDataTable } from "../FullScreenDataTable";
+import { FilterDataset } from "../FilterDataset";
+import { FilterChip } from "../FilterChip"
+import { DisplaySettings } from "../DisplaySettings";
 import { getOperatorLabel } from "../../utilities/dataViewUtils";
 
 import "./DataTableToolbar.scss";
@@ -41,7 +41,7 @@ const updateBrowserURL = (newConditions: Array<ConditionType>) => {
   window.history.pushState({}, '', `${url.origin}${url.pathname}${urlString}`);
 }
 
-const DataTableToolbar: React.FC<DataTableToolbarProps> = ({
+export const DataTableToolbar: React.FC<DataTableToolbarProps> = ({
   resource,
   id,
   columns,
@@ -205,5 +205,3 @@ const DataTableToolbar: React.FC<DataTableToolbarProps> = ({
     </div>
   )
 }
-
-export default DataTableToolbar;

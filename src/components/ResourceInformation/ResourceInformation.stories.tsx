@@ -46,7 +46,7 @@ The ResourceInformation component displays summary information about a resource,
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof ResourceInformation>;
 
 export const Default: Story = {

@@ -1,7 +1,7 @@
 import React, {useState} from 'react'
 import { flexRender } from "@tanstack/react-table";
 
-const HeaderResizeElement = ({table, header, sortElement, id} :
+export const HeaderResizeElement = ({table, header, sortElement, id} :
   {table: any, header: any, sortElement?: Function, id?: string }) => {
   const [columnResizing, setColumnResizing] = useState('');
 
@@ -104,5 +104,3 @@ const HeaderResizeElement = ({table, header, sortElement, id} :
     </th>
   )
 }
-
-export default HeaderResizeElement

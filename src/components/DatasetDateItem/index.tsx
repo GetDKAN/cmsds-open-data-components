@@ -1,6 +1,6 @@
 import React from 'react';
 import { Tooltip, TooltipIcon } from '@cmsgov/design-system';
-import TransformedDate from '../TransformedDate';
+import { TransformedDate } from '../TransformedDate';
 type DateType = 'modified' | 'released' | 'refresh';
 
 type DatasetDateItemProps = {
@@ -10,7 +10,7 @@ type DatasetDateItemProps = {
   displayTooltips?: boolean;
 };
 
-const DatasetDateItem = (props: DatasetDateItemProps) => {
+export const DatasetDateItem = (props: DatasetDateItemProps) => {
   const { type, date, boldLabel = false, displayTooltips = true } = props;
 
   const dateText: Record<DateType, string> = {
@@ -49,11 +49,10 @@ const DatasetDateItem = (props: DatasetDateItemProps) => {
           title={tooltipContent[type]}
           placement="top"
         >
+          {/* @ts-ignore */}
           <TooltipIcon />
         </Tooltip>
       )}
     </div>
   );
 };
-
-export default DatasetDateItem; 

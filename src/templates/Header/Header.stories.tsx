@@ -58,7 +58,7 @@ Key features:
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof Header>;
 
 // Mock data

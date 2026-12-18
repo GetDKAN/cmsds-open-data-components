@@ -119,7 +119,7 @@ The default tab is Data Table when the distribution is CSV, otherwise Overview.
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof Dataset>;
 
 const defaultArgs = {

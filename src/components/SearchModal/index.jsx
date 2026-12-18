@@ -73,4 +73,4 @@ const SearchModal = ({
   );
 };
 
-export default SearchModal;
+export SearchModal;

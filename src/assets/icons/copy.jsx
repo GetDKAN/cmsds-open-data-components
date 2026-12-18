@@ -1,6 +1,6 @@
 import React from 'react';
 
-const CopyIcon = () => (
+export const CopyIcon = () => (
   <svg
     width="15px"
     height="15px"
@@ -19,5 +19,3 @@ const CopyIcon = () => (
     </g>
   </svg>
 );
-
-export default CopyIcon;

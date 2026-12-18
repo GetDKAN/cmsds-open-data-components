@@ -93,7 +93,7 @@ const meta: Meta<typeof FilterDataset> = {
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof FilterDataset>;
 
 export const Default: Story = {

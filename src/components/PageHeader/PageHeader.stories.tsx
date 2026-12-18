@@ -23,7 +23,7 @@ The PageHeader component displays a page header with customizable text in a styl
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof PageHeader>;
 
 export const Default: Story = {

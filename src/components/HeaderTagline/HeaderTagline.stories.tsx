@@ -1,7 +1,7 @@
 import React from 'react';
 import HeaderTagline, { HeaderTaglineProps } from './index';
 
-export default {
+export {
   title: 'Components/HeaderTagline',
   component: HeaderTagline,
   tags: ['autodocs'],

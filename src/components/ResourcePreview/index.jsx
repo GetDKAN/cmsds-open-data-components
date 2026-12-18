@@ -3,8 +3,8 @@ import React, { useContext } from 'react';
 import { Spinner, TextField } from '@cmsgov/design-system';
 import { transformTableSortToQuerySort} from '../../services/useDatastore/transformSorts';
 import { buildCustomColHeaders } from '../../utilities/dataViewUtils';
-import DataTable from '../Datatable';
-import DataTableContext from "../../templates/Dataset/DataTableContext";
+import { DataTable } from '../Datatable';
+import { DataTableContext } from "../../templates/Dataset/DataTableContext";
 import { DataTableActionsContext } from '../DatasetTableTab/DataTableActionsContext';
 
 export function prepareColumns(columns, schema) {
@@ -29,7 +29,7 @@ function DefaultColumnFilter({ column: { Header, accessor, setFilter, filterValu
   );
 }
 
-const ResourcePreview = ({
+export const ResourcePreview = ({
   tablePadding,
   id,
   canResize = true,
@@ -91,5 +91,3 @@ const ResourcePreview = ({
   )
 }
 };
-
-export default ResourcePreview;

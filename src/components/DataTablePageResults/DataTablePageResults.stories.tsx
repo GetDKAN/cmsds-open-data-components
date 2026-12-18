@@ -1,5 +1,5 @@
 import React from 'react';
-import DataTablePageResults from './DataTablePageResults';
+import DataTablePageResults from '.';
 
 const meta = {
   title: 'Components/DataTablePageResults',
@@ -21,7 +21,7 @@ const meta = {
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 
 export const Default = {
   args: {

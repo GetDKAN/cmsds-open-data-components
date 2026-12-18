@@ -28,4 +28,4 @@ const DataTableControls = (
   )
 };
 
-export default DataTableControls;
+export DataTableControls;

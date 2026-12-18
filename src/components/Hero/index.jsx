@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button, TextField } from '@cmsgov/design-system';
 
-const Hero = ({
+export const Hero = ({
   title,
   description,
   searchUrl = 'datasets',
@@ -61,5 +61,3 @@ const Hero = ({
     </section>
   );
 };
-
-export default Hero;

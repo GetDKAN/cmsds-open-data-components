@@ -40,7 +40,7 @@ The NavLink component displays a navigation link using react-router-dom, with cu
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof NavLink>;
 
 export const Default: Story = {

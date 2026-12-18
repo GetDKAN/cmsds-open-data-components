@@ -5,7 +5,7 @@ type OperationSummaryProps = {
   copyToClipboardButtonClassNames?: string;
 }
 
-const OperationSummary: React.FC<OperationSummaryProps> = ({ toggleShown, operationProps, tryItOutButtonClassNames = '', copyToClipboardButtonClassNames = '' }) => {
+export const OperationSummary: React.FC<OperationSummaryProps> = ({ toggleShown, operationProps, tryItOutButtonClassNames = '', copyToClipboardButtonClassNames = '' }) => {
   const { path, isShown, operationId, tag, method, summary } = operationProps.toJS()
   const readablePath = path.replace(/\//g, '\u200b/')
 
@@ -73,5 +73,3 @@ const OperationSummary: React.FC<OperationSummaryProps> = ({ toggleShown, operat
     </div>
   )
 }
-
-export default OperationSummary;

@@ -2,11 +2,11 @@ import React, { useContext, useEffect, useState } from 'react';
 import { useSearchParams, useLocation } from 'react-router-dom';
 import qs from 'qs';
 import axios from 'axios';
-import withQueryProvider from '../../utilities/QueryProvider/QueryProvider';
+import { withQueryProvider } from '../../utilities/QueryProvider/QueryProvider';
 import { Accordion, AccordionItem, Dropdown, Spinner, Alert, Pagination } from '@cmsgov/design-system';
-import DatasetListItem from '../../components/DatasetListItem';
-import LargeFileInfo from '../../components/LargeFileInfo';
-import PageHeader from '../../components/PageHeader';
+import { DatasetListItem } from '../../components/DatasetListItem';
+import { LargeFileInfo } from '../../components/LargeFileInfo';
+import { PageHeader } from '../../components/PageHeader';
 import { useQuery } from '@tanstack/react-query';
 import { transformUrlParamsToSearchObject } from '../../services/useSearchAPI/helpers';
 
@@ -15,7 +15,7 @@ import { DatasetSearchPageProps } from '../../types/search';
 import { acaToParams } from '../../utilities/aca';
 import { ACAContext } from '../../utilities/ACAContext';
 
-const DatasetList = ({
+export const DatasetList = ({
   rootUrl,
   enableSort = true,
   enablePagination = true,
@@ -282,5 +282,3 @@ const DatasetList = ({
     </>
   );
 };
-
-export default withQueryProvider(DatasetList);

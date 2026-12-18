@@ -25,7 +25,7 @@ The SidebarNavigation component displays a sidebar menu with navigation links. I
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof SidebarNavigation>;
 
 export const Default: Story = {

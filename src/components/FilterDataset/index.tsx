@@ -3,11 +3,11 @@ import qs from 'qs';
 import { buildOperatorOptions, buildCustomColHeaders } from "../../utilities/dataViewUtils";
 import { Dialog, Button } from "@cmsgov/design-system";
 import { ConditionType } from "../../types/dataset";
-import DataTableContext from "../../templates/Dataset/DataTableContext";
+import { DataTableContext } from "../../templates/Dataset/DataTableContext";
 import { DataTableActionsContext } from "../DatasetTableTab/DataTableActionsContext";
 import { DatasetTableTabProps, prepareColumns } from "../DatasetTableTab";
-import FilterItem from "./FilterItem";
-import ClearFiltersButton from "../ClearFiltersButton/ClearFiltersButton";
+import { FilterItem } from "./FilterItem";
+import { ClearFiltersButton } from "../ClearFiltersButton/ClearFiltersButton";
 
 import './FilterDataset.scss'
 import { restoreFullscreenDialogScrollLock } from '../../utilities/restoreFullscreenDialogScrollLock'
@@ -39,7 +39,7 @@ function updateQueryForDatastore(condition: ConditionType) {
   return cond;
 }
 
-const FilterDataset: React.FC = () => {
+export const FilterDataset: React.FC = () => {
   const {
     distribution,
     resource,
@@ -312,4 +312,3 @@ const FilterDataset: React.FC = () => {
     </>
   )
 }
-export default FilterDataset;

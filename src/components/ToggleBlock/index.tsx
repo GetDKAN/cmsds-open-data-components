@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import ChevronUpSolid from '../../assets/icons/chevron-up-solid';
-import ChevronDownSolid from '../../assets/icons/chevron-down-solid';
+import { ChevronUpSolid } from '../../assets/icons/chevron-up-solid';
+import { ChevronDownSolid } from '../../assets/icons/chevron-down-solid';
 import './ToggleBlock.scss';
 
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
@@ -24,7 +24,7 @@ type ToggleBlockProps = {
   panelRole?: 'region';
 };
 
-const ToggleBlock = ({
+export const ToggleBlock = ({
   customId,
   toggleId,
   panelId,
@@ -95,5 +95,3 @@ const ToggleBlock = ({
     </div>
   );
 };
-
-export default ToggleBlock;

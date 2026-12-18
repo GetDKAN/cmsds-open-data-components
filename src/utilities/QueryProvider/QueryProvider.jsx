@@ -9,12 +9,10 @@ const queryClient = new QueryClient({
   }
 });
 
-const withQueryProvider = (WrappedComponent) => (props) => {
+export const withQueryProvider = (WrappedComponent) => (props) => {
   return (
     <QueryClientProvider client={queryClient}>
       <WrappedComponent { ...props }/>
     </QueryClientProvider>
   )
 }
-
-export default withQueryProvider;

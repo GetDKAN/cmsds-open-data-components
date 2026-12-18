@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Theme, Topic } from "../../types/dataset";
 
-const TopicInformation = ({topicDetails, theme} : {topicDetails: Array<Topic>, theme: Array<string | Theme>}) => {
+export const TopicInformation = ({topicDetails, theme} : {topicDetails: Array<Topic>, theme: Array<string | Theme>}) => {
   const firstTheme = theme[0];
   if (!firstTheme) return null;
   const themeName = typeof firstTheme === 'string' ? firstTheme : firstTheme.data;
@@ -24,5 +24,3 @@ const TopicInformation = ({topicDetails, theme} : {topicDetails: Array<Topic>, t
     </div>
   )
 }
-
-export default TopicInformation;

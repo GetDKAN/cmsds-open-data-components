@@ -1,19 +1,19 @@
 import React from 'react';
-import withQueryProvider from '../../utilities/QueryProvider/QueryProvider';
+import { withQueryProvider } from '../../utilities/QueryProvider/QueryProvider';
 import { DatasetDictionaryItemType } from '../../types/dataset';
-import SitewideDataDictionaryTable from '../SitewideDataDictionaryTable';
-import DatasetDictionaryJSON from "../DataDictionary/DatasetDictionaryJSON";
-import DatasetDictionaryPDF from '../DataDictionary/DatasetDictionaryPDF';
+import { SitewideDataDictionaryTable } from '../SitewideDataDictionaryTable';
+import { DatasetDictionaryJSON } from "../DataDictionary/DatasetDictionaryJSON";
+import { DatasetDictionaryPDF } from '../DataDictionary/DatasetDictionaryPDF';
 
-const DataDictionary = (
+export const DataDictionary = (
   { datasetDictionaryEndpoint, datasetSitewideDictionary, datasetDictionaryFileType, title, pageSize = 20, csvDownload } : 
   { 
     datasetDictionaryEndpoint: string,
-    datasetSitewideDictionary: DatasetDictionaryItemType[],
+    datasetSitewideDictionary?: DatasetDictionaryItemType[],
     datasetDictionaryFileType: string,
     title: string,
-    pageSize: number,
-    additionalParams: any,
+    pageSize?: number,
+    additionalParams?: any,
     csvDownload : boolean,
   }) => {
   
@@ -33,5 +33,3 @@ const DataDictionary = (
     </div>
   )
 }
-
-export default withQueryProvider(DataDictionary);

@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import qs from 'qs';
-import ApiDocumentation from '../../components/ApiDocumentation';
+import { ApiDocumentation } from '../../components/ApiDocumentation';
 import { ApiDocsSwaggerUIPluginProps } from '../../utilities/ApiDocsSwaggerUIPlugin';
 import { ACAContext } from '../../utilities/ACAContext';
 import { acaToParams } from '../../utilities/aca';
@@ -13,7 +13,7 @@ type DatasetAPIProps = {
   swaggerButtonClassNames?: ApiDocsSwaggerUIPluginProps['buttonClassNames'];
 };
 
-const DatasetAPI = ({
+export const DatasetAPI = ({
   id,
   rootUrl,
   apiUrl,
@@ -33,5 +33,3 @@ const DatasetAPI = ({
     </>
   );
 };
-
-export default DatasetAPI;

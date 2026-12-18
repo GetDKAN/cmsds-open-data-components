@@ -1,1 +1,1 @@
-export { default as datasetSearchReq } from './datasetSearchReq';
+export { datasetSearchReq } from './datasetSearchReq';

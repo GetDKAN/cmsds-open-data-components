@@ -141,7 +141,7 @@ Key features:
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof DatasetSearch>;
 
 export const Default: Story = {

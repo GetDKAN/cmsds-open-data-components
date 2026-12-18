@@ -1,7 +1,7 @@
 import React from 'react';
 import { Pagination } from '@cmsgov/design-system';
 
-const ResourceFooter = ({ resource }) => {
+export const ResourceFooter = ({ resource }) => {
   const { limit, values, offset, count, setOffset } = resource;
 
   return (
@@ -22,5 +22,3 @@ const ResourceFooter = ({ resource }) => {
     </div>
   );
 };
-
-export default ResourceFooter;

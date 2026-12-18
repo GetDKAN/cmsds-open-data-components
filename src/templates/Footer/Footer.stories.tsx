@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import Footer from './index';
+import Footer from '.';
 import { MemoryRouter } from 'react-router-dom';
 import cmsLogo from '../../assets/images/cms-logo-footer.png';
 import hhsLogo from '../../assets/images/hhs-logo-footer.png';
@@ -71,7 +71,7 @@ social media icons, logos, and utility links. All sections are highly configurab
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof Footer>;
 
 const defaultLinks = {

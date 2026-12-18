@@ -31,7 +31,7 @@ const meta: Meta<typeof DatasetPastVersionsTab> = {
   },
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof DatasetPastVersionsTab>;
 
 export const Default: Story = {};

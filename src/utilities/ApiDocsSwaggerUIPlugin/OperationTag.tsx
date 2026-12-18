@@ -7,7 +7,7 @@ type OperationTagProps = {
   tagObj: Map<string, any>
 }
 
-const OperationTag: React.FC<OperationTagProps> = ({ children, tag, tagObj }) => {
+export const OperationTag: React.FC<OperationTagProps> = ({ children, tag, tagObj }) => {
   const [show, toggleShow] = useState(true);
   const tagDescription = tagObj.getIn(["tagDetails", "description"], null) as string | null;
 
@@ -79,5 +79,3 @@ const OperationTag: React.FC<OperationTagProps> = ({ children, tag, tagObj }) =>
     </div>
   )
 }
-
-export default OperationTag;

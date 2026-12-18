@@ -1,7 +1,7 @@
 import React, { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button, Dialog, TextField } from "@cmsgov/design-system";
-import HeaderContext from "../../templates/Header/HeaderContext";
+import { HeaderContext } from "../../templates/Header/HeaderContext";
 
 import "./header-search.scss";
 
@@ -9,7 +9,7 @@ export type HeaderSearchProps = {
   headingText?: string
 };
 
-const HeaderSearch = (props: HeaderSearchProps) => {
+export const HeaderSearch = (props: HeaderSearchProps) => {
   const { headingText = "Dataset Search" } = props;
   const navigate = useNavigate();
   const { isMobile } = useContext(HeaderContext);
@@ -75,5 +75,3 @@ const HeaderSearch = (props: HeaderSearchProps) => {
     </div>
   );
 }
-
-export default HeaderSearch;

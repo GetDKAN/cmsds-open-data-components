@@ -1,7 +1,7 @@
 import React from 'react';
 import './datasetDictionaryPDF.scss';
 
-const DatasetDictionaryPDF = ({datasetDictionaryEndpoint} : {datasetDictionaryEndpoint: string}) => {
+export const DatasetDictionaryPDF = ({datasetDictionaryEndpoint} : {datasetDictionaryEndpoint: string}) => {
   return (
     <>
       <div className="ds-u-margin-bottom--1 ds-u-display--flex ds-u-flex-wrap--wrap ds-u-justify-content--end">
@@ -28,5 +28,3 @@ const DatasetDictionaryPDF = ({datasetDictionaryEndpoint} : {datasetDictionaryEn
     </>
   )
 }
-
-export default DatasetDictionaryPDF;
