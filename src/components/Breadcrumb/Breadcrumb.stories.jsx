@@ -25,7 +25,7 @@ The Breadcrumb component provides navigation links showing the user's current lo
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 
 export const Default = {
   args: {

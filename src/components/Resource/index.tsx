@@ -1,7 +1,7 @@
 import React from 'react';
 import DOMPurify from 'dompurify';
 import { useMediaQuery } from 'react-responsive';
-import ResourceInformation from '../ResourceInformation';
+import { ResourceInformation } from '../ResourceInformation';
 import { DistributionType } from '../../types/dataset';
 import { getFormatType } from '../../utilities/format';
 import './Resource.scss';
@@ -13,7 +13,7 @@ type ResourcePropsType = {
   rootUrl: string
 }
 
-const Resource = ({ datasetID, distributions, rootUrl, title } : ResourcePropsType ) => {
+export const Resource = ({ datasetID, distributions, rootUrl, title } : ResourcePropsType ) => {
   const sm = useMediaQuery({ minWidth: 0, maxWidth: 767 });
   return (
     <div className="ds-u-display--flex ds-u-flex-wrap--wrap">
@@ -61,5 +61,3 @@ const Resource = ({ datasetID, distributions, rootUrl, title } : ResourcePropsTy
     </div>
   );
 };
-
-export default Resource;

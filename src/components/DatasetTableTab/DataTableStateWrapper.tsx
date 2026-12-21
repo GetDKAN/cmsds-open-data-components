@@ -1,8 +1,8 @@
 import React from 'react';
-import DatasetTable from '.';
-import DataTableActionsProvider from './DataTableActionsContext';
+import { DatasetTable } from '.';
+import { DataTableActionsProvider } from './DataTableActionsContext';
 
-const DataTableStateWrapper = ({
+export const DataTableStateWrapper = ({
   inProtectedMode = false,
   showCopyLinkButton = true,
   showDataTableToolbar = true,
@@ -30,5 +30,3 @@ const DataTableStateWrapper = ({
     </DataTableActionsProvider>
   );
 };
-
-export default DataTableStateWrapper;

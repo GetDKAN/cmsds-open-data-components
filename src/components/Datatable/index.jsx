@@ -7,14 +7,14 @@ import {
   getSortedRowModel,
 } from "@tanstack/react-table";
 import { Spinner, Alert, Tooltip, Button } from "@cmsgov/design-system";
-import TruncatedResizeableTHead from "./TruncatedResizeableTHead";
-import FixedSizeTHead from "./FixedSizeTHead";
+import { TruncatedResizeableTHead } from "./TruncatedResizeableTHead";
+import { FixedSizeTHead }  from "./FixedSizeTHead";
 import "./datatable.scss";
-import DataTableContext from "../../templates/Dataset/DataTableContext";
+import { DataTableContext } from "../../templates/Dataset/DataTableContext";
 import { DataTableActionsContext } from "../DatasetTableTab/DataTableActionsContext";
-import DataTableToolbar from "../DataTableToolbar";
+import { DataTableToolbar } from "../DataTableToolbar";
 
-const DataTable = ({
+export const DataTable = ({
   inProtectedMode = false,
   columns,
   sortTransform,
@@ -314,5 +314,3 @@ const DataTable = ({
     </>
   )
 }
-
-export default DataTable;

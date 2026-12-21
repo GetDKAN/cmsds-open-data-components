@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import HeaderTagline from '../HeaderTagline';
-import HeaderNavIconLink from '../HeaderNavIconLink';
+import { HeaderTagline } from '../HeaderTagline';
+import { HeaderNavIconLink } from '../HeaderNavIconLink';
 import { OrgType, NavLinkArray } from '../../types/misc';
 import './cms-topnav.scss';
 
@@ -10,7 +10,7 @@ export type CMSTopNavProps = {
   links: NavLinkArray[]
 }
 
-const CMSTopNav = (props: CMSTopNavProps) => {
+export const CMSTopNav = (props: CMSTopNavProps) => {
   const { links, org } = props;
   const { urlTitle, logoAltText="", logoFilePath="", tagline, url} = org;
   return (
@@ -42,5 +42,3 @@ const CMSTopNav = (props: CMSTopNavProps) => {
     </div>
   );
 }
-
-export default CMSTopNav;

@@ -1,6 +1,6 @@
 import React, { ReactElement } from 'react';
 import { Button, ExternalLinkIcon } from '@cmsgov/design-system';
-import NavLink from '../../components/NavLink';
+import { NavLink } from '../../components/NavLink';
 import { MenuLinkType } from '../../types/misc';
 
 type FooterPropTypes = {
@@ -19,7 +19,7 @@ type FooterPropTypes = {
   trademarkContent?: ReactElement
 }
 
-const Footer = ({
+export const Footer = ({
   links,
   showEmail = true,
   emailTitle = 'Get Email Updates',
@@ -354,7 +354,3 @@ const Footer = ({
     </footer>
   );
 };
-
-
-
-export default Footer;

@@ -14,7 +14,6 @@ This document provides a comprehensive inventory of all components, services, te
 | Component | [CMSTopNav](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/CMSTopNav) | ✅ Public | ✅ Has Story | ✅ Has Tests |
 | Component | [ClearFiltersButton](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/ClearFiltersButton) | ❌ Internal | ❌ No Story | ❌ No Tests |
 | Component | [DataDictionary](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DataDictionary) | ❌ Internal | ❌ No Story | ❌ No Tests |
-| Component | [DataTableControls](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DataTableControls) | ❌ Internal | ❌ No Story | ✅ Has Tests |
 | Component | [DataTableDensity](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DataTableDensity) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
 | Component | [DataTablePageResults](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DataTablePageResults) | ✅ Public | ✅ Has Story | ✅ Has Tests |
 | Component | [DataTableRowChanger](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DataTableRowChanger) | ❌ Internal | ❌ No Story | ✅ Has Tests |
@@ -34,7 +33,6 @@ This document provides a comprehensive inventory of all components, services, te
 | Component | [DatasetSearchListItem](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetSearchListItem) | ✅ Public | ❌ No Story | ✅ Has Tests |
 | Component | [DatasetTableTab](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetTableTab) | ✅ Public (as DatasetTable) | ✅ Has Story | ✅ Has Tests |
 | Component | [Datatable](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/Datatable) | ✅ Public | ❌ No Story | ✅ Has Tests |
-| Component | [DatatableHeader](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatatableHeader) | ❌ Internal | ✅ Has Story | ✅ Has Tests |
 | Component | [DesktopHeader](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DesktopHeader) | ❌ Internal | ❌ No Story | ✅ Has Tests |
 | Component | [DisplaySettings](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DisplaySettings) | ❌ Internal | ❌ No Story | ✅ Has Tests |
 | Component | [ErrorBoundary](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/ErrorBoundary) | ✅ Public | ✅ Has Story | ✅ Has Tests |
@@ -74,7 +72,7 @@ This document provides a comprehensive inventory of all components, services, te
 | | | | | |
 | **HOOKS & CONTEXTS** | | | | |
 | Context | [ACAContext](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/utilities/ACAContext.ts) | ✅ Public | ❌ No Story | ❌ No Tests |
-| Context | [DataTableActionsProvider](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetTableTab/DataTableActionsContext.tsx) | ✅ Public | ❌ No Story | ✅ Has Tests |
+| Context | [DataTableActionsContext](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/components/DatasetTableTab/DataTableActionsContext.tsx) | ❌ Internal | ❌ No Story | ✅ Has Tests |
 | Context | [DataTableContext](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/templates/Dataset/DataTableContext.tsx) | ✅ Public | ❌ No Story | ❌ No Tests |
 | Context | [HeaderContext](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/templates/Header/HeaderContext.tsx) | ✅ Public | ❌ No Story | ❌ No Tests |
 | | | | | |
@@ -105,7 +103,6 @@ This document provides a comprehensive inventory of all components, services, te
 | **UTILITIES** | | | | |
 | Utility | [aca](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/utilities/aca.ts) | ✅ Public (acaToParams) | ❌ No Story | ✅ Has Tests |
 | Utility | [ApiDocsSwaggerUIPlugin](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/utilities/ApiDocsSwaggerUIPlugin) | ❌ Internal | ❌ No Story | ✅ Has Tests |
-| Utility | [datasetSearchReq](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/utilities/datasetSearchReq) | ❌ Internal | ❌ No Story | ✅ Has Tests |
 | Utility | [format](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/utilities/format.ts) | ❌ Internal | ❌ No Story | ✅ Has Tests |
 | Utility | [getStartDate](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/utilities/getStartDate.ts) | ❌ Internal | ❌ No Story | ❌ No Tests |
 | Utility | [QueryProvider](https://github.com/GetDKAN/cmsds-open-data-components/tree/main/src/utilities/QueryProvider) | ❌ Internal | ❌ No Story | ✅ Has Tests |
@@ -122,19 +119,19 @@ This document provides a comprehensive inventory of all components, services, te
 
 | Category | Total | With Stories | With Tests | With Both | With Neither |
 |----------|-------|--------------|------------|-----------|--------------|
-| Components | 64 | 41 (64%) | 62 (97%) | 41 (64%) | 2 (3%) |
+| Components | 62 | 40 (65%) | 60 (97%) | 40 (65%) | 2 (3%) |
 | Templates | 10 | 10 (100%) | 10 (100%) | 10 (100%) | 0 (0%) |
 | Services/Hooks/Contexts | 9 | 0 (0%) | 6 (67%) | 0 (0%) | 3 (33%) |
-| Utilities/Types/Assets | 12 | 0 (0%) | 6 (50%) | 0 (0%) | 6 (50%) |
-| **Project Total** | **95** | **51 (54%)** | **84 (88%)** | **51 (54%)** | **11 (12%)** |
+| Utilities/Types/Assets | 11 | 0 (0%) | 5 (45%) | 0 (0%) | 6 (55%) |
+| **Project Total** | **92** | **50 (54%)** | **81 (88%)** | **50 (54%)** | **11 (12%)** |
 
 ---
 
 ### Export Summary
-- **Public**: 55 items (33 components, 10 templates, 5 services, 0 hooks, 4 contexts, 2 asset)
-- **Internal**: 40 items (31 components, 0 templates, 0 services, 6 utilities, 3 types, 0 asset)
+- **Public**: 54 items (33 components, 10 templates, 5 services, 0 hooks, 3 contexts, 2 asset)
+- **Internal**: 38 items (29 components, 0 templates, 0 services, 5 utilities, 3 types, 0 asset)
 
 ---
 
-*Last updated: December 15, 2026*  
+*Last updated: December 21, 2026*  
 *Repository: [GetDKAN/cmsds-open-data-components](https://github.com/GetDKAN/cmsds-open-data-components)*

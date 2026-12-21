@@ -1,9 +1,9 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import FilterItem from './FilterItem';
+import { FilterItem } from './FilterItem';
 import { buildOperatorOptions, convertUTCToLocalDate, cleanText } from '../../utilities/dataViewUtils';
-import { FilterItemType, ConditionType, SchemaType, PropertyType } from '../../types/dataset';
+import { FilterItemType, SchemaType, PropertyType } from '../../types/dataset';
 
 jest.mock('react-datepicker', () => {
   return function MockDatePicker({ selected, onChange, showMonthDropdown, showYearDropdown, dropdownMode, withPortal, ...props }: {

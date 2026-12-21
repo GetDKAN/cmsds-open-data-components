@@ -2,7 +2,7 @@ type SpanStampsProps = {
   version: string;
 }
 
-const SpanVersionStamp = function(system: any) {
+export const SpanVersionStamp = function(system: any) {
   return {
     wrapComponents: {
       VersionStamp: (Original: any, system: any) => (props: SpanStampsProps) => {
@@ -17,5 +17,3 @@ const SpanVersionStamp = function(system: any) {
     }
   }
 }
-
-export default SpanVersionStamp;

@@ -31,7 +31,7 @@ const meta = {
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 
 export const Default = {
   args: {

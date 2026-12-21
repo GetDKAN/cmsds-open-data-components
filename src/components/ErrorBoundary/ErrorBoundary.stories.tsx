@@ -6,7 +6,7 @@ const ProblemChild = () => {
   throw new Error('Test error!');
 };
 
-export default {
+export {
   title: 'Components/ErrorBoundary',
   component: ErrorBoundary,
   tags: ['autodocs'],

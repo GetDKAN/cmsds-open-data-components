@@ -230,7 +230,7 @@ The DataTableToolbar component provides controls and information for a data tabl
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof DataTableToolbar>;
 
 const mockResource: ResourceType = {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import HeaderNavIconLink from './index';
+import { HeaderNavIconLink } from './index';
 
 const baseProps = {
   url: 'https://example.test/home',

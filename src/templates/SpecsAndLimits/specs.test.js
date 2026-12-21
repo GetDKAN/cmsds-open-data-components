@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import SpecsAndLimits from './index';
+import { SpecsAndLimits } from './index';
 
 describe("<SpecsAndLimits />", () => {
   test('Renders correctly', () => {

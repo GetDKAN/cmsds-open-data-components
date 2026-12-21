@@ -28,7 +28,7 @@ It accepts an optional \`content\` prop to override the default message with cus
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof PageNotFound>;
 
 export const Default: Story = {

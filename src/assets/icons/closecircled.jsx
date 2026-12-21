@@ -18,4 +18,4 @@ const CloseCircledIcon = () => (
   </svg>
 );
 
-export default CloseCircledIcon;
+export CloseCircledIcon;

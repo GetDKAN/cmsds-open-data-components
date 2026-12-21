@@ -1,9 +1,9 @@
 import React, { useState } from "react";
 import { Dialog } from "@cmsgov/design-system";
 import './FullScreenDataTable.scss';
-import DatasetTable from "../DatasetTableTab";
+import { DatasetTable } from "../DatasetTableTab";
 
-export type FullScreenDataTableProps = {  
+export type FullScreenDataTableProps = { 
   isModal: boolean;
   showTableResults?: boolean;
   showFilterDatasetButton?: boolean;
@@ -14,7 +14,7 @@ export type FullScreenDataTableProps = {
   inProtectedMode?: boolean;
 }
 
-const FullScreenDataTable: React.FC<FullScreenDataTableProps> = ({
+export const FullScreenDataTable: React.FC<FullScreenDataTableProps> = ({
   isModal,
   showTableResults = true,
   showFilterDatasetButton = true,
@@ -68,4 +68,3 @@ const FullScreenDataTable: React.FC<FullScreenDataTableProps> = ({
     </div>
   )
 }
-export default FullScreenDataTable;

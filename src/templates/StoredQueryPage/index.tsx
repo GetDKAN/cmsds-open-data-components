@@ -1,13 +1,13 @@
 import React, { useEffect } from 'react';
-import DataTableContext from '../Dataset/DataTableContext';
-import DataTableStateWrapper from '../../components/DatasetTableTab/DataTableStateWrapper';
+import { DataTableContext } from '../Dataset/DataTableContext';
+import { DataTableStateWrapper } from '../../components/DatasetTableTab/DataTableStateWrapper';
 import '../Dataset/dataset.scss';
-import useMetastoreDataset from '../../services/useMetastoreDataset';
-import useDatastore from '../../services/useDatastore';
+import { useMetastoreDataset } from '../../services/useMetastoreDataset';
+import { useDatastore } from '../../services/useDatastore';
 import { getFormatType } from '../../utilities/format';
 import { ColumnType, DistributionType, ResourceType } from '../../types/dataset';
 
-export default function StoredQueryPage({
+export function StoredQueryPage({
   id,
   rootUrl,
   customColumns,

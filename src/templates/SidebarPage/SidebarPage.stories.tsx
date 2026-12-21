@@ -45,7 +45,7 @@ The sidebar automatically collapses on smaller screens based on the \`mobileMaxW
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof SidebarPage>;
 
 export const Default: Story = {

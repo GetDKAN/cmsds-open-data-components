@@ -1,9 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useMediaQuery } from 'react-responsive';
-import TransformedDate from '../TransformedDate';
+import { TransformedDate } from '../TransformedDate';
 import './dataset-list-item.scss';
-import { truncateText } from './truncateText';
 
 type SearchItemProps = {
   title: string;
@@ -13,7 +12,7 @@ type SearchItemProps = {
   dataDictionaryLinks: boolean;
 }
 
-const DatasetListItem = (props: SearchItemProps) => {
+export const DatasetListItem = (props: SearchItemProps) => {
   const desktop = useMediaQuery({ minWidth: 1024 });
   const { title, modified, identifier, paginationEnabled, dataDictionaryLinks } = props;
 
@@ -49,5 +48,3 @@ const DatasetListItem = (props: SearchItemProps) => {
     </li>
   );
 };
-
-export default DatasetListItem;

@@ -1,9 +1,9 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import FilterDataset from './index';
+import { FilterDataset } from './index';
 import { MockDataTableActionsProvider } from "../DatasetTableTab/DataTableActionsContext";
-import DataTableContext from "../../templates/Dataset/DataTableContext";
+import { DataTableContext } from "../../templates/Dataset/DataTableContext";
 import * as resource from "../../tests/fixtures/resource.json";
 import * as distribution from "../../tests/fixtures/distribution.json";
 import { ResourceType, SchemaType } from "../../types/dataset";
@@ -37,7 +37,8 @@ jest.mock('../../utilities/dataViewUtils', () => ({
 
 jest.mock('../DatasetTableTab', () => ({
   prepareColumns: jest.fn(() => [{ header: 'Test', accessor: 'test' }])
-}));
+  })
+);
 
 global.scrollTo = jest.fn()
 

@@ -1,6 +1,6 @@
 import React from 'react';
 
-const DownloadIcon = () => (
+export const DownloadIcon = () => (
   <svg
     width="15px"
     height="15px"
@@ -19,5 +19,3 @@ const DownloadIcon = () => (
     </g>
   </svg>
 );
-
-export default DownloadIcon;

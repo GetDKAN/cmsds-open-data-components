@@ -6,7 +6,7 @@ import axios from 'axios';
 import { acaToParams } from '../../utilities/aca';
 import { ACAContext } from '../../utilities/ACAContext';
 
-const useMetastoreDataset = (datasetId : string, rootAPIUrl : string) => {
+export const useMetastoreDataset = (datasetId : string, rootAPIUrl : string) => {
   const [dataset, setDataset] = useState({
     title: '',
     distribution: [],
@@ -34,5 +34,3 @@ const useMetastoreDataset = (datasetId : string, rootAPIUrl : string) => {
 
   return {dataset, isPending, setId, setRootUrl};
 }
-
-export default useMetastoreDataset;

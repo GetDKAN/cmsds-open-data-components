@@ -24,7 +24,7 @@ The ResourceHeader component displays controls and information for a resource ta
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof ResourceHeader>;
 
 export const Default: Story = {

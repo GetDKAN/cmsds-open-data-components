@@ -17,7 +17,7 @@ const sampleOrgWithLogo: OrgType = {
   logoFilePath: 'https://via.placeholder.com/150x40?text=Logo',
 };
 
-export default {
+export {
   title: 'Components/HeaderSiteTitle',
   component: HeaderSiteTitle,
   tags: ['autodocs'],

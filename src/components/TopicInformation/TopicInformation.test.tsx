@@ -1,5 +1,5 @@
 import React from 'react';
-import TopicInformation from '.';
+import { TopicInformation } from '.';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
 
 describe('TopicsInformation component.', () => {

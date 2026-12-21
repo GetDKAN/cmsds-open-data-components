@@ -3,10 +3,10 @@ import { useMediaQuery } from 'react-responsive';
 import { Link } from 'react-router-dom';
 import { Table, TableBody, TableRow, TableCell, Tooltip, TooltipIcon } from '@cmsgov/design-system';
 import { buildRows } from '../DatasetAdditionalInformation';
-import Resource from '../Resource';
+import { Resource } from '../Resource';
 import { DatasetOverviewPropsType } from '../../types/dataset';
 
-const DatasetOverview = ({ dataset, distributions, metadataMapping, rootUrl, showTags } : DatasetOverviewPropsType) => {
+export const DatasetOverview = ({ dataset, distributions, metadataMapping, rootUrl, showTags } : DatasetOverviewPropsType) => {
   const md = useMediaQuery({ minWidth: 0, maxWidth: 768 });
   const rows = buildRows(metadataMapping, dataset);
 
@@ -70,6 +70,7 @@ const DatasetOverview = ({ dataset, distributions, metadataMapping, rootUrl, sho
                           style={{ border: 'none', background: 'none' }}
                           maxWidth="400px"
                         >
+                        {/* @ts-ignore */}
                         <TooltipIcon />
                         </Tooltip>
                       </span>}
@@ -85,5 +86,3 @@ const DatasetOverview = ({ dataset, distributions, metadataMapping, rootUrl, sho
     </>
   );
 };
-
-export default DatasetOverview;

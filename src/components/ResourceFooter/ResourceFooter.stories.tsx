@@ -23,7 +23,7 @@ The ResourceFooter component displays pagination controls for a resource table u
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof ResourceFooter>;
 
 export const Default: Story = {

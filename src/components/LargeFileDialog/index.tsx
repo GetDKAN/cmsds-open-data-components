@@ -1,13 +1,13 @@
 import React from 'react';
 import { useState } from 'react';
 import { Dialog, Button } from '@cmsgov/design-system';
-import SearchItemIcon from '../../assets/icons/searchItem';
+import { SearchItemIcon } from '../../assets/icons/searchItem';
 
 type LargeFileDialogProps = {
   downloadUrl: string;
 };
 
-const LargeFileDialog = (props: LargeFileDialogProps) => {
+export const LargeFileDialog = (props: LargeFileDialogProps) => {
   const [modalOpen, setModalOpen] = useState(false);
   const { downloadUrl } = props;
   return (
@@ -48,5 +48,3 @@ const LargeFileDialog = (props: LargeFileDialogProps) => {
     </>
   );
 };
-
-export default LargeFileDialog;

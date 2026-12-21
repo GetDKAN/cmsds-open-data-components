@@ -2,9 +2,9 @@ import React, { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import qs from 'qs';
 import axios from 'axios';
-import withQueryProvider from '../../utilities/QueryProvider/QueryProvider';
+import { withQueryProvider } from '../../utilities/QueryProvider/QueryProvider';
 import { Spinner, Alert } from '@cmsgov/design-system';
-import DatasetListSubmenuItem from '../DatasetListSubmenuItem';
+import { DatasetListSubmenuItem } from '../DatasetListSubmenuItem';
 import { useQuery } from '@tanstack/react-query';
 
 import "./dataset-list-submenu.scss";
@@ -12,7 +12,7 @@ import { DatasetSubmenuListProps } from '../../types/search';
 import { acaToParams } from '../../utilities/aca';
 import { ACAContext } from '../../utilities/ACAContext';
 
-const DatasetListSubmenu = ({
+export const DatasetListSubmenu = withQueryProvider(({
   rootUrl,
   enablePagination = true,
   defaultPageSize = 4,
@@ -119,6 +119,4 @@ const DatasetListSubmenu = ({
       </section>
     </>
   );
-};
-
-export default withQueryProvider(DatasetListSubmenu);
+});

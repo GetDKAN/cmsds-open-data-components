@@ -76,7 +76,7 @@ No manual updates needed when adding or removing hooks and contexts!
 **Contexts** are detected by:
 - File names ending with `Context` (e.g., `HeaderContext.tsx`)
 - File must contain a `createContext()` call
-- Export name is extracted from `export default` or `export const` statements
+- Export name is extracted from `export const` statements
 
 The scanner automatically excludes test and story files to prevent false positives.
 

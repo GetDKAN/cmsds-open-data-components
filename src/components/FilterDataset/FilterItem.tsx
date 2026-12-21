@@ -8,7 +8,7 @@ import { FilterItemType } from '../../types/dataset';
 import { getStartDate } from '../../utilities/getStartDate';
 import './FilterItem.scss';
 
-const FilterItem = ({condition, index, update, remove, propertyOptions, schema, className = '', enableEmptyFilters } : FilterItemType) => {
+export const FilterItem = ({condition, index, update, remove, propertyOptions, schema, className = '', enableEmptyFilters } : FilterItemType) => {
   const schemaID = Object.keys(schema)[0];
   const [operator, setOperator] = useState(condition.operator);
   const [property, setProperty] = useState(condition.property);
@@ -142,5 +142,3 @@ const FilterItem = ({condition, index, update, remove, propertyOptions, schema, 
     </fieldset>
   );
 };
-
-export default FilterItem;

@@ -1,15 +1,19 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { ACAContext } from '../../utilities/ACAContext';
-import DatasetAPI from './index';
+import { DatasetAPI } from '.';
 
 // Capture the props ApiDocumentation receives — DatasetAPI is a thin wrapper
 // whose only responsibility is constructing the endpoint URL and forwarding props.
 const capturedProps: any[] = [];
-jest.mock('../ApiDocumentation', () => (props: any) => {
-  capturedProps.push(props);
-  return <div data-testid="api-documentation" />;
-});
+jest.mock('../ApiDocumentation', () => ({
+  ApiDocumentation: jest.fn((props: any) => {
+    capturedProps.push(props);
+    return (
+      <div data-testid="api-documentation" />
+    )
+  })
+}));
 
 const wrapWithACA = (ui: React.ReactElement, ACA?: string) => (
   <ACAContext.Provider value={{ ACA }}>{ui}</ACAContext.Provider>

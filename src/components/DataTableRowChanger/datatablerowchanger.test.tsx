@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import DataTableRowChanger from './index';
+import { DataTableRowChanger } from './index';
 
 describe('<DataTableRowChanger />', () => {
   test('Renders 4 buttons by default', () => {

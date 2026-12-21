@@ -1,7 +1,7 @@
 import React from 'react';
 import { Accordion, AccordionItem } from '@cmsgov/design-system';
 
-export default function ApiSchemaNotice() {
+export function ApiSchemaNotice() {
   return (
     <div className="ds-u-margin-y--3">
       <Accordion bordered>

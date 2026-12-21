@@ -1,11 +1,11 @@
 import React, { ComponentType, ComponentProps } from 'react';
-import ApiDocsInfo from './ApiDocsInfo';
-import OperationCompWrapperInner from './OperationCompWrapperInner';
-import OperationTag from './OperationTag';
-import OperationSummary from './OperationSummary';
-import ExecuteButton, { ExecuteButtonProps } from './ExecuteButton';
-import ClearButton, { ClearButtonProps } from './ClearButton';
-import Models from './Models';
+import { ApiDocsInfo } from './ApiDocsInfo';
+import { OperationCompWrapperInner } from './OperationCompWrapperInner';
+import { OperationTag } from './OperationTag';
+import { OperationSummary } from './OperationSummary';
+import { ExecuteButton, ExecuteButtonProps } from './ExecuteButton';
+import { ClearButton, ClearButtonProps } from './ClearButton';
+import { Models } from './Models';
 
 export type ApiDocsSwaggerUIPluginProps = {
   docsURL?: string;
@@ -29,7 +29,7 @@ type SwaggerUISystem = {
 
 export interface SwaggerUIComponentProps extends Record<string, unknown> {}
 
-const ApiDocsSwaggerUIPlugin = ({
+export const ApiDocsSwaggerUIPlugin = ({
   docsURL = '',
   showRowLimitNotice = false,
   showSchemaNotice = false,
@@ -101,5 +101,3 @@ const ApiDocsSwaggerUIPlugin = ({
     }
   }
 }
-
-export default ApiDocsSwaggerUIPlugin;

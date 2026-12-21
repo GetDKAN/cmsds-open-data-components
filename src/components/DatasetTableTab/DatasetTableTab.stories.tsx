@@ -188,7 +188,7 @@ content includes dataset download buttons, data table toolbar component, sharing
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<StoryArgs>;
 
 export const Default: Story = {

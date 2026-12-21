@@ -1,9 +1,9 @@
 import React from 'react';
 import { createColumnHelper } from '@tanstack/react-table';
 import { DatasetDictionaryItemType } from '../../types/dataset';
-import DataDictionaryTable from '../DataDictionary/DataDictionaryTable';
+import { DataDictionaryTable } from '../DataDictionary/DataDictionaryTable';
 
-const SitewideDataDictionaryTable = ({ datasetDictionary, pageSize} : {datasetDictionary: DatasetDictionaryItemType[], pageSize: number}) => {
+export const SitewideDataDictionaryTable = ({ datasetDictionary, pageSize} : {datasetDictionary: DatasetDictionaryItemType[], pageSize: number}) => {
   const columnHelper = createColumnHelper<DatasetDictionaryItemType>()
   const tableColumns = [
     columnHelper.accessor('name', {
@@ -22,5 +22,3 @@ const SitewideDataDictionaryTable = ({ datasetDictionary, pageSize} : {datasetDi
 
   return ( <DataDictionaryTable tableColumns={tableColumns} tableData={datasetDictionary} pageSize={pageSize} /> )
 }
-
-export default SitewideDataDictionaryTable;

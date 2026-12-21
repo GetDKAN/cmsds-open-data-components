@@ -1,7 +1,7 @@
 import React from 'react';
 import { Table, TableHead, TableBody, TableRow, TableCell } from '@cmsgov/design-system';
 
-const DocumentationTable = (props) => {
+export const DocumentationTable = (props) => {
   const { data } = props;
   return (
     <>
@@ -41,5 +41,3 @@ const DocumentationTable = (props) => {
     </>
   );
 };
-
-export default DocumentationTable;

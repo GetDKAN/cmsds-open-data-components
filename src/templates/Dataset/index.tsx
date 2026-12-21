@@ -1,28 +1,28 @@
 import React, { useContext, useEffect, useState } from 'react';
 import qs from 'qs';
 import { useQuery } from '@tanstack/react-query';
-import withQueryProvider from '../../utilities/QueryProvider/QueryProvider';
-import useMetastoreDataset from '../../services/useMetastoreDataset';
-import useDatastore from '../../services/useDatastore';
-import PageNotFound from '../PageNotFound';
+import { withQueryProvider } from '../../utilities/QueryProvider/QueryProvider';
+import { useMetastoreDataset } from '../../services/useMetastoreDataset';
+import { useDatastore } from '../../services/useDatastore';
+import { PageNotFound } from '../PageNotFound';
 import { defaultMetadataMapping } from '../../assets/metadataMapping';
 import { Alert, Tabs, TabPanel } from '@cmsgov/design-system';
-import SearchItemIcon from '../../assets/icons/searchItem';
-import DatasetOverview from '../../components/DatasetOverviewTab';
-import DatasetAPI from '../../components/DatasetAPITab';
-import DataDictionary from '../../components/DatasetDataDictionaryTab';
+import { SearchItemIcon } from '../../assets/icons/searchItem';
+import { DatasetOverview } from '../../components/DatasetOverviewTab';
+import { DatasetAPI } from '../../components/DatasetAPITab';
+import { DataDictionary } from '../../components/DatasetDataDictionaryTab';
 import { DatasetDictionaryItemType, DatasetPageType, DatasetDictionaryType, DistributionType, ResourceType } from '../../types/dataset';
-import TransformedDate from '../../components/TransformedDate';
+import { TransformedDate } from '../../components/TransformedDate';
 import { getFormatType } from '../../utilities/format';
 import './dataset.scss';
-import DataTableStateWrapper from '../../components/DatasetTableTab/DataTableStateWrapper';
-import DataTableContext from './DataTableContext';
-import DatasetDescription from '../../components/DatasetDescription';
+import { DataTableStateWrapper } from '../../components/DatasetTableTab/DataTableStateWrapper';
+import { DataTableContext } from './DataTableContext';
+import { DatasetDescription } from '../../components/DatasetDescription';
 import { acaToParams } from '../../utilities/aca';
 import { ACAContext } from '../../utilities/ACAContext';
-import DatasetDate from '../../components/DatasetDate';
-import TopicInformation from '../../components/TopicInformation';
-import DatasetPastVersionsTab from '../../components/DatasetPastVersionsTab';
+import { DatasetDate } from '../../components/DatasetDate';
+import { TopicInformation } from '../../components/TopicInformation';
+import { DatasetPastVersionsTab } from '../../components/DatasetPastVersionsTab';
 
 const getDataDictionary = (dataDictionaryUrl: string) => {
   const { ACA } = useContext(ACAContext);
@@ -41,7 +41,7 @@ const getDataDictionary = (dataDictionaryUrl: string) => {
   }
 }
 
-const Dataset = ({
+export const Dataset = withQueryProvider(({
   id,
   baseUrl = "", // Base URL for the site
   rootUrl, // Root URL for the API
@@ -123,7 +123,7 @@ const Dataset = ({
   const datasetSitewideDictionary = (siteWideDataDictionary && siteWideDataDictionary.data && siteWideDataDictionary.data.fields && resourceSchema) ?
     siteWideDataDictionary.data.fields.filter((field: DatasetDictionaryItemType) => {
       return Object.keys(resourceSchema.fields).indexOf(field.name) !== -1;
-    }) : null;
+    }) : undefined;
 
   useEffect(() => {
     if (distribution) {
@@ -398,6 +398,4 @@ const Dataset = ({
       )}
     </>
   );
-};
-
-export default withQueryProvider(Dataset);
+});

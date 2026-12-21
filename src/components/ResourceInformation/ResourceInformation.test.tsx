@@ -3,7 +3,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import axios from 'axios';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ACAContext } from '../../utilities/ACAContext';
-import ResourceInformation from './index';
+import { ResourceInformation } from './index';
 
 jest.mock('axios');
 const mockedAxios = axios as unknown as { get: jest.Mock };

@@ -2,69 +2,52 @@ import React from 'react';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom/jest-globals';
-import DataTableToolbar from './index';
+import { DataTableToolbar }from './index';
 import { ResourceType, ColumnType } from '../../types/dataset';
-import { FilterChipProps } from '../FilterChip';
-import { FullScreenDataTableProps } from '../FullScreenDataTable';
-import { DataTablePageResultsType } from '../DataTablePageResults/DataTablePageResults';
 
-interface ManageColumnsProps {
-  id: string;
-  columns: ColumnType[];
-  defaultColumnOrder: string[];
-}
+jest.mock('../DataTablePageResults', () => ({
+  DataTablePageResults: jest.fn(({ totalRows, limit, offset, className }) => (
+    <div data-testid="data-table-page-results" className={className}>
+      Showing {offset + 1}-{Math.min(offset + limit, totalRows)} of {totalRows} results
+    </div>
+  ))
+}));
 
-jest.mock('../DataTablePageResults', () => {
-  return function MockDataTablePageResults({ totalRows, limit, offset, className }: DataTablePageResultsType) {
-    return (
-      <div data-testid="data-table-page-results" className={className}>
-        Showing {offset + 1}-{Math.min(offset + limit, totalRows)} of {totalRows} results
-      </div>
-    );
-  };
-});
+jest.mock('../ManageColumns/ManageColumns', () => ({
+  ManageColumns: jest.fn(({ id, columns, defaultColumnOrder }) => (
+    <div data-testid="manage-columns">
+      Manage Columns - ID: {id}, Columns: {columns.length}
+    </div>
+  ))
+}));
 
-jest.mock('../ManageColumns/ManageColumns', () => {
-  return function MockManageColumns({ id, columns, defaultColumnOrder }: ManageColumnsProps) {
-    return (
-      <div data-testid="manage-columns">
-        Manage Columns - ID: {id}, Columns: {columns.length}
-      </div>
-    );
-  };
-});
+jest.mock('../FullScreenDataTable', () => ({
+  FullScreenDataTable: jest.fn(({ isModal }) => (
+    <button data-testid="full-screen-button" onClick={() => jest.fn()}>
+      Full Screen - Modal: {isModal.toString()}
+    </button>
+  ))
+}));
 
-jest.mock('../FullScreenDataTable', () => {
-  return function MockFullScreenDataTable({ isModal }: FullScreenDataTableProps) {
-    return (
-      <button data-testid="full-screen-button" onClick={() => jest.fn()}>
-        Full Screen - Modal: {isModal.toString()}
-      </button>
-    );
-  };
-});
+jest.mock('../FilterDataset', () => ({
+  FilterDataset: jest.fn(() => (
+    <div data-testid="filter-dataset">Filter Dataset</div>
+  ))
+}));
 
-jest.mock('../FilterDataset', () => {
-  return function MockFilterDataset() {
-    return <div data-testid="filter-dataset">Filter Dataset</div>;
-  };
-});
+jest.mock('../DisplaySettings', () => ({
+  DisplaySettings: jest.fn(() => (
+    <div data-testid="display-settings">Display Settings</div>
+  ))
+}));
 
-jest.mock('../DisplaySettings', () => {
-  return function MockDisplaySettings() {
-    return <div data-testid="display-settings">Display Settings</div>;
-  };
-});
-
-jest.mock('../FilterChip', () => {
-  return function MockFilterChip({ iconClass, text, onClick }: FilterChipProps) {
-    return (
-      <button data-testid="filter-chip" onClick={onClick}>
-        {iconClass} - {text}
-      </button>
-    );
-  };
-});
+jest.mock('../FilterChip', () => ({
+  FilterChip: jest.fn(({ iconClass, text, onClick }) => (
+    <button data-testid="filter-chip" onClick={onClick}>
+      {iconClass} - {text}
+    </button>
+  ))
+}));
 
 const localStorageMock = {
   getItem: jest.fn(),

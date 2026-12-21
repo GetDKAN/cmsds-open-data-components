@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen, within, act, fireEvent } from '@testing-library/react'
-import ManageColumns from './ManageColumns'
+import { ManageColumns } from './ManageColumns'
 import { MockDataTableActionsProvider } from '../DatasetTableTab/DataTableActionsContext';
 
 // Rationale

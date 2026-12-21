@@ -74,7 +74,7 @@ The SubMenu component renders a navigation item with an expandable dropdown menu
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof SubMenu>;
 
 export const Default: Story = {

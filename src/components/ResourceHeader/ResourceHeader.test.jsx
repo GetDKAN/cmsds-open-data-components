@@ -1,10 +1,22 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import ResourceHeader from './index';
+import { ResourceHeader } from './index';
 
-jest.mock('../DataTablePageResults', () => () => <div data-testid="page-results" />);
-jest.mock('../DataTableDensity', () => () => <div data-testid="density" />);
-jest.mock('../DataTableRowChanger', () => () => <div data-testid="row-changer" />);
+jest.mock('../DataTablePageResults', () => ({
+  DataTablePageResults: jest.fn(() => (
+    <div data-testid="page-results" />
+  ))}
+));
+jest.mock('../DataTableDensity', () => ({
+  DataTableDensity: jest.fn(() => (
+    <div data-testid="density" />
+  ))}
+));
+jest.mock('../DataTableRowChanger', () => ({
+  DataTableRowChanger: jest.fn(() => (
+    <div data-testid="row-changer" />
+  ))}
+));
 
 const baseResource = {
   count: 100,

@@ -1,6 +1,6 @@
 import React, { ReactNode } from 'react';
 import { useMediaQuery } from 'react-responsive'
-import SidebarNavigation from '../../components/SidebarNavigation';
+import { SidebarNavigation } from '../../components/SidebarNavigation';
 import { MenuLinkType } from '../../types/misc';
 
 type SidebarPageProps = {
@@ -10,7 +10,7 @@ type SidebarPageProps = {
   children: ReactNode
 }
 
-const SidebarPage = (props: SidebarPageProps) => {
+export const SidebarPage = (props: SidebarPageProps) => {
   const {links, menuTitle, mobileMaxWidth = 768, children} = props;
   const mobileMax = useMediaQuery({ query: `(max-width: ${mobileMaxWidth}px)` });
   return(
@@ -27,5 +27,3 @@ const SidebarPage = (props: SidebarPageProps) => {
     </div>
   );
 }
-
-export default SidebarPage;

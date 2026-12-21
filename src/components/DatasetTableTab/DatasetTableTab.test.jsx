@@ -1,12 +1,12 @@
 import React from 'react';
 import { render, screen, act, fireEvent } from '@testing-library/react';
 import { Pagination } from '@cmsgov/design-system';
-import DataTableStateWrapper from './DataTableStateWrapper';
-import DatasetTable, { prepareColumns } from '.';
+import { DataTableStateWrapper } from './DataTableStateWrapper';
+import { DatasetTable, prepareColumns } from '.';
 import { DataTableActionsContext } from './DataTableActionsContext';
 import * as resource from "../../tests/fixtures/resource.json";
 import * as distribution from "../../tests/fixtures/distribution.json";
-import DataTableContext from "../../templates/Dataset/DataTableContext";
+import { DataTableContext } from "../../templates/Dataset/DataTableContext";
 
 jest.mock('@cmsgov/design-system', () => {
   const actual = jest.requireActual('@cmsgov/design-system');

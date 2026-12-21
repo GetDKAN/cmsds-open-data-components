@@ -1,11 +1,11 @@
 import React, { useContext, useEffect } from 'react';
 import qs from 'qs';
-import DataTable from '../Datatable/Datatable';
+import { DataTable } from '../Datatable';
 import { transformTableSortToQuerySort } from '../../services/useDatastore/transformSorts';
 import { buildCustomColHeaders } from '../../utilities/dataViewUtils';
 import { Pagination, Spinner, Button } from '@cmsgov/design-system';
 import {DistributionType, ColumnType, ResourceType } from '../../types/dataset';
-import DataTableContext from '../../templates/Dataset/DataTableContext';
+import { DataTableContext } from '../../templates/Dataset/DataTableContext';
 import { DataTableActionsContext } from './DataTableActionsContext';
 
 export function prepareColumns(columns: any, schema: any) {
@@ -30,7 +30,7 @@ export type DatasetTableTabProps = {
   relativeHomeUrlPrepend?: string;
 };
 
-const DatasetTable = ({
+export const DatasetTable = ({
   inProtectedMode = false,
   isModal = false,
   showCopyLinkButton = true,
@@ -181,6 +181,7 @@ const DatasetTable = ({
                 .filter(Boolean)
                 .join(' ')}
             >
+            {/* @ts-ignore */}
             <Pagination
               totalPages={inProtectedMode ? 1 : Math.ceil(resource.count ? resource.count / pageSize : 1)}
               currentPage={inProtectedMode ? 1 : Number(page)}
@@ -221,5 +222,3 @@ const DatasetTable = ({
     return <Spinner aria-valuetext="Dataset loading" role="status" className="ds-u-margin--3" />;
   }
 };
-
-export default DatasetTable;

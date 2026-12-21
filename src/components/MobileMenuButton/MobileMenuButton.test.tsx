@@ -1,7 +1,7 @@
 import React from 'react';
 import { fireEvent, act } from '@testing-library/react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import MobileMenuButton from './index';
+import { MobileMenuButton } from './index';
 
 const buildHeaderContext = (overrides: Partial<{
   mobileMenuOpen: boolean;

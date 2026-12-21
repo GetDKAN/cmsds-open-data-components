@@ -3,7 +3,7 @@ import { DndContext, closestCenter, KeyboardSensor, PointerSensor, useSensor, us
 import { SortableContext, verticalListSortingStrategy, sortableKeyboardCoordinates, arrayMove } from '@dnd-kit/sortable'
 import { restrictToVerticalAxis } from '@dnd-kit/modifiers'
 import { Button, Choice, Dialog } from '@cmsgov/design-system'
-import Card from './Card'
+import { Card } from './Card'
 import { DataTableActionsContext } from '../DatasetTableTab/DataTableActionsContext'
 import './ManageColumns.scss'
 import { restoreFullscreenDialogScrollLock } from '../../utilities/restoreFullscreenDialogScrollLock'
@@ -48,7 +48,7 @@ class ExcludeCheckboxPointerSensor extends PointerSensor {
   ]
 }
 
-const ManageColumns = ({
+export const ManageColumns = ({
   id,
   columns,
   defaultColumnOrder
@@ -262,5 +262,3 @@ const ManageColumns = ({
     </div>
   )
 };
-
-export default ManageColumns;

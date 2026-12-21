@@ -4,7 +4,7 @@ import qs from 'qs';
 import { acaToParams } from "../../utilities/aca";
 import { ACAContext } from "../../utilities/ACAContext";
 
-const useDatastore = (
+export const useDatastore = (
   datasetID,
   rootAPIUrl,
   options,
@@ -156,5 +156,3 @@ const useDatastore = (
     setSort,
   };
 };
-
-export default useDatastore;

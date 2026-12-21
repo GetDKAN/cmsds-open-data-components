@@ -1,10 +1,10 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { Button, CloseIconThin } from '@cmsgov/design-system';
-import HeaderContext from '../../templates/Header/HeaderContext';
-import SubMenu from '../SubMenu';
+import { HeaderContext } from '../../templates/Header/HeaderContext';
+import { SubMenu } from '../SubMenu';
 import { NavLinkArray } from '../../types/misc';
-import HeaderSearch from '../HeaderSearch';
+import { HeaderSearch } from '../HeaderSearch';
 import './header-nav.scss';
 
 export type HeaderNavProps = {
@@ -14,7 +14,7 @@ export type HeaderNavProps = {
   wrapperClasses?: string;
 }
 
-const HeaderNav = (props: HeaderNavProps) => {
+export const HeaderNav = (props: HeaderNavProps) => {
   const headerContext = React.useContext(HeaderContext);
   const { links, topNavLinks, wrapperClasses, searchInMobile } = props;
   const navMenuOpenClass = `dkan-c-nav-menu--${headerContext.mobileMenuOpen ? "open" : "close"}`;
@@ -31,6 +31,7 @@ const HeaderNav = (props: HeaderNavProps) => {
         className='dkan-c-nav-menu--mobile-close-button'
         onClick={() => headerContext.setMobileMenuOpen(false)}
       >
+        {/* @ts-ignore */}
         <CloseIconThin />
         <span className="ds-u-margin-left--1">Close</span>
       </Button>
@@ -79,5 +80,3 @@ const HeaderNav = (props: HeaderNavProps) => {
     </div>
   );
 }
-
-export default HeaderNav;

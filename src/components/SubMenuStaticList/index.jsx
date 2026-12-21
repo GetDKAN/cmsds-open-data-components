@@ -2,7 +2,7 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 
 
-const SubMenuStaticList = ({submenuArray, subLinkClasses, setIsExpanded}) =>  {
+export const SubMenuStaticList = ({submenuArray, subLinkClasses, setIsExpanded}) =>  {
   // Render a static list of submenu items as listed in the assets/menu.jsx file.
   let submenuItems = submenuArray.map((s) => {
     return (
@@ -33,5 +33,3 @@ const SubMenuStaticList = ({submenuArray, subLinkClasses, setIsExpanded}) =>  {
     </ul>
   );
 }
-
-export default SubMenuStaticList;

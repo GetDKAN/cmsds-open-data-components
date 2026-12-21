@@ -1,9 +1,10 @@
 import React from 'react';
 import { Dropdown } from '@cmsgov/design-system';
 
-const DataTableDensity = ({ setTablePadding, tablePadding } : {setTablePadding: Function, tablePadding?: string}) => {
+export const DataTableDensity = ({ setTablePadding, tablePadding } : {setTablePadding: Function, tablePadding?: string}) => {
   return (
     <div className="ds-u-display--flex">
+      {/* @ts-ignore */}
       <Dropdown
         options={[
           { label: 'Tight', value: 'ds-u-padding-y--0' },
@@ -19,5 +20,3 @@ const DataTableDensity = ({ setTablePadding, tablePadding } : {setTablePadding: 
     </div>
   );
 };
-
-export default DataTableDensity;

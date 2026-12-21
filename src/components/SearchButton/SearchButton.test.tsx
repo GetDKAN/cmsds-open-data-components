@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import SearchButton from './index';
+import { SearchButton } from './index';
 
 const mockUseMediaQuery = jest.fn();
 jest.mock('react-responsive', () => ({

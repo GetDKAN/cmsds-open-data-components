@@ -14,6 +14,4 @@ export type DataTableContextType = {
   enableEmptyFilters?: boolean;
   relativeHomeUrlPrepend?: string;
 }
-const DataTableContext = createContext<DataTableContextType>({ id: null})
-
-export default DataTableContext;
+export const DataTableContext = createContext<DataTableContextType>({ id: null})

@@ -32,7 +32,7 @@ The MobileMenuButton component displays a button for toggling the mobile menu, u
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof MobileMenuButton>;
 
 export const Default: Story = {

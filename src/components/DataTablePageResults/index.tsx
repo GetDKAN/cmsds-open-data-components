@@ -7,7 +7,7 @@ export type DataTablePageResultsType = {
   className?: string;
 }
 
-const DataTablePageResults = ({
+export const DataTablePageResults = ({
   totalRows, limit, offset, className = 'data-table-results'
 }: DataTablePageResultsType) => {
   const numTotalRows = totalRows;
@@ -31,5 +31,3 @@ const DataTablePageResults = ({
     </p>
   );
 };
-
-export default DataTablePageResults;

@@ -1,7 +1,7 @@
 import React from 'react';
 import { flexRender } from "@tanstack/react-table";
 
-const FixedSizeTHead = ({table, sortElement}) => {
+export const FixedSizeTHead = ({table, sortElement}) => {
   return(
     <thead className="dc-thead--fixed-size">
       {table.getHeaderGroups().map(headerGroup => (
@@ -49,5 +49,3 @@ const FixedSizeTHead = ({table, sortElement}) => {
     </thead>
   );
 }
-
-export default FixedSizeTHead;

@@ -1,6 +1,6 @@
 import React from 'react';
 
-const SettingsIcon = () => (
+export const SettingsIcon = () => (
   <svg
     width="15px"
     height="15px"
@@ -20,5 +20,3 @@ const SettingsIcon = () => (
     </g>
   </svg>
 );
-
-export default SettingsIcon;

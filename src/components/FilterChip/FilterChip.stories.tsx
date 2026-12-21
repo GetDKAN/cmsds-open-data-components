@@ -35,7 +35,7 @@ const meta: Meta<typeof FilterChip> = {
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof FilterChip>;
 
 /** Formats a condition the same way DataTableToolbar does. */

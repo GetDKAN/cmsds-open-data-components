@@ -19,7 +19,7 @@ export type ClearButtonProps = {
   className?: string;
 };
 
-const ClearButton: React.FC<ClearButtonProps> = (props) => {
+export const ClearButton: React.FC<ClearButtonProps> = (props) => {
   const {
     specActions,
     path,
@@ -42,5 +42,3 @@ const ClearButton: React.FC<ClearButtonProps> = (props) => {
     </button>
   );
 };
-
-export default ClearButton;

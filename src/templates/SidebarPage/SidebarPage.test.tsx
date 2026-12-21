@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import SidebarPage from './index';
+import { SidebarPage } from './index';
 
 const mockUseMediaQuery = jest.fn();
 jest.mock('react-responsive', () => ({
@@ -8,10 +8,12 @@ jest.mock('react-responsive', () => ({
 }));
 
 // Probe SidebarNavigation so we can check the mobileMax prop without rendering the real component.
-jest.mock('../../components/SidebarNavigation', () => (props: any) => (
-  <nav data-testid="sidebar-nav" data-mobile={String(props.mobileMax)}>
-    {props.title}
-  </nav>
+jest.mock('../../components/SidebarNavigation', () => ({
+  SidebarNavigation: jest.fn((props: any) => (
+    <nav data-testid="sidebar-nav" data-mobile={String(props.mobileMax)}>
+      {props.title}
+    </nav>
+  ))}
 ));
 
 const links = [

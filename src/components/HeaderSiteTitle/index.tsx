@@ -7,7 +7,7 @@ export type HeaderSiteTitleProps = {
   org: OrgType
 }
 
-const HeaderSiteTitle = (props: HeaderSiteTitleProps) => {
+export const HeaderSiteTitle = (props: HeaderSiteTitleProps) => {
   const inverse = props.inverse;
   const { logoFilePath, logoAltText, urlTitle } = props.org;
   const classList = "ds-u-padding-y--3 dc-c-site-title print-padding-top--0 print-padding-bottom--0 ds-u-text-align--center ds-u-md-text-align--left";
@@ -30,5 +30,3 @@ const HeaderSiteTitle = (props: HeaderSiteTitleProps) => {
     
   )
 }
-
-export default HeaderSiteTitle;

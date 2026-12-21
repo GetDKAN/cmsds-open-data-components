@@ -1,8 +1,8 @@
 import React, { useContext } from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import Header from './index';
-import HeaderContext from './HeaderContext';
+import { Header } from './index';
+import { HeaderContext } from './HeaderContext';
 
 const mockUseMediaQuery = jest.fn();
 jest.mock('react-responsive', () => ({

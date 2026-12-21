@@ -1,24 +1,38 @@
 import React from 'react';
 import { render } from '@testing-library/react';
-import ApiDocsSwaggerUIPlugin from './index';
+import { ApiDocsSwaggerUIPlugin } from './';
 
 // Stub the heavier subcomponents — the factory's job is to produce the right
 // shape and wire props through, not to render its internal renderers in full.
-jest.mock('./ApiDocsInfo', () => () => <div data-testid="apidocs-info" />);
-jest.mock('./OperationCompWrapperInner', () => (props: any) => (
-  <div data-testid="opwrap" data-original={!!props.Original} />
+jest.mock('./ApiDocsInfo', () => ({
+  ApiDocsInfo: jest.fn(() => (<div data-testid="apidocs-info" />))
+}));
+jest.mock('./OperationCompWrapperInner', () => ({
+  OperationCompWrapInner: jest.fn((props: any) => (
+    <div data-testid="opwrap" data-original={!!props.Original} />
+  ))}
 ));
-jest.mock('./OperationTag', () => () => <div data-testid="operation-tag" />);
-jest.mock('./OperationSummary', () => (props: any) => (
-  <div data-testid="operation-summary" data-tryclass={props.tryItOutButtonClassNames} />
+jest.mock('./OperationTag', () => ({
+  OperationTag: jest.fn(() => (<div data-testid="operation-tag" />))
+}));
+jest.mock('./OperationSummary', () => ({
+  OperationSummary: jest.fn((props: any) => (
+    <div data-testid="operation-summary" data-tryclass={props.tryItOutButtonClassNames} />
+  ))}
 ));
-jest.mock('./ExecuteButton', () => (props: any) => (
-  <button data-testid="execute-button" className={props.className} />
+jest.mock('./ExecuteButton', () => ({
+  ExecuteButton: jest.fn((props: any) => (
+    <button data-testid="execute-button" className={props.className} />
+  ))}
 ));
-jest.mock('./ClearButton', () => (props: any) => (
-  <button data-testid="clear-button" className={props.className} />
+jest.mock('./ClearButton', () => ({
+  ClearButton: jest.fn((props: any) => (
+    <button data-testid="clear-button" className={props.className} />
+  ))}
 ));
-jest.mock('./Models', () => () => <div data-testid="models" />);
+jest.mock('./Models', () => ({
+  Models: jest.fn(() => (<div data-testid="models" />))
+}));
 
 const makeSystem = (version = '1.0.0') => ({
   specSelectors: { version: () => version },

@@ -2,13 +2,13 @@ import React, { useContext, useEffect, useMemo, useState, useRef } from 'react';
 import { useSearchParams, useNavigate, useLocation } from 'react-router-dom';
 import qs from 'qs';
 import axios from 'axios';
-import withQueryProvider from '../../utilities/QueryProvider/QueryProvider';
+import { withQueryProvider } from '../../utilities/QueryProvider/QueryProvider';
 import { Accordion, AccordionItem, TextField, Dropdown, Spinner, Button, Alert, Pagination } from '@cmsgov/design-system';
-import DatasetSearchListItem from '../../components/DatasetSearchListItem';
-import DatasetSearchFacets from '../../components/DatasetSearchFacets';
-import LargeFileInfo from '../../components/LargeFileInfo';
-import SearchButton from '../../components/SearchButton';
-import PageHeader from '../../components/PageHeader';
+import { DatasetSearchListItem } from '../../components/DatasetSearchListItem';
+import { DatasetSearchFacets } from '../../components/DatasetSearchFacets';
+import { LargeFileInfo } from '../../components/LargeFileInfo';
+import { SearchButton } from '../../components/SearchButton';
+import { PageHeader } from '../../components/PageHeader';
 import { useQuery } from '@tanstack/react-query';
 import { separateFacets } from '../../services/useSearchAPI/helpers';
 
@@ -24,7 +24,7 @@ const sortOptions = [
   { label: 'Title Z-A', value: 'titleZA' }
 ];
 
-const DatasetSearch = (props: DatasetSearchPageProps) => {
+export const DatasetSearch = withQueryProvider((props: DatasetSearchPageProps) => {
   const {
     rootUrl,
     enableSort = true,
@@ -406,6 +406,4 @@ const DatasetSearch = (props: DatasetSearchPageProps) => {
       </section>
     </>
   );
-};
-
-export default withQueryProvider(DatasetSearch);
+});

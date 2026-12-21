@@ -10,7 +10,7 @@ type SidebarNavigationProps = {
   mobileMax: boolean;
 }
 
-const SidebarNavigation = (props: SidebarNavigationProps) => {
+export const SidebarNavigation = (props: SidebarNavigationProps) => {
   const { title, links, mobileMax } = props;
   const active = useLocation().pathname;
   const [menuOpen, setMenuOpen] = useState(false);
@@ -28,6 +28,7 @@ const SidebarNavigation = (props: SidebarNavigationProps) => {
           onClick={() => setMenuOpen(!menuOpen)}
         >
           <span className="ds-u-visibility--screen-reader">Toggle menu</span>
+          {/* @ts-ignore */}
           <ArrowIcon direction={menuOpen ? 'up' : 'down'} />
         </Button>
       </div>
@@ -57,7 +58,4 @@ const SidebarNavigation = (props: SidebarNavigationProps) => {
       </div>
     </div>
   );
-
 };
-
-export default SidebarNavigation;

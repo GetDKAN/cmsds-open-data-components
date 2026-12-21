@@ -27,7 +27,7 @@ const meta: Meta<typeof TopicInformation>  = {
   ],
 };
 
-export default meta;
+export meta;
 
 type Story = StoryObj<typeof TopicInformation>;
 export const Default: Story = {

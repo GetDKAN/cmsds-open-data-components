@@ -1,7 +1,7 @@
 import React from 'react';
 import { axe } from 'jest-axe';
 import { renderWithProviders, screen, userEvent } from '../../tests/renderWithProviders';
-import Hero from './index';
+import { Hero } from './index';
 
 const mockNavigate = jest.fn();
 jest.mock('react-router-dom', () => ({

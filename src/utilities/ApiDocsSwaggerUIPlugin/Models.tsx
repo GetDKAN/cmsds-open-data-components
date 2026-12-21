@@ -25,7 +25,7 @@ type ModelsProps = {
   }
 }
 
-const Models: React.FC<ModelsProps> = ({
+export const Models: React.FC<ModelsProps> = ({
   specSelectors,
   getComponent,
   layoutSelectors,
@@ -169,5 +169,3 @@ const Models: React.FC<ModelsProps> = ({
     </section>
   )
 }
-
-export default Models;

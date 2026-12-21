@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useMediaQuery } from 'react-responsive';
 import { Button, Dialog, TextField } from '@cmsgov/design-system';
 
-const SearchModal = ({
+export const SearchModal = ({
   headingText = 'Dataset Search',
   buttonSize = null,
   inversedSearchButton = true,
@@ -72,5 +72,3 @@ const SearchModal = ({
     </>
   );
 };
-
-export default SearchModal;

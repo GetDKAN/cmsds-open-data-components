@@ -28,7 +28,7 @@ It includes a table of documentation links for various applications (Excel, Acce
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof SpecsAndLimits>;
 
 export const Default: Story = {

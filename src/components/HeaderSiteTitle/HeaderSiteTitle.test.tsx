@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import HeaderSiteTitle from './index';
+import { HeaderSiteTitle } from './index';
 
 const orgWithLogo = {
   logoFilePath: '/logo.svg',

@@ -1,23 +1,21 @@
 import React from 'react';
 import { fireEvent } from '@testing-library/react';
 import { renderWithProviders, screen, userEvent } from '../../tests/renderWithProviders';
-import MobileHeader from './MobileHeader';
+import { MobileHeader } from './MobileHeader';
 
 jest.mock('react-responsive', () => ({
   useMediaQuery: () => false,
 }));
 
-jest.mock('../NavBar/Navbar', () => {
-  return function MockNavBar({ menuName, links }: { menuName: string; links: Array<{ id: string; label: string; url: string }> }) {
-    return (
-      <nav data-testid={`navbar-${menuName}`}>
-        {links.map((link) => (
-          <a key={link.id} href={link.url}>{link.label}</a>
-        ))}
-      </nav>
-    );
-  };
-});
+jest.mock('../NavBar/Navbar', () => ({
+  NavBar: jest.fn(({ menuName, links }) => (
+    <nav data-testid={`navbar-${menuName}`}>
+      {links.map((link) => (
+        <a key={link.id} href={link.url}>{link.label}</a>
+      ))}
+    </nav>
+  ))
+}));
 
 const defaultLinks = {
   main: [

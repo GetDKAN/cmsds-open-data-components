@@ -4,7 +4,7 @@ import { useMediaQuery } from "react-responsive";
 
 import "./ClearFiltersButton.scss";
 
-const ClearFiltersButton = ({
+export const ClearFiltersButton = ({
   disabled = false,
   clearFiltersFn,
   disableDefaultClasses = false,
@@ -27,5 +27,3 @@ const ClearFiltersButton = ({
     </Button>
   )
 }
-
-export default ClearFiltersButton;

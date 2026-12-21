@@ -17,7 +17,7 @@ The SearchInput component displays a search field with optional magnifying glass
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof SearchInput>;
 
 export const Default: Story = {

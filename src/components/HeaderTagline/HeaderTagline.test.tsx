@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import HeaderTagline from './index';
+import { HeaderTagline } from './index';
 
 describe('HeaderTagline', () => {
   it('renders the tagline prop inside the topnav tagline span', () => {

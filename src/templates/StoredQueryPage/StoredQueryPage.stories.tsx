@@ -85,7 +85,7 @@ Query filters are parsed and transformed before being sent to the datastore endp
   tags: ['autodocs'],
 };
 
-export default meta;
+export meta;
 type Story = StoryObj<typeof StoredQueryPage>;
 
 export const Default: Story = {

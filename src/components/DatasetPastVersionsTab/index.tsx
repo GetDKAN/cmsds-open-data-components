@@ -8,8 +8,8 @@ import { ACAContext } from '../../utilities/ACAContext';
 import { acaToParams } from '../../utilities/aca';
 import { formatArchiveSize } from './formatArchiveSize';
 import type { PastVersionsTabConfig } from '../../types/dataset';
-import PastVersionsDownloadIcon from '../../assets/icons/pastversionsdownload';
-import ToggleBlock from '../ToggleBlock';
+import { PastVersionsDownloadIcon } from '../../assets/icons/pastversionsdownload';
+import { ToggleBlock } from '../ToggleBlock';
 import './DatasetPastVersionsTab.scss';
 
 type ArchiveEntry = {
@@ -39,7 +39,7 @@ const getFileType = (file: string): string => {
   return extension && extension !== path ? extension.toUpperCase() : '';
 };
 
-const DatasetPastVersionsTab = ({
+export const DatasetPastVersionsTab = ({
   id, rootUrl, isActive, pastVersions = {},
 }: Props) => {
   const { startDate, emptyMessage, populatedMessage, archiveLink, expandedIcon, collapsedIcon } = pastVersions;
@@ -139,5 +139,3 @@ const DatasetPastVersionsTab = ({
     </section>
   );
 };
-
-export default DatasetPastVersionsTab;

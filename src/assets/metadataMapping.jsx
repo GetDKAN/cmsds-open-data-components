@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import TransformedDate from '../components/TransformedDate';
+import { TransformedDate } from '../components/TransformedDate';
 import { frequencyMap } from './frequencyMap';
 
 export const defaultMetadataMapping = {

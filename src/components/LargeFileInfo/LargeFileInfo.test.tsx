@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import LargeFileInfo from './index';
+import { LargeFileInfo } from './index';
 
 describe('LargeFileInfo', () => {
   it('renders the software-specs link and applies an optional className wrapper', () => {

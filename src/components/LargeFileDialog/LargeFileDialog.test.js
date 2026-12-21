@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import LargeFileDialog from './index';
+import { LargeFileDialog } from './index';
 
 describe("<LargeFileDialog />", () => {
   test('Renders correctly', () => {

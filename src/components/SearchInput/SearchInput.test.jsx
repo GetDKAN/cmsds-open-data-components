@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import SearchInput from './index';
+import { SearchInput } from '.';
 
 describe('SearchInput', () => {
   it('omits the magnifying-glass icon and search button by default', () => {

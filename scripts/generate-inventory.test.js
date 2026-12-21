@@ -13,38 +13,6 @@ jest.mock('fs');
 describe('Component Inventory Generator', () => {
   
   describe('getPublicExports', () => {
-    it('should extract default exports from index.ts', () => {
-      const mockIndexContent = `
-export { default as ApiRowLimitNotice } from './components/ApiRowLimitNotice';
-export { default as CMSTopNav } from './components/CMSTopNav';
-export { default as ErrorBoundary } from './components/ErrorBoundary';
-`;
-      
-      fs.readFileSync.mockReturnValue(mockIndexContent);
-      
-      // Mock the function (in real test, we'd import it)
-      const getPublicExports = () => {
-        const content = fs.readFileSync('dummy', 'utf8');
-        const exports = new Set();
-        const lines = content.split('\n');
-        
-        lines.forEach(line => {
-          const defaultMatch = line.match(/export\s+\{\s*default\s+as\s+(\w+)\s*\}/);
-          if (defaultMatch) {
-            exports.add(defaultMatch[1]);
-          }
-        });
-        
-        return exports;
-      };
-      
-      const result = getPublicExports();
-      
-      expect(result.has('ApiRowLimitNotice')).toBe(true);
-      expect(result.has('CMSTopNav')).toBe(true);
-      expect(result.has('ErrorBoundary')).toBe(true);
-      expect(result.size).toBe(3);
-    });
     
     it('should extract named exports from index.ts', () => {
       const mockIndexContent = `

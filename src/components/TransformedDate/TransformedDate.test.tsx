@@ -1,6 +1,6 @@
 import React from 'react';
 import { render } from '@testing-library/react';
-import TransformedDate from './index';
+import { TransformedDate } from './index';
 
 describe('TransformedDate', () => {
   it('formats a valid ISO date string in UTC', () => {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import ResourceFooter from './index';
+import { ResourceFooter } from './index';
 
 const makeResource = (overrides = {}) => ({
   limit: 25,

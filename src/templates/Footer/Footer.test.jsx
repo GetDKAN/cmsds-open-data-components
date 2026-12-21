@@ -1,12 +1,14 @@
 import React from 'react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import Footer from './index';
+import { Footer } from '.';
 
 // Stub NavLink so footer tests focus on Footer's own conditional logic.
-jest.mock('../../components/NavLink', () => (props) => (
-  <a href={props.link.url} data-testid={`navlink-${props.link.id}`}>
-    {props.link.label}
-  </a>
+jest.mock('../../components/NavLink', () => ( {
+  NavLink: jest.fn((props) => (
+    <a href={props.link.url} data-testid={`navlink-${props.link.id}`}>
+      {props.link.label}
+    </a>
+  ))}
 ));
 
 const baseLinks = {

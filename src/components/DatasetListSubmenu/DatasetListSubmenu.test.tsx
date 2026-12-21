@@ -2,13 +2,15 @@ import React from 'react';
 import { waitFor } from '@testing-library/react';
 import axios from 'axios';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import DatasetListSubmenu from './index';
+import { DatasetListSubmenu } from './index';
 
 jest.mock('axios');
 const mockedAxios = axios as jest.Mocked<typeof axios>;
 
-jest.mock('../DatasetListSubmenuItem', () => ({ title, identifier }: any) => (
-  <li data-testid={`item-${identifier}`}>{title}</li>
+jest.mock('../DatasetListSubmenuItem', () => ({
+  DatasetListSubmenuItem: jest.fn(({ title, identifier }: any) => (
+    <li data-testid={`item-${identifier}`}>{title}</li>
+  ))}
 ));
 
 const buildResults = (count: number) => {

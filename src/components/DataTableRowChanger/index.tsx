@@ -7,7 +7,7 @@ type DataTableRowChangerProps = {
   setLimit: Function,
 };
 
-const DataTableRowChanger = ({limit, rowOptions = [10, 25, 50, 100], setLimit} : DataTableRowChangerProps) => {
+export const DataTableRowChanger = ({limit, rowOptions = [10, 25, 50, 100], setLimit} : DataTableRowChangerProps) => {
   const rowOptionsFormatted = rowOptions.map((row: Number) => ({ label: row.toString(), value: row.toString() as DropdownValue } )) as Array<DropdownOption>;
   return (
     <div className="ds-u-display--flex">
@@ -22,5 +22,3 @@ const DataTableRowChanger = ({limit, rowOptions = [10, 25, 50, 100], setLimit} :
     </div>
   );
 };
-
-export default DataTableRowChanger;

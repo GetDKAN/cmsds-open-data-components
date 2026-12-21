@@ -1,6 +1,6 @@
 import React, { PropsWithChildren } from 'react';
 import { Alert } from '@cmsgov/design-system';
-import DocumentationTable from './DocumentationTable.jsx';
+import { DocumentationTable } from './DocumentationTable.jsx';
 import { documentation } from './documentationData.js';
 
 type DocumentationType = {
@@ -16,7 +16,7 @@ type SpecsAndLimitsProps = {
   documentationList: Array<DocumentationType>
 }
 
-const SpecsAndLimits = (props: PropsWithChildren<SpecsAndLimitsProps>) => {
+export const SpecsAndLimits = (props: PropsWithChildren<SpecsAndLimitsProps>) => {
   const {
     documentationList = documentation,
     children
@@ -56,5 +56,3 @@ const SpecsAndLimits = (props: PropsWithChildren<SpecsAndLimitsProps>) => {
       </div>
     </section>
 )};
-
-export default SpecsAndLimits;
