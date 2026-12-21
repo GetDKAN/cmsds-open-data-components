@@ -1,8 +1,8 @@
 import React from "react";
 import { render, screen, act, fireEvent } from "@testing-library/react";
-import DataTable from ".";
+import { DataTable } from ".";
 import { MockDataTableActionsProvider } from "../DatasetTableTab/DataTableActionsContext";
-import DataTableContext from "../../templates/Dataset/DataTableContext";
+import { DataTableContext } from "../../templates/Dataset/DataTableContext";
 import * as resource from "../../tests/fixtures/resource.json";
 
 resource.setSort = jest.fn();

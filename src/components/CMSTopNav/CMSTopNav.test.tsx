@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import CMSTopNav from './index';
+import { CMSTopNav } from './index';
 
 const org = {
   url: 'https://example.test',

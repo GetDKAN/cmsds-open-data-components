@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import ErrorBoundary from './index';
+import { ErrorBoundary } from './index';
 
 const Boom = () => {
   throw new Error('test failure');

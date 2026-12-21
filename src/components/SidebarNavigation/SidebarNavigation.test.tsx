@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderWithProviders, screen, userEvent } from '../../tests/renderWithProviders';
-import SidebarNavigation from './index';
+import { SidebarNavigation } from './index';
 
 const links = [
   { id: 'l1', label: 'Overview', url: '/overview', target: '_self' },

@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import NavBar from '../NavBar';
-import SearchModal from '../SearchModal';
+import { NavBar } from '../NavBar/Navbar';
+import { SearchModal } from '../SearchModal';
 import cmsLogo from '../../assets/images/CMSGovLogo-O.png';
 import { OrgType } from '../../types/misc';
 
@@ -21,7 +21,7 @@ type DesktopHeaderPropTypes = {
   inversedSearchButton?: boolean,
 }
 
-const DesktopHeader = ({
+export const DesktopHeader = ({
   siteName,
   headerClasses,
   linkClasses = 'ds-u-xl-margin-right--4 ds-u-margin-right--3 ds-u-padding-y--3',
@@ -98,5 +98,3 @@ const DesktopHeader = ({
     </header>
   );
 };
-
-export DesktopHeader;

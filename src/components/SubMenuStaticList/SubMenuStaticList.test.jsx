@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderWithProviders, screen, userEvent } from '../../tests/renderWithProviders';
-import SubMenuStaticList from './index';
+import { SubMenuStaticList } from './index';
 
 const buildItems = () => [
   { id: '1', label: 'Internal', url: '/internal' },

@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { ACAContext } from '../../utilities/ACAContext';
-import APIPage from './index';
+import { APIPage } from './index';
 
 // SwaggerUI is a heavy third-party renderer; we only verify the URL we hand it.
 // Mocking it lets us read the constructed URL via a test id.

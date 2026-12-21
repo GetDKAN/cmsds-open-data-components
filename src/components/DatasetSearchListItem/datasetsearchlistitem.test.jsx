@@ -1,7 +1,7 @@
 import React from 'react';
 import { within } from '@testing-library/react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import DatasetSearchListItem from './index';
+import { DatasetSearchListItem } from './index';
 import { truncateText } from './truncateText';
 
 const singleItem = {

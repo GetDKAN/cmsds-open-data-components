@@ -1,18 +1,24 @@
 import React from 'react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import DesktopHeader from './DesktopHeader';
+import { DesktopHeader } from './DesktopHeader';
 
-jest.mock('../NavBar', () => ({ links, menuName }) => (
-  <nav data-testid={`navbar-${menuName}`}>
-    {links?.map((l) => (
-      <a key={l.id ?? l.label} href={l.url}>
-        {l.label}
-      </a>
-    ))}
-  </nav>
+jest.mock('../NavBar/Navbar', () => ({
+  NavBar: jest.fn(({ links, menuName }) => (
+    <nav data-testid={`navbar-${menuName}`}>
+      {links?.map((l) => (
+        <a key={l.id ?? l.label} href={l.url}>
+          {l.label}
+        </a>
+      ))}
+    </nav>
+  ))}
 ));
 
-jest.mock('../SearchModal', () => () => <div data-testid="search-modal" />);
+jest.mock('../SearchModal', () => ({
+  SearchModal: jest.fn(() => (
+    <div data-testid="search-modal" />
+  ))
+}));
 
 const links = {
   topnav: [{ id: 't1', label: 'About', url: '/about' }],

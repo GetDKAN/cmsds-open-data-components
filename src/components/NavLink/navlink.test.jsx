@@ -1,7 +1,7 @@
 import React from 'react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import NavLink from './index';
+import { NavLink } from './index';
 
 expect.extend(toHaveNoViolations);
 

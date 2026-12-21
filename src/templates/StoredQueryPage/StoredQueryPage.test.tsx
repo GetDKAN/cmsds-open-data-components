@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import StoredQueryPage from './index';
+import { StoredQueryPage } from './index';
 
 // Capture the calls the two services receive so we can assert on the
 // operator-mapping and distribution-selection logic in StoredQueryPage.
@@ -8,32 +8,38 @@ const useDatastoreCalls: any[] = [];
 const useMetastoreDatasetCalls: any[] = [];
 let mockDistributions: any[] = [];
 
-jest.mock('../../services/useDatastore', () => (id: any, rootUrl: any, options: any) => {
-  useDatastoreCalls.push({ id, rootUrl, options });
-  return {
-    values: [],
-    columns: [],
-    schema: {},
-    count: 0,
-    setCSVDistribution: jest.fn(),
-  };
-});
+jest.mock('../../services/useDatastore', () => ({
+  useDatastore: jest.fn((id: any, rootUrl: any, options: any) => {
+    useDatastoreCalls.push({ id, rootUrl, options });
+    return {
+      values: [],
+      columns: [],
+      schema: {},
+      count: 0,
+      setCSVDistribution: jest.fn(),
+    }
+  })
+}));
 
-jest.mock('../../services/useMetastoreDataset', () => (id: any, rootUrl: any) => {
-  useMetastoreDatasetCalls.push({ id, rootUrl });
-  return {
-    dataset: { title: 'Sample Stored Query', distribution: mockDistributions },
-    isPending: false,
-  };
-});
+jest.mock('../../services/useMetastoreDataset', () => ({
+  useMetastoreDataset: jest.fn((id: any, rootUrl: any) => {
+    useMetastoreDatasetCalls.push({ id, rootUrl });
+    return {
+      dataset: { title: 'Sample Stored Query', distribution: mockDistributions },
+      isPending: false,
+    };
+  })
+}));
 
 // DataTableStateWrapper has its own ecosystem — stub it.
-jest.mock('../../components/DatasetTableTab/DataTableStateWrapper', () => (props: any) => (
-  <div
-    data-testid="data-table-wrapper"
-    data-copy={String(props.showCopyLinkButton)}
-    data-stored-download={String(props.showStoredQueryDownloadButton)}
-  />
+jest.mock('../../components/DatasetTableTab/DataTableStateWrapper', () => ({
+  DataTableStateWrapper: jest.fn((props: any) => (
+    <div
+      data-testid="data-table-wrapper"
+      data-copy={String(props.showCopyLinkButton)}
+      data-stored-download={String(props.showStoredQueryDownloadButton)}
+    />
+  ))}
 ));
 
 const baseDistribution = {

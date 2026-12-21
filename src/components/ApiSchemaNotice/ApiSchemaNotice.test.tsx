@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import ApiSchemaNotice from './index';
+import { ApiSchemaNotice } from './index';
 
 describe('ApiSchemaNotice', () => {
   it('renders the data.json endpoint change accordion', () => {

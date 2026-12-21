@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import DataDictionaryTable from './index';
+import { DataDictionaryTable } from './index';
 
 const tableColumns = [
   { header: 'Name', accessorKey: 'titleResizable', id: 'titleResizable', size: 200 },

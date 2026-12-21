@@ -2,7 +2,7 @@ import React from 'react';
 import axios from 'axios';
 import { fireEvent, act, waitFor } from '@testing-library/react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import DatasetSearch from './index';
+import { DatasetSearch } from './index';
 import { useLocation } from 'react-router-dom';
 
 const LocationSearch = () => <span data-testid="location-search">{useLocation().search}</span>;

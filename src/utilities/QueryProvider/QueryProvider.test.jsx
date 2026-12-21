@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { useQueryClient } from '@tanstack/react-query';
-import withQueryProvider from './QueryProvider';
+import { withQueryProvider } from './QueryProvider';
 
 // Smoke test: confirm the HOC supplies a QueryClient to wrapped children.
 const Probe = () => {

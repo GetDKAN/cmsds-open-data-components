@@ -1,9 +1,13 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import FullScreenDataTable from './index';
+import { FullScreenDataTable }  from '.';
 
-jest.mock('../DatasetTableTab', () => () => <div data-testid="dataset-table" />);
+jest.mock('../DatasetTableTab', () => ({
+  DatasetTable: jest.fn(() => (
+    <div data-testid="dataset-table" />
+  ))
+}));
 
 describe('FullScreenDataTable', () => {
   it('returns null when isModal is true (no nested toggle)', () => {

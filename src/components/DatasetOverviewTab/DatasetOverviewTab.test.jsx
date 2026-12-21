@@ -1,11 +1,11 @@
 import React from 'react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import DatasetOverview from './index';
+import { DatasetOverview  }from './index';
 import { defaultMetadataMapping } from '../../assets/metadataMapping';
 import * as resource from "../../tests/fixtures/resource.json";
 import * as distribution from "../../tests/fixtures/distribution.json";
 import * as dataset from "../../tests/fixtures/dataset.json";
-import withQueryProvider from '../../utilities/QueryProvider/QueryProvider';
+import { withQueryProvider } from '../../utilities/QueryProvider/QueryProvider';
 import axios from 'axios';
 
 jest.mock('axios');

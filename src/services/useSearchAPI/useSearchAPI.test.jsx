@@ -2,7 +2,7 @@ import React from 'react';
 import { renderHook, waitFor, act } from '@testing-library/react';
 import axios from 'axios';
 import { ACAContext } from '../../utilities/ACAContext';
-import useSearchAPI from './useSearchAPI';
+import{ useSearchAPI } from '.';
 import { separateFacets } from './helpers';
 import { makeSearchResults } from '../../tests/fixtures/generic/makeSearchResults';
 

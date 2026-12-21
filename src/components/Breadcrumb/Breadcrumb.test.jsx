@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import Breadcrumb from './index';
+import { Breadcrumb } from './index';
 
 const pageTrail = [
   { path: '/datasets', title: 'Datasets' },

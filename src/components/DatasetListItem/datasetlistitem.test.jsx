@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import DatasetListItem from './index';
+import { DatasetListItem } from './index';
 
 // Mock the useMediaQuery hook
 jest.mock('react-responsive', () => ({

@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import PageNotFound from './index';
+import { PageNotFound } from './index';
 
 describe('PageNotFound', () => {
   it('renders the default 404 message when content is not provided', () => {

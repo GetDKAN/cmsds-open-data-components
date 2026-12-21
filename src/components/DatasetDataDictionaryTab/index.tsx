@@ -5,7 +5,7 @@ import { SitewideDataDictionaryTable } from '../SitewideDataDictionaryTable';
 import { DatasetDictionaryJSON } from "../DataDictionary/DatasetDictionaryJSON";
 import { DatasetDictionaryPDF } from '../DataDictionary/DatasetDictionaryPDF';
 
-export const DataDictionary = (
+export const DataDictionary = withQueryProvider((
   { datasetDictionaryEndpoint, datasetSitewideDictionary, datasetDictionaryFileType, title, pageSize = 20, csvDownload } : 
   { 
     datasetDictionaryEndpoint: string,
@@ -32,4 +32,4 @@ export const DataDictionary = (
       )}
     </div>
   )
-}
+})

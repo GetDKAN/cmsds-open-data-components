@@ -1,8 +1,8 @@
 import React from 'react';
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import DisplaySettings from './index';
+import { DisplaySettings } from './index';
 import { ResourceType } from '../../types/dataset';
-import DataTableContext, { DataTableContextType } from '../../templates/Dataset/DataTableContext';
+import { DataTableContext, DataTableContextType } from '../../templates/Dataset/DataTableContext';
 import { DataTableActionsContextProps, MockDataTableActionsProvider } from '../DatasetTableTab/DataTableActionsContext';
 
 // Define proper types for mock components

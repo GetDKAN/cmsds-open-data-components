@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-import DatasetSearchFacets from './index';
+import { DatasetSearchFacets } from './index';
 
 const testFacets = [
   { type: 'theme', name: 'facet-1', total: '2' },

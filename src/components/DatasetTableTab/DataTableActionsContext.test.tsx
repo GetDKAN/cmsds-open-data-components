@@ -1,9 +1,9 @@
 import React, { ReactNode, useContext } from 'react';
 import { render, renderHook, act } from '@testing-library/react';
-import DataTableContext, {
+import { DataTableContext,
   DataTableContextType,
 } from '../../templates/Dataset/DataTableContext';
-import DataTableActionsProvider, {
+import { DataTableActionsProvider,
   DataTableActionsContext,
   DataTableActionsContextProps,
   MockDataTableActionsProvider,

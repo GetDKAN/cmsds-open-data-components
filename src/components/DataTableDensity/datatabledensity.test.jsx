@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import DataTableDensity from './index';
+import { DataTableDensity } from './index';
 
 describe('<DataTableRowDetails />', () => {
   test('Renders 3 options', () => {

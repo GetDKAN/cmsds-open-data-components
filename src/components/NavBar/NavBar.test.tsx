@@ -1,10 +1,12 @@
 import React from 'react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import NavBar from './index';
+import { NavBar } from './Navbar';
 
 // Mock SubMenu so we can assert the submenu branch fired without exercising its internals.
-jest.mock('../SubMenu', () => (props: any) => (
-  <li data-testid={`submenu-${props.link.id}`}>{props.link.label}</li>
+jest.mock('../SubMenu', () => ({
+  SubMenu: jest.fn((props) => (
+    <li data-testid={`submenu-${props.link.id}`}>{props.link.label}</li>
+  ))}
 ));
 
 const links = [

@@ -2,14 +2,14 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useMediaQuery } from 'react-responsive';
 import { Button } from '@cmsgov/design-system';
 import { NavLink } from 'react-router-dom';
-import SearchModal from '../SearchModal';
-import NavBar from '../NavBar/Navbar';
+import { SearchModal } from '../SearchModal';
+import { NavBar } from '../NavBar/Navbar';
 import cmsLogo from '../../assets/images/CMSGovLogo-O.png';
 import cmsLogoWhite from '../../assets/images/CMSgov@2x-white-O.png';
 import './mobile-header.scss';
 
 let mobileHeaderMenuClassName = "dc-c-mobile-header--menu";
-const MobileHeader = ({
+export const MobileHeader = ({
   siteName,
   links,
   org = {
@@ -239,5 +239,3 @@ const MobileHeader = ({
     </header>
   );
 };
-
-export MobileHeader;

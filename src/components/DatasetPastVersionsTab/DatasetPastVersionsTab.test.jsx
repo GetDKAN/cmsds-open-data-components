@@ -1,7 +1,7 @@
 import React from 'react';
 import axios from 'axios';
 import { renderWithProviders, screen, userEvent, createTestQueryClient } from '../../tests/renderWithProviders';
-import DatasetPastVersionsTab from './index';
+import { DatasetPastVersionsTab } from './index';
 import versions from '../../tests/fixtures/pastVersions.json';
 
 jest.mock('axios');

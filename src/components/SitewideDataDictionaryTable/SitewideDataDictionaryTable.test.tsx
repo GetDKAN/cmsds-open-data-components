@@ -1,18 +1,20 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import SitewideDataDictionaryTable from './index';
+import { SitewideDataDictionaryTable } from '.';
 
 // Mock the child table — assertions target the column defs this wrapper builds.
-jest.mock('../DataDictionary/DataDictionaryTable', () => (props: any) => (
-  <div data-testid="data-dictionary-table">
-    <span data-testid="page-size">{props.pageSize}</span>
-    <span data-testid="row-count">{props.tableData.length}</span>
-    {props.tableColumns.map((col: any) => (
-      <span key={col.accessorKey} data-testid={`col-${col.accessorKey}`}>
-        {String(col.header)}
-      </span>
-    ))}
-  </div>
+jest.mock('../DataDictionary/DataDictionaryTable', () => ({
+  DataDictionaryTable:  (props: any) => (
+    <div data-testid="data-dictionary-table">
+      <span data-testid="page-size">{props.pageSize}</span>
+      <span data-testid="row-count">{props.tableData.length}</span>
+      {props.tableColumns.map((col: any) => (
+        <span key={col.accessorKey} data-testid={`col-${col.accessorKey}`}>
+          {String(col.header)}
+        </span>
+      ))}
+    </div>
+  )}
 ));
 
 const dictionary = [

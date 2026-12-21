@@ -1,9 +1,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import Resource from './index';
+import { Resource } from './index';
 import * as distribution from '../../tests/fixtures/distribution.json';
 import * as distributionWithCustomTitle from '../../tests/fixtures/distributionWithTitle.json';
-import withQueryProvider from '../../utilities/QueryProvider/QueryProvider';
+import { withQueryProvider } from '../../utilities/QueryProvider/QueryProvider';
 
 describe('<Resource />', () => {
   test('Renders correctly', () => {

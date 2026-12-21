@@ -1,6 +1,6 @@
 import React from 'react';
 import { render } from '@testing-library/react';
-import ApiDocumentation from './index';
+import { ApiDocumentation } from './index';
 
 // swagger-ui-react is mocked out via jest.config.cjs moduleNameMapper to return ''.
 // There's no meaningful DOM to assert against — this suite is a smoke test that

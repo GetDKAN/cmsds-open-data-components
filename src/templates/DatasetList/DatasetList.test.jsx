@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import DatasetList from './index';
+import { DatasetList } from './index';
 
 // Mock useQuery directly so each test can dictate isPending + data without
 // going through the module-singleton QueryClient cache that
@@ -12,14 +12,20 @@ jest.mock('@tanstack/react-query', () => {
 });
 
 // Stub child renderers — DatasetList's own logic is what we're testing.
-jest.mock('../../components/DatasetListItem', () => (props) => (
-  <li data-testid={`dataset-item-${props.identifier}`}>{props.title}</li>
+jest.mock('../../components/DatasetListItem', () => ({
+  DatasetListItem: jest.fn((props) => (
+    <li data-testid={`dataset-item-${props.identifier}`}>{props.title}</li>
+  ))}
 ));
-jest.mock('../../components/LargeFileInfo', () => () => (
-  <div data-testid="large-file-info" />
+jest.mock('../../components/LargeFileInfo', () => ({
+  LargeFileInfo: jest.fn(() => (
+    <div data-testid="large-file-info" />
+  ))}
 ));
-jest.mock('../../components/PageHeader', () => (props) => (
-  <header data-testid="page-header">{props.headerText}</header>
+jest.mock('../../components/PageHeader', () => ({
+  PageHeader: jest.fn((props) => (
+    <header data-testid="page-header">{props.headerText}</header>
+  ))}
 ));
 
 // useQuery's data IS the resolved axios response; api body sits at data.data

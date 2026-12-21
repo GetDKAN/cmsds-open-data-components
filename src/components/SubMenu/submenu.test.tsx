@@ -3,30 +3,23 @@ import { screen, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useNavigate } from 'react-router-dom';
 import { renderWithProviders } from '../../tests/renderWithProviders';
-import SubMenu from './index';
+import { SubMenu } from './index';
 import { NavLinkArray, SubmenuElementProps } from '../../types/misc';
 
-type MockSubMenuStaticListProps = {
-  submenuArray: NavLinkArray[];
-  subLinkClasses: string;
-};
-
-jest.mock('../SubMenuStaticList', () => {
-  return function MockSubMenuStaticList({ submenuArray, subLinkClasses }: MockSubMenuStaticListProps) {
-    return (
-      <ul data-testid="submenu-list" className="dkan-c-site-menu--sub-menu">
-        {submenuArray.map((item: NavLinkArray) => (
-          <li key={item.id}>
-            <a href={item.url} className={subLinkClasses}>
-              {item.icon ?? null}
-              <span>{item.label}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    );
-  };
-});
+jest.mock('../SubMenuStaticList', () => ({
+  SubMenuStaticList: jest.fn(({ submenuArray, subLinkClasses }) => (
+    <ul data-testid="submenu-list" className="dkan-c-site-menu--sub-menu">
+      {submenuArray.map((item: NavLinkArray) => (
+        <li key={item.id}>
+          <a href={item.url} className={subLinkClasses}>
+            {item.icon ?? null}
+            <span>{item.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  ))
+}));
 
 const mockHeaderContext = {
   mobileMenuOpen: false,

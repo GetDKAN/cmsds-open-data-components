@@ -2,7 +2,7 @@ import React from 'react';
 import { act, fireEvent, waitFor } from '@testing-library/react';
 import axios from 'axios';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import Dataset from './index';
+import { Dataset } from './.';
 import * as DatasetOverviewTab from '../../components/DatasetOverviewTab';
 import * as dataset from "../../tests/fixtures/dataset";
 import * as datasetWithDictionary from "../../tests/fixtures/datasetDescribedBy.json"
@@ -199,7 +199,7 @@ describe('<Dataset />', () => {
 
     test('hides the API tab when the first distribution is empty', async () => {
       // The real overview tab cannot render a null distribution.
-      const overviewSpy = jest.spyOn(DatasetOverviewTab, 'default').mockImplementation(() => null);
+      const overviewSpy = jest.spyOn(DatasetOverviewTab, 'DatasetOverview').mockImplementation(() => null);
       try {
         renderWithProviders(<Dataset rootUrl={rootUrl} id="null-distribution" />);
 

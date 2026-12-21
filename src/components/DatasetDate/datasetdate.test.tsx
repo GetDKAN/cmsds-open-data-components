@@ -1,6 +1,6 @@
 import React from 'react';
 import { act, render, screen } from '@testing-library/react';
-import DatasetDate from './index';
+import { DatasetDate } from './index';
 import { textMatcher } from '../../tests/textMatcher';
 
 // The CMSDS Tooltip used by DatasetDateItem runs an async positioning effect on mount,

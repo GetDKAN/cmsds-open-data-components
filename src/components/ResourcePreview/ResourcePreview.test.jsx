@@ -1,18 +1,20 @@
 import React from 'react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import ResourcePreview, { prepareColumns } from './index';
+import { ResourcePreview, prepareColumns } from './index';
 import { makeResource } from '../../tests/fixtures/generic/makeResource';
 
-jest.mock('../Datatable', () => (props) => (
-  <div data-testid="data-table">
-    <span data-testid="data-table-column-count">{props.columns.length}</span>
-    {props.columns.map((c) => (
-      <span key={c.accessor} data-testid={`col-${c.accessor}`}>
-        {c.header}
-      </span>
-    ))}
+jest.mock('../Datatable', () => ({
+  DataTable: jest.fn((props) => (
+    <div data-testid="data-table">
+      <span data-testid="data-table-column-count">{props.columns.length}</span>
+      {props.columns.map((c) => (
+        <span key={c.accessor} data-testid={`col-${c.accessor}`}>
+          {c.header}
+        </span>
+      ))}
   </div>
-));
+  ))
+}));
 
 const actions = {
   columnOrder: [],

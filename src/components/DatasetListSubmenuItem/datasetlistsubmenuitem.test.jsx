@@ -1,6 +1,6 @@
 import React from 'react';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import DatasetListSubmenuItem from './index';
+import { DatasetListSubmenuItem } from './index';
 
 const singleItem = {
   title: 'Dataset Title',

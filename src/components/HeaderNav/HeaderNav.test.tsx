@@ -1,11 +1,17 @@
 import React from 'react';
 import { renderWithProviders, screen, userEvent } from '../../tests/renderWithProviders';
-import HeaderNav from './index';
+import { HeaderNav } from '.';
 
-jest.mock('../SubMenu', () => ({ link }: any) => (
-  <li data-testid={`submenu-${link.id}`}>{link.label}</li>
+jest.mock('../SubMenu/', () => ({
+  SubMenu: jest.fn(({ link }: any) => (
+    <li data-testid={`submenu-${link.id}`}>{link.label}</li>
+  ))}
 ));
-jest.mock('../HeaderSearch', () => () => <div data-testid="header-search" />);
+jest.mock('../HeaderSearch', () => ({
+  HeaderSearch: jest.fn(() => (
+    <div data-testid="header-search" />
+  ))
+}));
 
 const ctx = (overrides = {}) => ({
   mobileMenuOpen: false,

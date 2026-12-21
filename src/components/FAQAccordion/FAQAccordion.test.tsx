@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import FAQAccordion from './index';
+import { FAQAccordion } from './index';
 
 const faqs = [
   { id: 'a', title: 'Question one', body: <p>Answer one</p>, open: false },

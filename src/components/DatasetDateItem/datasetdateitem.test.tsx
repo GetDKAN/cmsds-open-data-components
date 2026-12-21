@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import DatasetDateItem from './index';
+import { DatasetDateItem } from './index';
 import { textMatcher } from '../../tests/textMatcher';
 
 describe('<DatasetDateItem />', () => {

@@ -2,7 +2,7 @@ import React from 'react';
 import { waitFor, act } from '@testing-library/react';
 import axios from 'axios';
 import { renderWithProviders, screen } from '../../tests/renderWithProviders';
-import DataDictionary from './index';
+import { DataDictionary } from './index';
 import * as datasetDictionary from "../../tests/fixtures/dataDictionary.json";
 import * as siteWideDataDictionary from "../../tests/fixtures/sitewideDataDictionary.json"
 
