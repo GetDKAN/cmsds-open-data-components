@@ -303,7 +303,7 @@ describe('<Dataset />', () => {
         <Dataset
           rootUrl={rootUrl}
           id={datasetId}
-          enableProtectedMode
+          allowProtectedMode
           protectedModeAlertText={ALERT_TEXT}
           {...props}
         />,
@@ -323,9 +323,9 @@ describe('<Dataset />', () => {
       consoleErrorSpy.mockRestore();
     });
 
-    test('does not check the status file when enableProtectedMode is false', async () => {
+    test('does not check the status file when allowProtectedMode is false', async () => {
       statusResponse({ mode: 'protected' });
-      renderDataset({ enableProtectedMode: false });
+      renderDataset({ allowProtectedMode: false });
 
       await screen.findByRole('heading', { name: /Product Data for Newly Reported Drugs/ });
       expect(statusCalls()).toHaveLength(0);
@@ -471,7 +471,7 @@ describe('<Dataset />', () => {
         <Dataset
           rootUrl={rootUrl}
           id={datasetId}
-          enableProtectedMode
+          allowProtectedMode
           protectedModeAlertText={ALERT_TEXT}
           baseUrl="https://two.example.com"
         />,

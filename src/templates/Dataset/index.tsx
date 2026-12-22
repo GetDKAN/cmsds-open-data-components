@@ -68,7 +68,7 @@ const Dataset = ({
   topicDetails = [],
   showTagsOnOverview = false,
   swaggerButtonClassNames = {},
-  enableProtectedMode = false,
+  allowProtectedMode = false,
   protectedModeAlertText = "We're sorry. The site is experiencing a high volume of requests, so some features are temporarily unavailable and only one page of data can be displayed. Please try again later."
 }: DatasetPageType) => {
   const {
@@ -90,7 +90,7 @@ const Dataset = ({
     'application/pdf',
   ]
 
-  const inProtectedMode = enableProtectedMode ? useProtectedMode({ baseUrl }) : false;
+  const inProtectedMode = allowProtectedMode ? useProtectedMode({ baseUrl }) : false;
   const { dataset, isPending } = useMetastoreDataset(id, rootUrl);
   const title = dataset.title ? dataset.title : '';
   const pastVersionsArchive = showPastVersions
