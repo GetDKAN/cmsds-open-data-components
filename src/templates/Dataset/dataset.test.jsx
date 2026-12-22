@@ -241,10 +241,12 @@ describe('<Dataset />', () => {
     });
 
     test('applies borderless classes to every tab panel when borderlessTabs is true', async () => {
-      const { container } = renderWithProviders(<Dataset rootUrl={rootUrl} id={dictionaryDatasetId} borderlessTabs />);
+      const { container } = renderWithProviders(
+        <Dataset rootUrl={rootUrl} id={dictionaryDatasetId} borderlessTabs pastVersions={{ enabled: true }} />,
+      );
 
       await screen.findByRole('tab', { name: 'API' });
-      expect(container.querySelectorAll('[role="tabpanel"].ds-u-border--0')).toHaveLength(4);
+      expect(container.querySelectorAll('[role="tabpanel"].ds-u-border--0')).toHaveLength(5);
     });
 
     test('shows the data dictionary banner when enabled and a dictionary exists', async () => {
@@ -301,7 +303,7 @@ describe('<Dataset />', () => {
         <Dataset
           rootUrl={rootUrl}
           id={datasetId}
-          checkForProtectedMode
+          allowProtectedMode
           protectedModeAlertText={ALERT_TEXT}
           {...props}
         />,
@@ -321,9 +323,9 @@ describe('<Dataset />', () => {
       consoleErrorSpy.mockRestore();
     });
 
-    test('does not check the status file when checkForProtectedMode is false', async () => {
+    test('does not check the status file when allowProtectedMode is false', async () => {
       statusResponse({ mode: 'protected' });
-      renderDataset({ checkForProtectedMode: false });
+      renderDataset({ allowProtectedMode: false });
 
       await screen.findByRole('heading', { name: /Product Data for Newly Reported Drugs/ });
       expect(statusCalls()).toHaveLength(0);
@@ -469,7 +471,7 @@ describe('<Dataset />', () => {
         <Dataset
           rootUrl={rootUrl}
           id={datasetId}
-          checkForProtectedMode
+          allowProtectedMode
           protectedModeAlertText={ALERT_TEXT}
           baseUrl="https://two.example.com"
         />,

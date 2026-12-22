@@ -121,7 +121,7 @@ export type DatasetPageType = {
   topicDetails?: Array<Topic>
   showTagsOnOverview?: boolean
   swaggerButtonClassNames?: ApiDocsSwaggerUIPluginProps['buttonClassNames'];
-  checkForProtectedMode?: boolean;
+  allowProtectedMode?: boolean;
   protectedModeAlertText?: string;
 }
 
