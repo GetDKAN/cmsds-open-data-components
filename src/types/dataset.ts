@@ -92,7 +92,7 @@ export type PastVersionsTabConfig = {
   startDate?: string;
   emptyMessage?: PastVersionsMessage;
   populatedMessage?: PastVersionsMessage;
-  archiveLink?: PastVersionsArchiveLink;
+  topic: Topic | null;
 };
 
 export type DatasetPageType = {

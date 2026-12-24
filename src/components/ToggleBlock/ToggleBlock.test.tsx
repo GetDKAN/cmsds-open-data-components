@@ -84,25 +84,6 @@ describe('ToggleBlock', () => {
     expect(collapsedIcon?.querySelector('path')).not.toHaveAttribute('transform');
   });
 
-  it('shows the correct icon for each state', async () => {
-    const user = userEvent.setup();
-
-    render(
-      <ToggleBlock
-        title="2025"
-        expandedIcon={<span>Up icon</span>}
-        collapsedIcon={<span>Down icon</span>}
-      />
-    );
-
-    expect(screen.getByText('Up icon')).toBeInTheDocument();
-
-    await user.click(screen.getByRole('button', { name: 'Up icon 2025' }));
-
-    expect(screen.getByText('Down icon')).toBeInTheDocument();
-    expect(screen.queryByText('Up icon')).not.toBeInTheDocument();
-  });
-
   it('supports an accessible region when panelRole is region', () => {
     render(
       <ToggleBlock

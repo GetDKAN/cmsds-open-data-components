@@ -11,7 +11,7 @@ import SearchItemIcon from '../../assets/icons/searchItem';
 import DatasetOverview from '../../components/DatasetOverviewTab';
 import DatasetAPI from '../../components/DatasetAPITab';
 import DataDictionary from '../../components/DatasetDataDictionaryTab';
-import { DatasetDictionaryItemType, DatasetPageType, DatasetDictionaryType, DistributionType, ResourceType } from '../../types/dataset';
+import { DatasetDictionaryItemType, DatasetPageType, DatasetDictionaryType, DistributionType, ResourceType, Topic, Theme } from '../../types/dataset';
 import TransformedDate from '../../components/TransformedDate';
 import { getFormatType } from '../../utilities/format';
 import './dataset.scss';
@@ -41,6 +41,16 @@ const getDataDictionary = (dataDictionaryUrl: string) => {
     dataDictionaryLoading: isPending
   }
 }
+
+const getTopicFromTheme = (topicDetails: Array<Topic>, theme?: Array<string | Theme>) => {
+  if (!theme) return null;
+  const firstTheme = theme[0];
+
+  const topic = topicDetails.find((t) =>
+    (t.title !== undefined && t.title === firstTheme)
+  );
+  return topic || null;
+};
 
 const Dataset = ({
   id,
@@ -76,9 +86,6 @@ const Dataset = ({
     startDate,
     emptyMessage,
     populatedMessage,
-    archiveLink: getPastVersionsArchiveLink,
-    expandedIcon,
-    collapsedIcon,
   } = pastVersions;
 
   const tabHref = `/dataset/${id}`;
@@ -93,9 +100,7 @@ const Dataset = ({
   const inProtectedMode = allowProtectedMode ? useProtectedMode({ baseUrl }) : false;
   const { dataset, isPending } = useMetastoreDataset(id, rootUrl);
   const title = dataset.title ? dataset.title : '';
-  const pastVersionsArchive = showPastVersions
-    ? getPastVersionsArchiveLink?.(dataset)
-    : undefined;
+  const topic = getTopicFromTheme(topicDetails, dataset.theme);
   const metadataMapping = {
     ...defaultMetadataMapping,
     ...customMetadataMapping,
@@ -198,7 +203,7 @@ const Dataset = ({
               <h1 className="ds-text-heading--3xl">{title}</h1>
             </div>
             {(topicDetails.length  && dataset.theme) ? (
-              <TopicInformation topicDetails={topicDetails} theme={dataset.theme} />
+              <TopicInformation topic={topic} theme={dataset.theme[0]} />
             ) : ''}
             <div className={'ds-l-md-col--12 ds-u-margin-y--2'}>
               {showDateDetails ? 
@@ -339,13 +344,12 @@ const Dataset = ({
                         id={id}
                         rootUrl={rootUrl}
                         isActive={selectedTab === 'past-versions'}
+                        theme={dataset.theme ? dataset.theme[0] : ''}
                         pastVersions={{
                           startDate,
                           emptyMessage,
                           populatedMessage,
-                          archiveLink: pastVersionsArchive,
-                          expandedIcon,
-                          collapsedIcon,
+                          topic: topic,
                         }}
                       />
                     </TabPanel>

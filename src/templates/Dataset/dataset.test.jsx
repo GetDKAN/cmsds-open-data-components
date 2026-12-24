@@ -67,7 +67,7 @@ describe('<Dataset />', () => {
     });
     window.history.replaceState({}, '', '/');
   });
-  test('Passes site-specific past-version messages and archive URL through the Dataset template', async () => {
+  test('Passes site-specific past-version messages through the Dataset template', async () => {
     window.history.replaceState({}, '', '/dataset/4eaa5ebe-62f7-402e-a407-963cd380688b#past-versions');
     axios.get.mockImplementation((url) => {
       if (String(url).includes('/archive/individual/relative/identifier/')) {
@@ -83,12 +83,10 @@ describe('<Dataset />', () => {
           enabled: true,
           startDate: "January 1, 2025",
           emptyMessage: (archiveLink, startDate) => <>Configured since {startDate}. {archiveLink}</>,
-          archiveLink: () => ({ url: '/my-site/archive', label: 'My site archives' }),
         }}
       />,
     );
     expect(await screen.findByText(/Configured since January 1, 2025/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'My site archives' })).toHaveAttribute('href', '/my-site/archive');
     window.history.replaceState({}, '', '/');
   });
 
