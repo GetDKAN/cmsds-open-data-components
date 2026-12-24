@@ -20,6 +20,7 @@ type ArchiveEntry = {
 type Props = {
   id: string;
   rootUrl: string;
+  theme: string;
   isActive: boolean;
   pastVersions?: PastVersionsTabConfig;
 };
@@ -40,9 +41,9 @@ const getFileType = (file: string): string => {
 };
 
 const DatasetPastVersionsTab = ({
-  id, rootUrl, isActive, pastVersions = {},
+  id, rootUrl, isActive, theme, pastVersions = {} as PastVersionsTabConfig,
 }: Props) => {
-  const { startDate, emptyMessage, populatedMessage, archiveLink, expandedIcon, collapsedIcon } = pastVersions;
+  const { startDate, emptyMessage, populatedMessage, topic } = pastVersions;
   const { ACA } = useContext(ACAContext);
   const { data, isPending, error } = useQuery({
     queryKey: ['past-versions', id, rootUrl, ACA],
@@ -67,8 +68,8 @@ const DatasetPastVersionsTab = ({
   }, {});
   const years = Object.keys(groups).sort((a, b) => b.localeCompare(a));
 
-  const archiveLinkElement = archiveLink
-    ? <Link to={archiveLink.url}>{archiveLink.label}</Link>
+  const archiveLinkElement = topic
+    ? <Link to={`/archived-data/${topic.url}`}>{theme} topic archives</Link>
     : null;
   const defaultEmptyMessage = <>No past versions of this dataset are available yet.{startDate ? ` Archives began ${startDate}.` : ''}{archiveLinkElement && <> For more archives, see the {archiveLinkElement}.</>}</>;
   const defaultPopulatedMessage = <>This list shows past versions of this dataset{startDate ? `, starting ${startDate}` : ''}.{archiveLinkElement && <> For more archives, see the {archiveLinkElement}.</>}</>;
@@ -105,8 +106,6 @@ const DatasetPastVersionsTab = ({
             headingLevel={2}
             headingClasses="toggle-block-title ds-text-heading--2xl"
             title={<span className="toggle-block-title-text">{year}</span>}
-            expandedIcon={expandedIcon}
-            collapsedIcon={collapsedIcon}
           >
               <ul className="ds-u-margin--0 ds-l-col--12">
                 {groups[year].map((entry, index) => {
