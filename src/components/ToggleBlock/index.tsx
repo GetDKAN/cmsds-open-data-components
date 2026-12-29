@@ -19,8 +19,6 @@ type ToggleBlockProps = {
   defaultClosed?: boolean;
   toggleCallback?: (show: boolean) => void;
   additionalBlockHeadingMarkup?: React.ReactNode;
-  expandedIcon?: React.ReactNode;
-  collapsedIcon?: React.ReactNode;
   panelRole?: 'region';
 };
 
@@ -38,8 +36,6 @@ const ToggleBlock = ({
   defaultClosed = false,
   toggleCallback,
   additionalBlockHeadingMarkup,
-  expandedIcon,
-  collapsedIcon,
   panelRole,
 }: ToggleBlockProps) => {
   const [show, setShow] = useState(!defaultClosed);
@@ -74,8 +70,8 @@ const ToggleBlock = ({
             aria-controls={panelId}
           >
             {show
-              ? expandedIcon ?? <ChevronUpSolid className="toggle-block-default-icon" />
-              : collapsedIcon ?? <ChevronDownSolid className="toggle-block-default-icon" />}
+              ? <ChevronUpSolid className="toggle-block-default-icon" />
+              : <ChevronDownSolid className="toggle-block-default-icon" />}
             {title}
           </button>
         ) : title}

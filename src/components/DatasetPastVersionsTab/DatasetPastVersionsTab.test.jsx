@@ -14,8 +14,9 @@ const renderTab = () => renderWithProviders(
       startDate: "January 1, 2025",
       emptyMessage: (link, date) => <>No versions since {date}. {link}</>,
       populatedMessage: (link, date) => <>Versions since {date}. {link}</>,
-      archiveLink: { url: "/collections/health/history", label: "Health collection archives" },
+      topic: { url: "/health/history", label: "Health collection archives" },
     }}
+    theme='Health collection'
     isActive
   />,
   { queryClient: createTestQueryClient() },
@@ -37,7 +38,7 @@ describe('<DatasetPastVersionsTab />', () => {
     const dates = screen.getAllByRole('link').filter((link) => link.querySelector('span')).map((link) => link.querySelector('span').textContent);
     expect(dates).toEqual(['9/30/2026', '7/1/2026', '12/1/2025']);
     expect(screen.getByRole('link', { name: 'Download 9/30/2026 version (CSV, 8 MB)' })).toHaveAttribute('href', versions.data[0].resource_files[0]);
-    expect(screen.getByRole('link', { name: 'Health collection archives' })).toHaveAttribute('href', '/collections/health/history');
+    expect(screen.getByRole('link', { name: 'Health collection topic archives' })).toHaveAttribute('href', '/archived-data/health/history');
     expect(screen.getByText(/Versions since January 1, 2025/)).toBeInTheDocument();
     expect(screen.getAllByText('CSV')).toHaveLength(3);
     expect(screen.getByText((_, element) =>
@@ -65,7 +66,7 @@ describe('<DatasetPastVersionsTab />', () => {
     axios.get.mockResolvedValueOnce({ data: { data: [], meta: {} } });
     renderTab();
     expect(await screen.findByText(/No versions since January 1, 2025/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Health collection archives' })).toHaveAttribute('href', '/collections/health/history');
+    expect(screen.getByRole('link', { name: 'Health collection topic archives' })).toHaveAttribute('href', '/archived-data/health/history');
   });
 
   it('shows a loading state while fetching', () => {
