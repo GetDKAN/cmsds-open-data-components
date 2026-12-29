@@ -28,17 +28,6 @@ describe('TopicsInformation component.', () => {
     );
   });
 
-  /*it('Matches a flat theme name against topic name', () => {
-    renderWithProviders(
-      <TopicInformation
-        topicDetails={[{ identifier: 'other-id', title: 'Hospitals', url: 'hospitals', topic_icon: '' }]}
-        theme={['Hospitals']}
-      />,
-    );
-    expect(screen.getByText('Hospitals')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Topic Details' })).toHaveAttribute('href', '/topics/hospitals');
-  });*/
-
   it('Renders nothing when no topic matches', () => {
     const { container } = renderWithProviders(
       <TopicInformation

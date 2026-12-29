@@ -18,6 +18,9 @@
   "keyword": [
       "drug rebate program"
   ],
+  "theme": [
+    "Drug Pricing and Payment"
+  ],
   "distribution": [
       {
         "@type": "dcat:Distribution",

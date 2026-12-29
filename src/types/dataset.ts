@@ -77,21 +77,17 @@ export type PastVersionsArchiveLink = {
 export type PastVersionsMessage = (archiveLink: ReactNode | null, startDate?: string) => ReactNode;
 
 export type PastVersionsConfig = {
-  expandedIcon?: ReactNode;
-  collapsedIcon?: ReactNode;
   enabled?: boolean;
   startDate?: string;
   emptyMessage?: PastVersionsMessage;
   populatedMessage?: PastVersionsMessage;
-  archiveLink?: (dataset: DatasetType) => PastVersionsArchiveLink | undefined;
 };
 
 export type PastVersionsTabConfig = {
-  expandedIcon?: ReactNode;
-  collapsedIcon?: ReactNode;
   startDate?: string;
   emptyMessage?: PastVersionsMessage;
   populatedMessage?: PastVersionsMessage;
+  theme?: string;
   topic: Topic | null;
 };
 

@@ -89,6 +89,18 @@ describe('<Dataset />', () => {
     expect(await screen.findByText(/Configured since January 1, 2025/)).toBeInTheDocument();
     window.history.replaceState({}, '', '/');
   });
+  test('Renders the archive link on the past versions tab if feature is enabled and a topic is passed', () => {
+    window.history.replaceState({}, '', '/dataset/4eaa5ebe-62f7-402e-a407-963cd380688b#past-versions');
+    renderWithProviders(
+      <Dataset
+        rootUrl={rootUrl}
+        id={"4eaa5ebe-62f7-402e-a407-963cd380688b"}
+        pastVersions={{ enabled: true }}
+        topicDetails={[{identifier: 'test', url: '/drug-pricing-and-payment', title: 'Drug Pricing and Payment'}]}
+      />,
+    );
+    expect(screen.getByRole('link', { name: 'Drug Pricing and Payment topic archives' })).toHaveAttribute('href', '/archived-data/drug-pricing-and-payment');
+  })
 
   test("Does not render Past Versions tab unless enabled", async () => {
     renderWithProviders(<Dataset rootUrl={rootUrl} id={"4eaa5ebe-62f7-402e-a407-963cd380688b"} />);
